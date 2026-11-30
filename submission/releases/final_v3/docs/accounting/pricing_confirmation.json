@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-30T19:56:10.743500+08:00",
+  "confirmed": true,
+  "model_id": "DeepSeek-V4.1-Flash",
+  "pricing_as_of": "2026-10-21",
+  "official_standard_schedule": {
+    "input_rmb_per_million": 2,
+    "output_rmb_per_million": 8,
+    "cache_discounts_or_free_credits": false,
+    "calculation": "input_tokens * 2/1,000,000 + output_tokens * 8/1,000,000",
+    "source": "2026-10-21 official standard schedule recorded in docs/accounting/policy.md and the historical standard-price ledger entries"
+  },
+  "platform_ledger_schedule": {
+    "input_rmb_per_million": 1,
+    "output_rmb_per_million": 4,
+    "input_cache_rate": "cache-miss",
+    "basis": "user-requested fixed off-peak convention recorded by the runtime",
+    "calculation": "input_tokens * 1/1,000,000 + output_tokens * 4/1,000,000"
+  },
+  "all_calls_accounting_complete": true,
+  "platform_ledger_costs_rmb": {
+    "coupon": 0.146918,
+    "headlines": 0.227765
+  },
+  "official_standard_costs_rmb": {
+    "coupon": 0.293836,
+    "headlines": 0.45553
+  },
+  "official_standard_total_rmb": 0.749366,
+  "course_budget_scope": "development",
+  "course_budget_rmb": 20,
+  "course_budget_cost_rmb": 0,
+  "all_standard_rate_costs_within_rmb20": true,
+  "evidence": [
+    "configs/model_registry.flash.json",
+    "configs/evidence/flash_20260910_prices_cn.jpeg.base64.json",
+    "configs/evidence/flash_20260910_release.html.base64.json",
+    "final_artifacts/billing/coupon_24trial_ledger.json",
+    "final_artifacts/billing/headlines_24trial_ledger.json",
+    "docs/accounting/policy.md"
+  ],
+  "note": "Both figures use the same recorded token counts and exclude cache discounts and free credits. The platform ledger was explicitly configured for the official off-peak schedule (1/4 CNY per million); the standard-price reconciliation applies the 2026-10-21 official standard schedule (2/8 CNY per million) so the RMB 20 cap can be checked without relying on the lower off-peak figure. These runs are development-scope, so the course-budget charge is zero; the standard-rate total is still well below RMB 20."
+}

@@ -1,40 +1,27 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-30T12:55:02.746762+00:00",
-  "scope": "Updated frozen source; historical task results retained with their original runtime identity; matching reruns required.",
+  "generated_at": "2026-11-30T23:33:53+08:00",
+  "scope": "Frozen mixed-source final submission: Coupon from the active source and retained previous-source Headlines, both complete 24-trial tasks, final models/predictions, decisions, environments, complete ledgers, final report and verified frozen source bundle.",
   "package_root": "D:\\Python Project\\submission",
-  "runtime_sha256": "57487ede3e8d83583a060615499cff36d5483106dff3236e80201759cd560d0e",
-  "frozen_manifest": "releases/generalization_v2/frozen_manifest.json",
-  "frozen_manifest_sha256": "b5daa698ae197bfc2224de020164471370ea53fd3af07d6195f36cdece3201b1",
+  "runtime_sha256": "07c7154aaba30eec7e331a95336d92162a5b343f288a18d377f7df252d79f45e",
+  "same_source_for_both_tasks": false,
+  "frozen_manifest": "releases/final_v3/frozen_manifest.json",
+  "frozen_manifest_sha256": "4297d3d84bc98f105cf2c4bb8d9c7310ccd5caab36ffa8a8639814579a76a71e",
   "final_freeze": "FINAL_FREEZE.json",
-  "file_count": 727,
-  "total_bytes": 939729613,
+  "file_count": 888,
+  "total_bytes": 941343959,
   "excluded": [
     "PACKAGE_MANIFEST.json (this file)",
     "transient TeX auxiliaries and Python caches",
+    ".pretrained_cache/ (external pretrained weights, reproducible via setup script)",
     "raw trial experiments/ and preprocessing_cache/ directories",
-    "the failed partial 20-trial Headlines run and its partial ledger"
+    "the failed partial 20-trial Headlines run and its partial ledger",
+    "the below-threshold current-source Headlines rerun and its ledger; the stronger previous-source Headlines artifact is retained"
   ],
   "files": {
     "AI_USAGE.md": {
       "bytes": 293,
       "sha256": "393d17971dbfe75ca13535f256bd6c57536e3931ed8f855a96265cd21b991059"
-    },
-    "FINAL_FREEZE.json": {
-      "bytes": 6755,
-      "sha256": "d1b30ae1d0b4b396fcda0e5469397d5f02aaf32569a48073f0e436370a305e80"
-    },
-    "MISSING_ITEMS.md": {
-      "bytes": 1580,
-      "sha256": "e2951e81e98da6fa95496af3b9f89578369d6ebab8f47f05ea96eb07275c5525"
-    },
-    "README.md": {
-      "bytes": 4281,
-      "sha256": "b53105addc76aff10570fef2b0176660579ad9dec93304a61530d0e13cdc6db4"
-    },
-    "configs/README.md": {
-      "bytes": 1062,
-      "sha256": "b60bf82cb6a5170abf9215511366e093d57a4c8066e6e060825cb4f30b655cb8"
     },
     "configs/evidence/.gitattributes": {
       "bytes": 8,
@@ -80,6 +67,10 @@
       "bytes": 1451,
       "sha256": "d347e477fca4c27b07b89c252eae7fe92438513f18769c5483f11c189d7cf078"
     },
+    "configs/README.md": {
+      "bytes": 1062,
+      "sha256": "b60bf82cb6a5170abf9215511366e093d57a4c8066e6e060825cb4f30b655cb8"
+    },
     "configs/released.example.json": {
       "bytes": 401,
       "sha256": "359ab1381d8d6c19b121fbc0e6539d64a58f49a229abec7e5ac946fa56972012"
@@ -96,14 +87,6 @@
       "bytes": 391,
       "sha256": "737784551b93c89fbe8802f621ce797fe7d4cd4f4067363a316faa602a75b11e"
     },
-    "docs/README.md": {
-      "bytes": 1726,
-      "sha256": "c66b3c13a299f03e3df3d47f4720e708f3ccb9963071e74391f15f57ef93a3ae"
-    },
-    "docs/accounting/README.md": {
-      "bytes": 2595,
-      "sha256": "efef2f6ae11a2a5294997598a5fa28c1f58896ddade27597676d346340623873"
-    },
     "docs/accounting/ledger_inventory.json": {
       "bytes": 1602,
       "sha256": "bf2d9c526d82a4a2052d8933f085fa1047dab01b2b3319700e754e1f69e75ec1"
@@ -116,6 +99,10 @@
       "bytes": 2153,
       "sha256": "46a2b7cf39d0cf9ce5c1f118366c0f9b51fac41ead428e36e11f0530754ed664"
     },
+    "docs/accounting/README.md": {
+      "bytes": 2595,
+      "sha256": "efef2f6ae11a2a5294997598a5fa28c1f58896ddade27597676d346340623873"
+    },
     "docs/architecture.md": {
       "bytes": 8965,
       "sha256": "9c0073a0acbbfaae0c6b9db50bae1fe150ce6b0173cd271e129fc31ea99d997a"
@@ -125,8 +112,8 @@
       "sha256": "64fb4dbd2ce8cb87abf4572ef9ed065f7018be8da92c6be1932ae3f9ad4e2de2"
     },
     "docs/development/current_results.json": {
-      "bytes": 2237,
-      "sha256": "0ae768eb6a4da349a32adedd3ebc0dc71cfaa3a48ada04df925302f27922e418"
+      "bytes": 2840,
+      "sha256": "b7d2497ef8019517ee940d57cb7fff9dd693da4e52e53abb82cbf001b94c7a19"
     },
     "docs/development/experiment_log.md": {
       "bytes": 5364,
@@ -139,6 +126,10 @@
     "docs/development/final_results.md": {
       "bytes": 3374,
       "sha256": "796c7874301de223aef9ef4cf541d6ac3338b8d73b02c62c85aba0ed88ffec1d"
+    },
+    "docs/development/generalization_extensions.md": {
+      "bytes": 2671,
+      "sha256": "896412e316ad07d789cf83064ee4ab85ad10959c7d32ef56fbf0f1b0f0b4bccb"
     },
     "docs/development/recommendation_review.md": {
       "bytes": 7047,
@@ -173,268 +164,252 @@
       "sha256": "c82579174ec4e0bf12c5fd4c2d9a1a6b034429ea0898861ef94e8ae8f4f7fd36"
     },
     "docs/guides/requirements_status.md": {
-      "bytes": 7476,
-      "sha256": "8a17a00d97e67bf9071dc3f4b9789e3d5501e371ea9e8a49ae109d548cf9a085"
+      "bytes": 7598,
+      "sha256": "461eb66c36dcb15803fda1d1267cdcbfa2a7ca621c13ca334d640f0072ce536c"
     },
-    "docs/report/README.md": {
-      "bytes": 478,
-      "sha256": "0d5a55427f57b7680e3cdb5bc43ec95333ac6b8098f044e24e3146f1d8d1f537"
+    "docs/README.md": {
+      "bytes": 1726,
+      "sha256": "c66b3c13a299f03e3df3d47f4720e708f3ccb9963071e74391f15f57ef93a3ae"
     },
     "docs/report/latex/BUILD.md": {
       "bytes": 771,
       "sha256": "8abc97b266742d98132aa7c15e773b71c271d272932cb7b0a67148077f9822e9"
     },
-    "docs/report/latex/IEEEtran.cls": {
-      "bytes": 281957,
-      "sha256": "da751920a317ed318b7b5cd7fa585a6cc7d28502d457856382e9be24b10a3bd7"
-    },
     "docs/report/latex/figures/current_validation.png": {
       "bytes": 122386,
       "sha256": "388d6ef096e8f06a4c2f7c0601a806c0fb742ddaf4253376ba51e1138685885a"
     },
+    "docs/report/latex/IEEEtran.cls": {
+      "bytes": 281957,
+      "sha256": "da751920a317ed318b7b5cd7fa585a6cc7d28502d457856382e9be24b10a3bd7"
+    },
     "docs/report/latex/report.pdf": {
-      "bytes": 189179,
-      "sha256": "8db4a5a704a2313eed7e57008f3cd84fadc9571205985661f19fb59c4b68f02f"
+      "bytes": 190477,
+      "sha256": "e16bed01e2c147a168a31b8189c6a47695f3d918024b38801a8a0e629419265b"
     },
     "docs/report/latex/report.tex": {
-      "bytes": 30523,
-      "sha256": "3a88a321268ad8bc1c7b507c6f5011c9188f5d43c87750a8fbdc81988b770d6d"
+      "bytes": 31919,
+      "sha256": "073b0d320b91bf0af24eaf086d85c11107981df54a6bb699a573fa68567b1b47"
+    },
+    "docs/report/README.md": {
+      "bytes": 478,
+      "sha256": "0d5a55427f57b7680e3cdb5bc43ec95333ac6b8098f044e24e3146f1d8d1f537"
     },
     "docs/report/report.pdf": {
-      "bytes": 189179,
-      "sha256": "8db4a5a704a2313eed7e57008f3cd84fadc9571205985661f19fb59c4b68f02f"
-    },
-    "final_artifacts/DECISION_RECORD.md": {
-      "bytes": 2967,
-      "sha256": "f044f2ac7f84ac900abc69078e94afaf5fee2aad0ad06ee46687d3d84d50f363"
-    },
-    "final_artifacts/FINAL_RESULTS.json": {
-      "bytes": 8082,
-      "sha256": "1670e9c60ce44c227d08730b0bdb1fa94ac05ff1d01c8b6297406694dab85872"
-    },
-    "final_artifacts/MODEL_ELIGIBILITY.json": {
-      "bytes": 2558,
-      "sha256": "560fe25c8407d8bc2b2d5e30613dd370f4b2956f4aa6871945950caa74473016"
-    },
-    "final_artifacts/PREVIOUS_FREEZE.json": {
-      "bytes": 6457,
-      "sha256": "4eff7964e1c9cf153c587f968a30c7f3f311e7908b72d0dda6a5d0ee6ec46a35"
-    },
-    "final_artifacts/README.md": {
-      "bytes": 3187,
-      "sha256": "0d0906052ad7e973453a6832cfb6a677bef13f6b90ce3023131d96e9b3dbee9c"
+      "bytes": 189702,
+      "sha256": "4ec3d8ea62eac7922552cd789eacb11055dca4c411ff8c73f2d4f31bff1eaac3"
     },
     "final_artifacts/billing/coupon_24trial_ledger.json": {
-      "bytes": 36401,
-      "sha256": "33987a3f3f22a75408dc08138b5939976d6e7083e9eb95d6503bf14d591784e0"
+      "bytes": 36589,
+      "sha256": "a855cf5f5bffb753e96626c904b62588a8d947d30fb6c3ce406686354c1ce2a2"
     },
     "final_artifacts/billing/headlines_24trial_ledger.json": {
       "bytes": 36915,
       "sha256": "36cb676a7dd4bb447454206a31924b4e086064f6323b7de305a9b2d9b64d413c"
     },
     "final_artifacts/billing/ledger_inventory.json": {
-      "bytes": 1602,
-      "sha256": "bf2d9c526d82a4a2052d8933f085fa1047dab01b2b3319700e754e1f69e75ec1"
+      "bytes": 1743,
+      "sha256": "80431245b6b267cca71bc4972ed3bfa4310744ce0a785757961179805fec7fb8"
     },
     "final_artifacts/billing/pricing_confirmation.json": {
-      "bytes": 2153,
-      "sha256": "46a2b7cf39d0cf9ce5c1f118366c0f9b51fac41ead428e36e11f0530754ed664"
+      "bytes": 2630,
+      "sha256": "3fdddaf31a7da68f8e966273c6525cc9520d937a11fab75de72cee529214b489"
     },
     "final_artifacts/coupon/agent/environment.json": {
       "bytes": 6573,
       "sha256": "0827112978ba2185867f6d6ee76287dbd0aa2e4d6f0a7333907cd28d6657d4f6"
     },
     "final_artifacts/coupon/agent/events.jsonl": {
-      "bytes": 82391,
-      "sha256": "5f14bae4488b07d77f0af330867ae0f7eb311e9afd8cf4b849e85574a4364f4a"
+      "bytes": 86311,
+      "sha256": "841e943796e8533ce2bd486165886622901d3148e17b0ad6dd084c76d5429537"
     },
     "final_artifacts/coupon/agent/manifest.json": {
-      "bytes": 134229,
-      "sha256": "6b8e1c0137893b3fd4ecbd0e7dcd1cc92fd9fd31f502bbb7f65db07fe5910cf3"
+      "bytes": 134267,
+      "sha256": "d1d66367bba094e9fb673cb006855e2f54a347ef3c601244bdc709124fd100c5"
     },
     "final_artifacts/coupon/agent/model.joblib": {
-      "bytes": 37836628,
-      "sha256": "02efbacfadfae5ee72f6daa2e48933eb91910a97c78cc7e4818d72ba377b6a61"
+      "bytes": 37836684,
+      "sha256": "1729ee5869d5cc70ed0bacfa715e9047c899458873a4471e0ffb54ef7efec50b"
+    },
+    "final_artifacts/coupon/agent/model_calls/0947fb9d30e14f78923b9149c11fe5e3.response.json": {
+      "bytes": 11044,
+      "sha256": "bb6f1eb79666c98bd9205d000a14f8411b459cb5ea6f851b5247abe6e5e06bf4"
+    },
+    "final_artifacts/coupon/agent/model_calls/0a3cef67a8574c9d8412b32393666d9e.response.json": {
+      "bytes": 9782,
+      "sha256": "814df19a4ae09fcdda7abb8058081d57e72ef10dcec743af95187d99e9b4b1e5"
+    },
+    "final_artifacts/coupon/agent/model_calls/2740fdf8d8424e7f97a540e445643b69.request.json": {
+      "bytes": 8050,
+      "sha256": "f23b55bae5cdba3c4203f5e67c864e15d7d8284db21998fd6b67155ab1a7c742"
+    },
+    "final_artifacts/coupon/agent/model_calls/2a67f4c0ce7c41f192d8ddfbf670fb2c.response.json": {
+      "bytes": 6156,
+      "sha256": "e397af9dbed01218b67e9b2139afc8980e249f9b510939eaa3dacf879d36cefe"
+    },
+    "final_artifacts/coupon/agent/model_calls/2c20f19dc9e142e5a8f0ac93d913d3ef.request.json": {
+      "bytes": 7672,
+      "sha256": "d652998d800f9ef7ed3fda1721f1ca18b48f9bbe4366d2dee84041cff8bdf88e"
+    },
+    "final_artifacts/coupon/agent/model_calls/2ee92d680da24c6694b9d65ef2df4693.response.json": {
+      "bytes": 12943,
+      "sha256": "b4f6df9b62aeb632ddf150145d4f3484ecee26f861acf549ca0aef920b5f19d6"
+    },
+    "final_artifacts/coupon/agent/model_calls/31e30beda2f74621990c414ddca22b3a.request.json": {
+      "bytes": 7799,
+      "sha256": "34c0ac8b56716732109d7538d8d77a3d6633bdcd2c3700cc64fdf62b1a53093b"
+    },
+    "final_artifacts/coupon/agent/model_calls/41c015f298204475ac6e598cba398ac3.response.json": {
+      "bytes": 8773,
+      "sha256": "3c2572850ab192cde8c06582dd96955298e5aba80c145165f64fef363a5369ed"
+    },
+    "final_artifacts/coupon/agent/model_calls/42e2e93dc47346948b8d4cd992ffbecf.request.json": {
+      "bytes": 7650,
+      "sha256": "6043ce0bfba839bd2120c86b3aabc92006b84ce2f4124cb5f4bb16f0045789fe"
+    },
+    "final_artifacts/coupon/agent/model_calls/430e2604966f493cbf96f0f80c05eb73.request.json": {
+      "bytes": 7519,
+      "sha256": "faf76ca01610699107c4cd6b0c5425b0823435260e6dfd739ee1d62cc3679c7f"
+    },
+    "final_artifacts/coupon/agent/model_calls/48f30ec7ef464e1896142302f7c348c7.request.json": {
+      "bytes": 8398,
+      "sha256": "d5e7164aa27acf5291d75c7f593c9025b2ff395d722d316e7b2348193b7ad190"
+    },
+    "final_artifacts/coupon/agent/model_calls/498e8486c291419595725fef323213c0.response.json": {
+      "bytes": 7818,
+      "sha256": "fb90129c519d9121ed035c30af4e4cb005d3d59a46be9f42945e407a1a2cfc43"
+    },
+    "final_artifacts/coupon/agent/model_calls/50b064e57b294eb595ed007ca3f5d65f.response.json": {
+      "bytes": 5920,
+      "sha256": "4196fde25499f3706d65c06defd7c67659938ed5af297ef9479ab68799127933"
+    },
+    "final_artifacts/coupon/agent/model_calls/531e8c723bfd4e4494dc272d0c71207d.response.json": {
+      "bytes": 10670,
+      "sha256": "d619ba8b465479877870d08572d13e3d5eec7fcbcb39b06f8c26aa0712e6d00e"
+    },
+    "final_artifacts/coupon/agent/model_calls/5418dd5e039d48cc9a3f859d3ebe72bc.response.json": {
+      "bytes": 7095,
+      "sha256": "6ab9de77e32713c4c319bab3f6a4cce317bde27ef2045e8caa0b8a9523bf4bd3"
+    },
+    "final_artifacts/coupon/agent/model_calls/5506938961194cb1bdfaefde49dcbc61.request.json": {
+      "bytes": 7632,
+      "sha256": "848f325940e16ce4e052e5c6ec1cffab2bc799e959ef65de74950eaba31bb2c4"
+    },
+    "final_artifacts/coupon/agent/model_calls/566e6800fe3e4b709bf257bc25ddcb14.request.json": {
+      "bytes": 7753,
+      "sha256": "bdbb658cb15026c3cd5f32aa3a4f541e06a2493ac6f82d9b2daef3e126e58677"
+    },
+    "final_artifacts/coupon/agent/model_calls/5678d35e347945c9bfcd18f7ba896097.request.json": {
+      "bytes": 7701,
+      "sha256": "427abfdc100604417c107dfb8df0922ac3a03450b4e9660db6bffcfc2a4f5f9c"
+    },
+    "final_artifacts/coupon/agent/model_calls/627394fe91de4931844b935c637a5ab9.request.json": {
+      "bytes": 7750,
+      "sha256": "d4bc2bfaec4bb31a55994cdc1cacac4fd018ad54054f8e1372b61d52638ffa6f"
+    },
+    "final_artifacts/coupon/agent/model_calls/66e1f109f61d42ba9388720f3555a066.response.json": {
+      "bytes": 5141,
+      "sha256": "4d67b2efc5608e5312b853e39a56350c04b5afe471f4a36c300d592baeffd917"
+    },
+    "final_artifacts/coupon/agent/model_calls/774d31b4c95249d48e7e707af538e986.request.json": {
+      "bytes": 7780,
+      "sha256": "758efdea10528d4ded97ff689b4464d64896a4cabcbb5a1ca53dece7296e4bb6"
+    },
+    "final_artifacts/coupon/agent/model_calls/7ce736b19dce4a19a7f363ae4d6e907f.response.json": {
+      "bytes": 10703,
+      "sha256": "6e1c2239f7d3787dbe58eb0c5a77f028df7fd11bec1204987c0f13f6838f90e6"
+    },
+    "final_artifacts/coupon/agent/model_calls/823d65b527974d388482e53f6d5c9741.request.json": {
+      "bytes": 7711,
+      "sha256": "72ae98f6b20329aa389999650c093a249ca8b995c027bb8765059d139f6ceaea"
+    },
+    "final_artifacts/coupon/agent/model_calls/8792189f35a3445f8f843f288dda2da3.response.json": {
+      "bytes": 3991,
+      "sha256": "e51859556f525bd9a4b7565fef07d928e6d46b11c563d08d1c0969a96284ec6a"
+    },
+    "final_artifacts/coupon/agent/model_calls/89ae5e3fb9ac4824a976ffff0e77d745.response.json": {
+      "bytes": 8464,
+      "sha256": "c166d8a55359eabb8cefab292b063c2a2ed1aac715fd07b91bc49049fd44b0d7"
+    },
+    "final_artifacts/coupon/agent/model_calls/8d361fd4688c4cccaa87f528e90e6b52.response.json": {
+      "bytes": 6722,
+      "sha256": "2dfc5cc28d0b528f5439f4b0122bd2848eeb0580a0d94d86d81f408236944243"
+    },
+    "final_artifacts/coupon/agent/model_calls/8e48aef757d0486fb1eca5080b55c1c2.request.json": {
+      "bytes": 7221,
+      "sha256": "48defbdbb3b9acfcde32c005abbee435d8da5f330ac080e97f3caefe090563bd"
+    },
+    "final_artifacts/coupon/agent/model_calls/ad1148e184da4041a68229f14da42378.response.json": {
+      "bytes": 10475,
+      "sha256": "4f4f4826dceda79b76c5425de0619718b8599e5225540d725ed9a6b16172acf6"
+    },
+    "final_artifacts/coupon/agent/model_calls/b1299542e04440d7a5b5938ff469dbf9.request.json": {
+      "bytes": 8108,
+      "sha256": "cfacc3b9f6f41262d1a4dcf91239294b16846ea6426c90048cc704ffc578dd25"
+    },
+    "final_artifacts/coupon/agent/model_calls/b920ec25038d46e49c4a8bf7e12d0b02.request.json": {
+      "bytes": 7695,
+      "sha256": "059b9002c23cc060b6b1c64683348199091ebe05e3c3579a9f196478dc711f3b"
+    },
+    "final_artifacts/coupon/agent/model_calls/caa69e0ac21b4ac2b732f1395afa08f2.request.json": {
+      "bytes": 7710,
+      "sha256": "193abd10708c87b7947b5c43b35b1f97f8c51ccd40db83abe64e7ec85b07a08e"
+    },
+    "final_artifacts/coupon/agent/model_calls/cc3dbfaa325d43b2ae3bffa005bd681c.response.json": {
+      "bytes": 6176,
+      "sha256": "f1633982c48ae067371c17305f76c818c52fef1c67884e418fbcf5d6d2671f63"
+    },
+    "final_artifacts/coupon/agent/model_calls/ce673d6e5cc84d39bd2f0cc02154e446.request.json": {
+      "bytes": 7739,
+      "sha256": "f714d6fc1af92ffa64b365705032d120de53539319c1066048449a996df06fac"
+    },
+    "final_artifacts/coupon/agent/model_calls/d08d95b5ce3f4269afa19fa097d0749d.request.json": {
+      "bytes": 8050,
+      "sha256": "94fbda8981d4aa1fa0b4c2576449efbc58657e86ab159c7eaa8421e925dbd5c7"
+    },
+    "final_artifacts/coupon/agent/model_calls/d08db0dd3db24e61a21d491e05f96aa4.response.json": {
+      "bytes": 5113,
+      "sha256": "245d62f6c617340b3ab058ba610fe6a351641b6cfa3b85005ddf1c98f6b57dd7"
+    },
+    "final_artifacts/coupon/agent/model_calls/d133cce2c9c14ae48da9eec05f234293.response.json": {
+      "bytes": 8072,
+      "sha256": "3ec074cc40235eb54d99770f5e6f0acc894be6d031a4026d7a35553d0f8e14a1"
+    },
+    "final_artifacts/coupon/agent/model_calls/d3acc98a0ae04a39a3f9318e4319c789.response.json": {
+      "bytes": 18407,
+      "sha256": "6e149d8a95ef72e97d9b2359728af099514bf804d229a336d567a973e48025df"
+    },
+    "final_artifacts/coupon/agent/model_calls/d5ca5e83e0134b1d810b009bba6d2719.response.json": {
+      "bytes": 23577,
+      "sha256": "46f195373da0475668dafba9cd52edfec0639723838f29c02b1ba1b8d57ef632"
+    },
+    "final_artifacts/coupon/agent/model_calls/d781303e7a5841cc9cea52080df258ad.response.json": {
+      "bytes": 10763,
+      "sha256": "0987b3a6a8e4f9fab76f0222ce73556d1fb594bd035bdbfd9f2c5f1d243cbbdf"
+    },
+    "final_artifacts/coupon/agent/model_calls/d803af7dfaa344078dc8f3af8ea8ca53.request.json": {
+      "bytes": 7671,
+      "sha256": "287a3241b17e1f4ffb67a391c25290fdd1f2cfa955305e8d7be4527ff6bda08d"
+    },
+    "final_artifacts/coupon/agent/model_calls/deb8983f0efb4290a6b7df5a4cbcc174.response.json": {
+      "bytes": 20094,
+      "sha256": "63259391648a6f82ee8b276235728b63ec119937a76a58a5aad5ce05390ba8d4"
+    },
+    "final_artifacts/coupon/agent/model_calls/df8e4deadece4e50a104fe0f90814339.request.json": {
+      "bytes": 8496,
+      "sha256": "3eb665aae023cc0dfe3f4be1bfcfb74930497c5ad11bbcce386483f8a7260e84"
+    },
+    "final_artifacts/coupon/agent/model_calls/e7f24269f0f34a8dab8d0696415cf0f4.request.json": {
+      "bytes": 6181,
+      "sha256": "b2d3a03d73227a045cb4be79183aec407ae64e0260486b303c9eb215e768a48c"
+    },
+    "final_artifacts/coupon/agent/model_calls/f54f5d49f2fd4ad5a85cca8e1674430e.request.json": {
+      "bytes": 8395,
+      "sha256": "9e498c7c2b9496c8e61b8e581f8709ff7d69b6dad4ce6ea8646d0b563330552d"
     },
     "final_artifacts/coupon/agent/model_calls.jsonl": {
-      "bytes": 30841,
-      "sha256": "a2a95620bae995548854c7915d20675c7a34efb8a818a1d05fb4980454e075aa"
-    },
-    "final_artifacts/coupon/agent/model_calls/00e1aa195cb24e57b479e089fbe89c07.request.json": {
-      "bytes": 7742,
-      "sha256": "308718d45134697a89844a1bffa461081061fe61fb46f66fc304c09917e001d6"
-    },
-    "final_artifacts/coupon/agent/model_calls/06cbf86adb5142d7a04d7f45c1f1efc5.response.json": {
-      "bytes": 6633,
-      "sha256": "1f0df006ee021996b1e78cfaf8401f599c1da5fdc02ec21bd1404fc54d05eb37"
-    },
-    "final_artifacts/coupon/agent/model_calls/1438114ca72f44bdae891923a33759aa.response.json": {
-      "bytes": 6651,
-      "sha256": "6030cd3d51e1126f739c15fa318fd7bb18ec9dd914e1e09b40dd2fac1ab3853b"
-    },
-    "final_artifacts/coupon/agent/model_calls/1b46f4e9c6a0459bb0939435d97e78ab.request.json": {
-      "bytes": 7400,
-      "sha256": "4c1a2a8ff7c2dc33a9c4c9a6ca655566b6626b3801a1384e8317f3e95a12fd2d"
-    },
-    "final_artifacts/coupon/agent/model_calls/1cf58c9d96264bfcaef5c5c4138f03cb.request.json": {
-      "bytes": 7620,
-      "sha256": "f3f987d6e89f53f41ff21637251d565952cf8cca25937a462d00fe38bcfd679f"
-    },
-    "final_artifacts/coupon/agent/model_calls/1eec3ee6faa04487a409eeebd0242f59.request.json": {
-      "bytes": 6127,
-      "sha256": "d10d8d4a735a55a78c77bfde53bbcfd2b86cb32db5a9deaecebc5eb7283f0bca"
-    },
-    "final_artifacts/coupon/agent/model_calls/3eb12c402fe14609bdc6e1e2275ce1e2.response.json": {
-      "bytes": 13664,
-      "sha256": "732d8e2cc4320735a637a78a8a10973bab8a48170e54b16436b1dd3d233ffa25"
-    },
-    "final_artifacts/coupon/agent/model_calls/3f1925f47a9a416b95abd4b0c4ea8f57.request.json": {
-      "bytes": 7938,
-      "sha256": "1421b20844397fb500647a0a986b62e9de4329e615d3eff7a5920b162d0b87d3"
-    },
-    "final_artifacts/coupon/agent/model_calls/41385eb8744742deb44de25359866186.request.json": {
-      "bytes": 7578,
-      "sha256": "2995166fd6a964f761dd3cb875efb599432e362485d6277e76ecf461b8b3a84e"
-    },
-    "final_artifacts/coupon/agent/model_calls/41748a74e76247cebd01e2bd20c6cb85.request.json": {
-      "bytes": 7966,
-      "sha256": "ff0fb72676785f2690dfe54ce80513e39a95dcee3aa03ccba7dad93cd8758b16"
-    },
-    "final_artifacts/coupon/agent/model_calls/4d1136118942442990e6ce35642d0949.request.json": {
-      "bytes": 7578,
-      "sha256": "72623cfbcf662f7be76bb7e2e13eb6cdec9ca2c9fd77b5b43997c620bbb115b5"
-    },
-    "final_artifacts/coupon/agent/model_calls/548148bac27e4585878f3e79c3949fd4.response.json": {
-      "bytes": 7188,
-      "sha256": "7c855715b1b4fa3db62e235cb18b0a9a62b692b4549a62a3a98cb3dfce2b866d"
-    },
-    "final_artifacts/coupon/agent/model_calls/563e3fa62a99407ba8830261f356640b.response.json": {
-      "bytes": 6568,
-      "sha256": "e6282c1f240e1830b62be5b55d19879af875e984d6f1a9250923bc6a7101b537"
-    },
-    "final_artifacts/coupon/agent/model_calls/5c56e5dfe85c4466bd9fef108f8a5ab1.request.json": {
-      "bytes": 7736,
-      "sha256": "4460ad3f55070341fbfd9d2ffa88cd61a16c8e937ec4828ab094ecd77a7eb644"
-    },
-    "final_artifacts/coupon/agent/model_calls/5e30671122b742979660bc36dc4c585a.response.json": {
-      "bytes": 9620,
-      "sha256": "cc4105987e33f5bf1b5b9a4178a983cb309f564bc3b7e5f034080e524092e0f3"
-    },
-    "final_artifacts/coupon/agent/model_calls/5f18824082914988983a6471103af215.request.json": {
-      "bytes": 7776,
-      "sha256": "32d2678f20a8b337d805bdd46b1b8bf8f17ce7c94805fd7fe7aa4b37253f8de7"
-    },
-    "final_artifacts/coupon/agent/model_calls/60602583cceb4ab78323ebd8a1fb1b67.request.json": {
-      "bytes": 7619,
-      "sha256": "fdf5949f3c7c93f24136acf3a6fff0a5d3fc8097e297f5f1866af99c8cdc1b7d"
-    },
-    "final_artifacts/coupon/agent/model_calls/683c1d21d1ab424697e6f073dc29e9d3.request.json": {
-      "bytes": 2196,
-      "sha256": "259b1009e6f221acdd23c4bc6f46bb6ef0726033b436eb2046193375b12bc92f"
-    },
-    "final_artifacts/coupon/agent/model_calls/8123f55a5f284913a7dcfe875db99a6e.response.json": {
-      "bytes": 8634,
-      "sha256": "ad6d7bc34434ea4d7e391d834aa78cb73159d4e0c3474948a2efb635d8cb1cf1"
-    },
-    "final_artifacts/coupon/agent/model_calls/85b940b10b7441fd9fe9fc6230aae922.request.json": {
-      "bytes": 7935,
-      "sha256": "025151fe2780523e3d4b53dd887bbc6daba596dc0dc608a89f5ec7ed03811ac4"
-    },
-    "final_artifacts/coupon/agent/model_calls/884d3c386f02431baa439000390edc99.response.json": {
-      "bytes": 9682,
-      "sha256": "f3069551f429e1c0417595070f8edd9bfc92859fdfdaf814391de71cc37a52ee"
-    },
-    "final_artifacts/coupon/agent/model_calls/8c12e3a847564b4f98725bd516a39775.response.json": {
-      "bytes": 6049,
-      "sha256": "4466a8bc4612276c3313641d9e4b5a7cd05521d6cb769a23cb3540ae2b93e9c0"
-    },
-    "final_artifacts/coupon/agent/model_calls/8e28565c838246ec9c6ba0be83af4318.response.json": {
-      "bytes": 6834,
-      "sha256": "54d60cfb2413800c9b1a7e582186513f3639cd097ba5e45b5e0fac75402b850b"
-    },
-    "final_artifacts/coupon/agent/model_calls/8ed1185c454943fb8bb0b2511ede5d69.request.json": {
-      "bytes": 7926,
-      "sha256": "616f509060ceb7474ce5f4877dc752eacedafe764fe755d43db3d8fdacd565f4"
-    },
-    "final_artifacts/coupon/agent/model_calls/96af94c4592f4c9882bd770029e9640d.request.json": {
-      "bytes": 7882,
-      "sha256": "b110ef6c558d5462fc4850ebc21a6b6ea1e41937ec205ba09848ae9358ab288a"
-    },
-    "final_artifacts/coupon/agent/model_calls/99310520461b4a789a7772f47fd2cb8b.response.json": {
-      "bytes": 8293,
-      "sha256": "169d43d8f6eb949c84fd814acc3d904b947e98dc4ecbefb1c189dac78c973bea"
-    },
-    "final_artifacts/coupon/agent/model_calls/9c5030274c134373910f6af330ea0b24.request.json": {
-      "bytes": 7465,
-      "sha256": "08a8e058ea8e99aad85644c8f7f74c5a7847a79080ea0c663bb921039779040f"
-    },
-    "final_artifacts/coupon/agent/model_calls/9e9bd3299d4748d3bb570f1d48d17d5b.response.json": {
-      "bytes": 6948,
-      "sha256": "862fdb7800902778d8ecfe5eb3a25d372038b3a618e517465d34ddcd2d57e980"
-    },
-    "final_artifacts/coupon/agent/model_calls/a2920a37f3ea4702bd9131acb6b97f39.request.json": {
-      "bytes": 6978,
-      "sha256": "2e782a228c25d8af9f8b2053b182dc183b3272f8a8dbdb42210cf7fe989b13bd"
-    },
-    "final_artifacts/coupon/agent/model_calls/acb0ec4f57454445ace03a85db4b6516.response.json": {
-      "bytes": 12321,
-      "sha256": "f7ae7b86a444ca1c84a4217e8ca5595233282a6e944eaaacece7821989418450"
-    },
-    "final_artifacts/coupon/agent/model_calls/b95c5f79faea496390b6ee0d22a18140.response.json": {
-      "bytes": 4599,
-      "sha256": "052511b4a6c74a246e5f027c841e108696f157d5793138548f51d21bebfcec18"
-    },
-    "final_artifacts/coupon/agent/model_calls/b984aecc6bf047ea855120956e513b51.response.json": {
-      "bytes": 9788,
-      "sha256": "d329e1ecd8809119cb0b9c713e304bbebc1371f66cd8091ec0c9a00a7033f368"
-    },
-    "final_artifacts/coupon/agent/model_calls/bce0eafebf4b45dab189437c5a60dc91.response.json": {
-      "bytes": 8337,
-      "sha256": "87b85185ee8b4e34ddb3d7271dbfbf589f7080c214b30cbca31161e81165b574"
-    },
-    "final_artifacts/coupon/agent/model_calls/beae0becf8734165a29c0c1afc43be69.request.json": {
-      "bytes": 7749,
-      "sha256": "a2f652805b7f1f1f7a11e6f06659119157a50b928eb48e5a2c1599e062a0c042"
-    },
-    "final_artifacts/coupon/agent/model_calls/bf6ddb2a41ab46048678252c62c3fbd9.response.json": {
-      "bytes": 9602,
-      "sha256": "468849cab599f8dad920bc0278912120a2ad8c1b561619fbdace86f05ba26775"
-    },
-    "final_artifacts/coupon/agent/model_calls/cf838c75447640db92b1040322785301.response.json": {
-      "bytes": 8495,
-      "sha256": "c238666ddd8d45f5bbb711b706253dd63951ce89b4cdcc8f444c995c4cd5d363"
-    },
-    "final_artifacts/coupon/agent/model_calls/de2502cb1dfa4178b02573b801b56f38.request.json": {
-      "bytes": 7898,
-      "sha256": "26deb9935af3e10faf814b93589559f2e36ffa2db2be8cade4e0926e588bcdc8"
-    },
-    "final_artifacts/coupon/agent/model_calls/de2e35783fd34b06a0506ed11771dd28.request.json": {
-      "bytes": 7619,
-      "sha256": "d282c9a77853fdd5b3377a7284afd023537d07c41ff732ba2c9bb725f7ad74c0"
-    },
-    "final_artifacts/coupon/agent/model_calls/e82d725fed2046399754c46dd3696735.response.json": {
-      "bytes": 5731,
-      "sha256": "fd18da83edcd2b31f15d6ed0eb6e7c772cd2d9fde36a24aaf4a2820290a55b6f"
-    },
-    "final_artifacts/coupon/agent/model_calls/f0d286f2bcb54312ad4b220417e0e007.response.json": {
-      "bytes": 9754,
-      "sha256": "37dd2c7550c2c35f576bf7d8988bfd4fe2625b90ad8e6eb731fea249678e0267"
-    },
-    "final_artifacts/coupon/agent/model_calls/f35a9759c28c4ab98fa0b997c0cbf371.request.json": {
-      "bytes": 7716,
-      "sha256": "e6a08652ec626dfdd1f7fc7725e9e15c2733efd5eb3d56c509bec2602a51c79b"
-    },
-    "final_artifacts/coupon/agent/model_calls/f4fdec8fbb5b4573a037500eb192fafb.response.json": {
-      "bytes": 5561,
-      "sha256": "393a09e35daf072f38a44e805410d832077ad46df3ddddd68766ee55081ef713"
-    },
-    "final_artifacts/coupon/agent/model_calls/f87da4b707a44c4b9ea4e3f8d5634641.request.json": {
-      "bytes": 8096,
-      "sha256": "3a462a1862bd3bab1476367b61686b26101c87e31fcb9d6523d41f6c1afddaee"
-    },
-    "final_artifacts/coupon/agent/model_calls/fc9874328ecc4b2b80b95afb94108046.response.json": {
-      "bytes": 21641,
-      "sha256": "db6dd14ae4a37eeed74cca9dd3fc039adf520d213d36553ed362802a775a0592"
+      "bytes": 30902,
+      "sha256": "bf61a4ffba74c885be71e8ae5b5c9caff27db8a24d2f815d33c988a8b637a713"
     },
     "final_artifacts/coupon/agent/model_policy/evidence/flash_20260910_prices_cn.jpeg.base64.json": {
       "bytes": 80913,
@@ -449,20 +424,20 @@
       "sha256": "cc4f8ae1d48d9030e58b0fe6c45e4725c25e657ebf5c8646b52662a4988cf84c"
     },
     "final_artifacts/coupon/agent/model_usage.json": {
-      "bytes": 1109,
-      "sha256": "62a88b8cf19b387eb404a683ed7f446f79bd34288ad591313388d9fefb879c0c"
+      "bytes": 1145,
+      "sha256": "3f0810509ab3470852ad6056aaa7cdf01b899cee23381c5058d4e92af37d1227"
     },
     "final_artifacts/coupon/agent/planner_checkpoint.json": {
-      "bytes": 15692,
-      "sha256": "d856c91e8c579b774c7cb9f46082f86e894b7a55307e3fb7b84addfe0d47825f"
+      "bytes": 17405,
+      "sha256": "747b8e744b8df5ae9c089f806e435005cf7f81816f5dbf33e61a8090a0a48f4d"
     },
     "final_artifacts/coupon/agent/predictions.csv": {
       "bytes": 129733,
       "sha256": "74915e48829e354903c200ffa9655ec0eaafdedba46e84635ca1e211b5e59df9"
     },
     "final_artifacts/coupon/agent/predictions.csv.metadata.json": {
-      "bytes": 1548,
-      "sha256": "e8eeded464c42c4f9d49ba3288d93afd9d422e84cb0c6b4dc6018f7d6ea4634e"
+      "bytes": 1592,
+      "sha256": "fcac5c9d473f4068c98994718a46b7e3e08e7f7afe821df92242a7b55667faad"
     },
     "final_artifacts/coupon/agent/profile.json": {
       "bytes": 5908,
@@ -521,8 +496,8 @@
       "sha256": "1a6b9bbd5b98333d10ef38e4afb7381cf321fa4a1f64c2fdf8552dcd79819d01"
     },
     "final_artifacts/coupon/agent/source_snapshot/superagent/evaluation/nested_cv.py": {
-      "bytes": 2681,
-      "sha256": "ea16ffae4c5369aa135256a1aeb15dbb62856e02d523b263aea358f35e63aa56"
+      "bytes": 5060,
+      "sha256": "1afe618e5bcb8b0e960a3fade3894344ff14a41c3ebbad83593d00b30f97dd72"
     },
     "final_artifacts/coupon/agent/source_snapshot/superagent/evaluation/split_overlap.py": {
       "bytes": 1038,
@@ -561,8 +536,12 @@
       "sha256": "b3e811ff3f44ebf5012d41b6576f1093794ba0e8c58f4863f7648ac052625f48"
     },
     "final_artifacts/coupon/agent/source_snapshot/superagent/models/factory.py": {
-      "bytes": 27608,
-      "sha256": "7787e51af141ff8bfdf0c7d6deaf0f8dc2144d308d52b074d780b27a6bb9b777"
+      "bytes": 31058,
+      "sha256": "cd08fd0a38eb63e83c0cadeb07fac6c415777d37ae449eee0c43d4a5b7781dff"
+    },
+    "final_artifacts/coupon/agent/source_snapshot/superagent/models/fusion.py": {
+      "bytes": 2166,
+      "sha256": "3899c9bc2f3bb491e7b4fb35bcbcd216c14f96054cc81559f02cdf30d03057a5"
     },
     "final_artifacts/coupon/agent/source_snapshot/superagent/models/neural.py": {
       "bytes": 21202,
@@ -613,28 +592,28 @@
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "final_artifacts/coupon/agent/source_snapshot/superagent/planning/llm.py": {
-      "bytes": 23237,
-      "sha256": "cf633f7dd4a59634b428adc86c9514b7bff672e24bf3b235b3acec3da803a6f6"
+      "bytes": 23328,
+      "sha256": "0ef843f982d5a8ffb7e48709f0be263c9e1a2b2bedb8c56a9484fb3d8a5a0388"
     },
     "final_artifacts/coupon/agent/source_snapshot/superagent/planning/memory.py": {
       "bytes": 1556,
       "sha256": "30ef711f6a560bfae8521f2518d69bfc5555030d2c843797b31cf66365e6c923"
     },
     "final_artifacts/coupon/agent/source_snapshot/superagent/planning/proposals.py": {
-      "bytes": 10802,
-      "sha256": "936948967513f4953ae8eda01a22738e506268032ad3235407fba98ba8c02c4f"
+      "bytes": 11599,
+      "sha256": "aafe90786660ae23c03744eccd70e5d53307ae1e0b1808584fceaf2f7221fe6d"
     },
     "final_artifacts/coupon/agent/source_snapshot/superagent/planning/search/__init__.py": {
       "bytes": 218,
       "sha256": "6a101f4a72ef989dee04c57aa4c2ac4110762b1aa9daaa5e88c67b143d5b3ee8"
     },
     "final_artifacts/coupon/agent/source_snapshot/superagent/planning/search/allocation.py": {
-      "bytes": 5108,
-      "sha256": "fb8d28affb77ff49b05b2c42be58aa641577fbeb79023e97ee9a26e5f29228eb"
+      "bytes": 5393,
+      "sha256": "6bb9e9353117e1ee9872e32687a5a75eb9ff160fcdc0cbe309d562c7e4170107"
     },
     "final_artifacts/coupon/agent/source_snapshot/superagent/planning/search/candidates.py": {
-      "bytes": 28758,
-      "sha256": "56af2dd09703f773b13798d99795e2c7d4b8a2ce45bca06fbc3bff10e6e5d49e"
+      "bytes": 31551,
+      "sha256": "4a4b18e66fec1d9a9ce31aff304144bbc92eb2dc88eebfb69c3f95b8cd7f69e6"
     },
     "final_artifacts/coupon/agent/source_snapshot/superagent/planning/search_space.py": {
       "bytes": 265,
@@ -693,8 +672,8 @@
       "sha256": "8fef4d5cffe6d222d14a91a9bfa7f4e86053445a1e5ba1593ef5fbd18347fe27"
     },
     "final_artifacts/coupon/agent/source_snapshot/superagent/runtime/worker.py": {
-      "bytes": 7439,
-      "sha256": "174065d11465181054818ec4efb503ba1cc5924ec88ea5717b941ca1097d60af"
+      "bytes": 7824,
+      "sha256": "74c6c82990d12ace9f9e3f2461f84cab636873bd5e56ad6319cfba4644cf3371"
     },
     "final_artifacts/coupon/agent/source_snapshot/superagent/selection.py": {
       "bytes": 158,
@@ -713,36 +692,48 @@
       "sha256": "ba9a59858ad507169c56ee03a6227d284b1ef3ed0363c1004e30c373725ca3d0"
     },
     "final_artifacts/coupon/agent/summary.json": {
-      "bytes": 2002,
-      "sha256": "6ab44b61d19324eba96f67ec6e3fa4cea18aacb6be6310730f07ae711d3be574"
+      "bytes": 2043,
+      "sha256": "0cb6cd5d60c3a9f79c9fb91e0c776e0affabd4f289ca6a819fbb74f03c45f49e"
+    },
+    "final_artifacts/coupon/agent/task_model_calls.json": {
+      "bytes": 36589,
+      "sha256": "a855cf5f5bffb753e96626c904b62588a8d947d30fb6c3ce406686354c1ce2a2"
     },
     "final_artifacts/coupon/agent/trial_memory.json": {
-      "bytes": 6985,
-      "sha256": "bf32bebf585dfb3bb33b0b0d45ff6eed83544e9a6d780925f5023fe1ba9dd4c4"
+      "bytes": 6699,
+      "sha256": "9d62aaf94cc7400a39260ce92c246cf64eb790c436a1fecae1c0b22a9c526d77"
     },
     "final_artifacts/coupon/agent/trials.jsonl": {
-      "bytes": 32409,
-      "sha256": "a07a6f20dd479c0989824a7315b8f9e2d345ba8752a02c2d378245b0d27dfd0f"
+      "bytes": 33937,
+      "sha256": "0cba4b3e9feb8addf5fc3c5980944ccf21a1f44c275c67fc04e1f421fac47eba"
     },
     "final_artifacts/coupon/agent/usage.jsonl": {
-      "bytes": 27717,
-      "sha256": "a9c09b83e14460ffa6e4b286a012e6fe7ff87617d8fe939307938b2422bf5faf"
+      "bytes": 27866,
+      "sha256": "a3bb83dc9668be6e95a96a625f628acf10ef5f0e24d8cef61791ee142815d3a8"
     },
     "final_artifacts/coupon/task.json": {
-      "bytes": 1178,
-      "sha256": "44e658007defcebb6051a2b26ee8f9a63a030e0b1fd44477125ab72509f14f2a"
+      "bytes": 1199,
+      "sha256": "4ac06a96499613e3f57d529bb2c34dfa72c6a0adeba34ac6c4c0a85a73ea81e2"
     },
     "final_artifacts/coupon/test_evaluation.json": {
-      "bytes": 2461,
-      "sha256": "d248bb5dd3b62b5a32e84826a7822d8f43993d75af618b48e7b024d2d05cee0b"
+      "bytes": 2505,
+      "sha256": "7fe3e95109cf600948de9c2bbe37328434dc7763c7a3d1f11c2246b9138fe14a"
+    },
+    "final_artifacts/DECISION_RECORD.md": {
+      "bytes": 3661,
+      "sha256": "9d98fd0914b432e8913d20f18b91aa33630a198f85998634149ed75135fc6588"
     },
     "final_artifacts/evidence/assemble_evidence.py": {
       "bytes": 18033,
       "sha256": "95cb6e0d0d1a2d5a57a42a2bd0326d597a46b7c016ceefb914c13f8e3caa4169"
     },
     "final_artifacts/evidence/seal_package.py": {
-      "bytes": 8493,
-      "sha256": "20a391d83838859de9b9d87bf42cbfb0d2fcee596838bb886362c67a72c75ca0"
+      "bytes": 9759,
+      "sha256": "90cf3bdc39d34fdb585f1513cbfbf1ecfb074d8181919322b91ae7ebee37130d"
+    },
+    "final_artifacts/FINAL_RESULTS.json": {
+      "bytes": 8712,
+      "sha256": "0c6b23d8ccf89a2a0436a5a4223851d9a640118a6d2f5aa0770f626f052c7e45"
     },
     "final_artifacts/headlines/agent/environment.json": {
       "bytes": 6573,
@@ -759,10 +750,6 @@
     "final_artifacts/headlines/agent/model.joblib": {
       "bytes": 893518262,
       "sha256": "bd4b3f4f99e2f822398b52c8bb9345235a30f9db5866584707cec7adfed266a2"
-    },
-    "final_artifacts/headlines/agent/model_calls.jsonl": {
-      "bytes": 31467,
-      "sha256": "d22891216c52e639fb76d0b20da251020250dee46a173a88f77fa1a6bdb856ed"
     },
     "final_artifacts/headlines/agent/model_calls/141ad9d6933c4a9d80c8d3d21adc82ef.request.json": {
       "bytes": 9283,
@@ -939,6 +926,10 @@
     "final_artifacts/headlines/agent/model_calls/fac0d2b19b9c47a18fa673880c46d7e2.response.json": {
       "bytes": 19151,
       "sha256": "689b71cc361da2163c92b46926114e7204a288c95f082d1a8c7ddd1961dcaa8f"
+    },
+    "final_artifacts/headlines/agent/model_calls.jsonl": {
+      "bytes": 31467,
+      "sha256": "d22891216c52e639fb76d0b20da251020250dee46a173a88f77fa1a6bdb856ed"
     },
     "final_artifacts/headlines/agent/model_policy/evidence/flash_20260910_prices_cn.jpeg.base64.json": {
       "bytes": 80913,
@@ -1240,21 +1231,37 @@
       "bytes": 2481,
       "sha256": "9f8932c857b682355ca4eae6be1220b88c0d6dd52e44a8e39b10ee18caec2738"
     },
+    "final_artifacts/MODEL_ELIGIBILITY.json": {
+      "bytes": 2918,
+      "sha256": "4b2ace42c620ae7620730a08c5eb1059b809d55864698ece5d8bd901a86f8144"
+    },
+    "final_artifacts/PREVIOUS_FREEZE.json": {
+      "bytes": 6457,
+      "sha256": "4eff7964e1c9cf153c587f968a30c7f3f311e7908b72d0dda6a5d0ee6ec46a35"
+    },
+    "final_artifacts/README.md": {
+      "bytes": 3570,
+      "sha256": "5d122aca362f7d160fe5ef065d67a9a4c20bb989df1f9f12cc379c3a4a517346"
+    },
+    "FINAL_FREEZE.json": {
+      "bytes": 7634,
+      "sha256": "ccaa1499bb8449e4e22b482fedd69acd537b4437abf9af0d90a8e11b6be6620f"
+    },
     "main.py": {
       "bytes": 155,
       "sha256": "43d3f28921bb0b67045cb7bb458717b68634189bf28e349d4015d2e66b03b3b7"
     },
+    "MISSING_ITEMS.md": {
+      "bytes": 1155,
+      "sha256": "2339b644a49b5b86423dafda7f17ece292ed86c735bb3a74a1b0b27ede72d132"
+    },
+    "README.md": {
+      "bytes": 4542,
+      "sha256": "b7da6e9ecdb02b7a1f439d6a92436b2d8697a14d6939c89d01be44be72d3e4c1"
+    },
     "releases/final/AI_USAGE.md": {
       "bytes": 293,
       "sha256": "393d17971dbfe75ca13535f256bd6c57536e3931ed8f855a96265cd21b991059"
-    },
-    "releases/final/README.md": {
-      "bytes": 3518,
-      "sha256": "fb766ea1ee09c15428b4d1d27a7e0564a1f6f4600b70afa52aa9f5dc694d744a"
-    },
-    "releases/final/configs/README.md": {
-      "bytes": 1062,
-      "sha256": "b60bf82cb6a5170abf9215511366e093d57a4c8066e6e060825cb4f30b655cb8"
     },
     "releases/final/configs/evidence/flash_20260910_prices_cn.jpeg.base64.json": {
       "bytes": 80913,
@@ -1296,6 +1303,10 @@
       "bytes": 1451,
       "sha256": "d347e477fca4c27b07b89c252eae7fe92438513f18769c5483f11c189d7cf078"
     },
+    "releases/final/configs/README.md": {
+      "bytes": 1062,
+      "sha256": "b60bf82cb6a5170abf9215511366e093d57a4c8066e6e060825cb4f30b655cb8"
+    },
     "releases/final/configs/released.example.json": {
       "bytes": 401,
       "sha256": "359ab1381d8d6c19b121fbc0e6539d64a58f49a229abec7e5ac946fa56972012"
@@ -1312,14 +1323,6 @@
       "bytes": 391,
       "sha256": "737784551b93c89fbe8802f621ce797fe7d4cd4f4067363a316faa602a75b11e"
     },
-    "releases/final/docs/README.md": {
-      "bytes": 1726,
-      "sha256": "c66b3c13a299f03e3df3d47f4720e708f3ccb9963071e74391f15f57ef93a3ae"
-    },
-    "releases/final/docs/accounting/README.md": {
-      "bytes": 2595,
-      "sha256": "efef2f6ae11a2a5294997598a5fa28c1f58896ddade27597676d346340623873"
-    },
     "releases/final/docs/accounting/ledger_inventory.json": {
       "bytes": 1602,
       "sha256": "bf2d9c526d82a4a2052d8933f085fa1047dab01b2b3319700e754e1f69e75ec1"
@@ -1331,6 +1334,10 @@
     "releases/final/docs/accounting/pricing_confirmation.json": {
       "bytes": 2153,
       "sha256": "46a2b7cf39d0cf9ce5c1f118366c0f9b51fac41ead428e36e11f0530754ed664"
+    },
+    "releases/final/docs/accounting/README.md": {
+      "bytes": 2595,
+      "sha256": "efef2f6ae11a2a5294997598a5fa28c1f58896ddade27597676d346340623873"
     },
     "releases/final/docs/architecture.md": {
       "bytes": 8965,
@@ -1392,13 +1399,17 @@
       "bytes": 6558,
       "sha256": "564163412a20365a1c9842ea1773c406f5385c36a2435f73059d7749f7a55fed"
     },
-    "releases/final/docs/report/README.md": {
-      "bytes": 1434,
-      "sha256": "86e4d2ece6b89e73ec2b5c90532952081171a64901c42b000035cc673eb03989"
+    "releases/final/docs/README.md": {
+      "bytes": 1726,
+      "sha256": "c66b3c13a299f03e3df3d47f4720e708f3ccb9963071e74391f15f57ef93a3ae"
     },
     "releases/final/docs/report/latex/BUILD.md": {
       "bytes": 771,
       "sha256": "8abc97b266742d98132aa7c15e773b71c271d272932cb7b0a67148077f9822e9"
+    },
+    "releases/final/docs/report/README.md": {
+      "bytes": 1434,
+      "sha256": "86e4d2ece6b89e73ec2b5c90532952081171a64901c42b000035cc673eb03989"
     },
     "releases/final/frozen_manifest.json": {
       "bytes": 17795,
@@ -1424,6 +1435,10 @@
       "bytes": 1461,
       "sha256": "cc4f8ae1d48d9030e58b0fe6c45e4725c25e657ebf5c8646b52662a4988cf84c"
     },
+    "releases/final/README.md": {
+      "bytes": 3518,
+      "sha256": "fb766ea1ee09c15428b4d1d27a7e0564a1f6f4600b70afa52aa9f5dc694d744a"
+    },
     "releases/final/requirements-gpu.txt": {
       "bytes": 324,
       "sha256": "7da0a0b799e72f5f3ec45e971dd2c9777a1f3cace431e01cbdb7ec3751e69a98"
@@ -1431,10 +1446,6 @@
     "releases/final/requirements.txt": {
       "bytes": 138,
       "sha256": "8b1226ad12136d0a907e5346c0d71c81c600fa192273466ed5eb097f9f0695e8"
-    },
-    "releases/final/scripts/README.md": {
-      "bytes": 1352,
-      "sha256": "69238cfbaffbdd520812d0e2ef7284bb7fa4bdfc3fdd6185be0a4ea72924490d"
     },
     "releases/final/scripts/api/probe_hkust_api.py": {
       "bytes": 3755,
@@ -1467,6 +1478,10 @@
     "releases/final/scripts/probe_hkust_api.py": {
       "bytes": 239,
       "sha256": "5b289f26ddcc1317d5679059efee5bfcf62e4317bc5ae86dec441ada9c32188e"
+    },
+    "releases/final/scripts/README.md": {
+      "bytes": 1352,
+      "sha256": "69238cfbaffbdd520812d0e2ef7284bb7fa4bdfc3fdd6185be0a4ea72924490d"
     },
     "releases/final/scripts/reporting/decision_timeline.py": {
       "bytes": 1316,
@@ -1852,17 +1867,633 @@
       "bytes": 4052,
       "sha256": "1c5e76572f1e4d1a24c8d3f5facc3d84d33f9d6d26526c2b454a6100cb12c8ff"
     },
-    "releases/generalization_v2/AI_USAGE.md": {
+    "releases/final_v3/AI_USAGE.md": {
       "bytes": 293,
       "sha256": "393d17971dbfe75ca13535f256bd6c57536e3931ed8f855a96265cd21b991059"
     },
-    "releases/generalization_v2/README.md": {
-      "bytes": 4272,
-      "sha256": "7fa3206ec7f9906705fe7ded26d2e68ce47823464ed27f5348a4cfabaef8473d"
+    "releases/final_v3/configs/evidence/flash_20260910_prices_cn.jpeg.base64.json": {
+      "bytes": 80913,
+      "sha256": "cc35762c7da464c64c146b548ac8dc21b57d785dbb2369d7beba640681f2269c"
     },
-    "releases/generalization_v2/configs/README.md": {
+    "releases/final_v3/configs/evidence/flash_20260910_release.html.base64.json": {
+      "bytes": 37639,
+      "sha256": "c00510cf743ced9fa199a1170e3415dda606ca6e82f121ec8adf725918a5b7e1"
+    },
+    "releases/final_v3/configs/evidence/pro_20260813_prices.png.base64.json": {
+      "bytes": 610755,
+      "sha256": "79dcbc7e766ddec73ce0dc63b4ac476e7576c042205854959cfb8248d26aa61c"
+    },
+    "releases/final_v3/configs/evidence/pro_limits.html.base64.json": {
+      "bytes": 39451,
+      "sha256": "ed57623926cfe2251f122cd92fd66de3112245ddaa6decaa6ab87a9fccb9a7d7"
+    },
+    "releases/final_v3/configs/final_policy.json": {
+      "bytes": 711,
+      "sha256": "dbeca0c9d95ca4f9dc1efcc9b2ef1a2463d5559d9941e408487c802b185629cc"
+    },
+    "releases/final_v3/configs/final_policy.llm.example.json": {
+      "bytes": 525,
+      "sha256": "081909f3923c5b4bf0a34d4e2d6a5487273ba5be21316e38efde18bc2344b188"
+    },
+    "releases/final_v3/configs/image.example.json": {
+      "bytes": 385,
+      "sha256": "cfb36d97f343e4799675436c678014b93d770ec2e779afe43c0cb6d4a1986c48"
+    },
+    "releases/final_v3/configs/model_registry.flash.json": {
+      "bytes": 1461,
+      "sha256": "cc4f8ae1d48d9030e58b0fe6c45e4725c25e657ebf5c8646b52662a4988cf84c"
+    },
+    "releases/final_v3/configs/model_registry.json": {
+      "bytes": 1461,
+      "sha256": "cc4f8ae1d48d9030e58b0fe6c45e4725c25e657ebf5c8646b52662a4988cf84c"
+    },
+    "releases/final_v3/configs/model_registry.pro.json": {
+      "bytes": 1451,
+      "sha256": "d347e477fca4c27b07b89c252eae7fe92438513f18769c5483f11c189d7cf078"
+    },
+    "releases/final_v3/configs/README.md": {
       "bytes": 1062,
       "sha256": "b60bf82cb6a5170abf9215511366e093d57a4c8066e6e060825cb4f30b655cb8"
+    },
+    "releases/final_v3/configs/released.example.json": {
+      "bytes": 401,
+      "sha256": "359ab1381d8d6c19b121fbc0e6539d64a58f49a229abec7e5ac946fa56972012"
+    },
+    "releases/final_v3/configs/tabular.example.json": {
+      "bytes": 280,
+      "sha256": "9bf6aa06ecb6ac6dfdf6d95d8750cd5992b259785da1e78f3b1c18ed62ac25c2"
+    },
+    "releases/final_v3/configs/text.example.json": {
+      "bytes": 289,
+      "sha256": "6377e83beb81bfb3ecfcaf76b915053f5c514346f9eb215c5bd87b53b1f2007b"
+    },
+    "releases/final_v3/configs/unseen.example.json": {
+      "bytes": 391,
+      "sha256": "737784551b93c89fbe8802f621ce797fe7d4cd4f4067363a316faa602a75b11e"
+    },
+    "releases/final_v3/docs/accounting/ledger_inventory.json": {
+      "bytes": 1602,
+      "sha256": "bf2d9c526d82a4a2052d8933f085fa1047dab01b2b3319700e754e1f69e75ec1"
+    },
+    "releases/final_v3/docs/accounting/policy.md": {
+      "bytes": 4380,
+      "sha256": "fecff9f70b2282ffe20215a8f31559a536e9aae8c82c7258eff12a9593742590"
+    },
+    "releases/final_v3/docs/accounting/pricing_confirmation.json": {
+      "bytes": 2153,
+      "sha256": "46a2b7cf39d0cf9ce5c1f118366c0f9b51fac41ead428e36e11f0530754ed664"
+    },
+    "releases/final_v3/docs/accounting/README.md": {
+      "bytes": 2595,
+      "sha256": "efef2f6ae11a2a5294997598a5fa28c1f58896ddade27597676d346340623873"
+    },
+    "releases/final_v3/docs/architecture.md": {
+      "bytes": 8965,
+      "sha256": "9c0073a0acbbfaae0c6b9db50bae1fe150ce6b0173cd271e129fc31ea99d997a"
+    },
+    "releases/final_v3/docs/development/advanced_usage.md": {
+      "bytes": 8353,
+      "sha256": "64fb4dbd2ce8cb87abf4572ef9ed065f7018be8da92c6be1932ae3f9ad4e2de2"
+    },
+    "releases/final_v3/docs/development/current_results.json": {
+      "bytes": 2387,
+      "sha256": "055a56b8cc1f7c44a9d983340db9961be2af071905f85c965462965ecbf5bf7d"
+    },
+    "releases/final_v3/docs/development/experiment_log.md": {
+      "bytes": 5364,
+      "sha256": "3b479ffffa28e615f09385c52da206ab61d93a08048dc049404fc0245e41c8a0"
+    },
+    "releases/final_v3/docs/development/experiment_log_history.md": {
+      "bytes": 11188,
+      "sha256": "515c661e5c97d7bacdbec83e1f1cfec783767f8f2941bbe4c971c2b3122d112d"
+    },
+    "releases/final_v3/docs/development/final_results.md": {
+      "bytes": 3374,
+      "sha256": "796c7874301de223aef9ef4cf541d6ac3338b8d73b02c62c85aba0ed88ffec1d"
+    },
+    "releases/final_v3/docs/development/generalization_extensions.md": {
+      "bytes": 2671,
+      "sha256": "896412e316ad07d789cf83064ee4ab85ad10959c7d32ef56fbf0f1b0f0b4bccb"
+    },
+    "releases/final_v3/docs/development/recommendation_review.md": {
+      "bytes": 7047,
+      "sha256": "cd346be544b15e6e9f56fb79b65fef74ba4af47085cae5a0962f30ea34541462"
+    },
+    "releases/final_v3/docs/guides/api_usage.md": {
+      "bytes": 7705,
+      "sha256": "b4ca7a80fda552c9a43f447f8b9237156cce60a07b28099c3fa29ab1c747d6e5"
+    },
+    "releases/final_v3/docs/guides/environment_versions.json": {
+      "bytes": 909,
+      "sha256": "ea37905f6067c8ec2c1cf05b5ae7e01e7aebaff13d807cced7f5b609c059f68b"
+    },
+    "releases/final_v3/docs/guides/full_assignment_workflow.md": {
+      "bytes": 2830,
+      "sha256": "dc06d18881f039130457abd10fe27d68d017ddf4ea4e19a500d0fe6f010fa7bc"
+    },
+    "releases/final_v3/docs/guides/model_cache.md": {
+      "bytes": 3627,
+      "sha256": "8680b03632a4ddafe3a4fb0ac2a5e1606b44b7fc1f06ce1e4f0250bdde5b6142"
+    },
+    "releases/final_v3/docs/guides/quickstart.md": {
+      "bytes": 2874,
+      "sha256": "8b995766831b2b53d0d853474ca5d5044d1474c06a72b00dbf854bf2ac38d232"
+    },
+    "releases/final_v3/docs/guides/report_template.md": {
+      "bytes": 919,
+      "sha256": "58c2cdddd6d4527bbbffb66ea249b621a9386193a4397d9f4a89a62e0a33a356"
+    },
+    "releases/final_v3/docs/guides/reproducible_environment.md": {
+      "bytes": 3598,
+      "sha256": "c82579174ec4e0bf12c5fd4c2d9a1a6b034429ea0898861ef94e8ae8f4f7fd36"
+    },
+    "releases/final_v3/docs/guides/requirements_status.md": {
+      "bytes": 7714,
+      "sha256": "655802498b81de4e376ad0b98bd46e8b18f93da09dd363d0f6ff38f3119afabd"
+    },
+    "releases/final_v3/docs/README.md": {
+      "bytes": 1726,
+      "sha256": "c66b3c13a299f03e3df3d47f4720e708f3ccb9963071e74391f15f57ef93a3ae"
+    },
+    "releases/final_v3/docs/report/latex/BUILD.md": {
+      "bytes": 771,
+      "sha256": "8abc97b266742d98132aa7c15e773b71c271d272932cb7b0a67148077f9822e9"
+    },
+    "releases/final_v3/docs/report/README.md": {
+      "bytes": 478,
+      "sha256": "0d5a55427f57b7680e3cdb5bc43ec95333ac6b8098f044e24e3146f1d8d1f537"
+    },
+    "releases/final_v3/frozen_manifest.json": {
+      "bytes": 18251,
+      "sha256": "4297d3d84bc98f105cf2c4bb8d9c7310ccd5caab36ffa8a8639814579a76a71e"
+    },
+    "releases/final_v3/frozen_policy.json": {
+      "bytes": 996,
+      "sha256": "12803388eda31617eb7197e59d35381a204a630739cc860a950918755412a608"
+    },
+    "releases/final_v3/main.py": {
+      "bytes": 155,
+      "sha256": "43d3f28921bb0b67045cb7bb458717b68634189bf28e349d4015d2e66b03b3b7"
+    },
+    "releases/final_v3/model_policy/evidence/flash_20260910_prices_cn.jpeg.base64.json": {
+      "bytes": 80913,
+      "sha256": "cc35762c7da464c64c146b548ac8dc21b57d785dbb2369d7beba640681f2269c"
+    },
+    "releases/final_v3/model_policy/evidence/flash_20260910_release.html.base64.json": {
+      "bytes": 37639,
+      "sha256": "c00510cf743ced9fa199a1170e3415dda606ca6e82f121ec8adf725918a5b7e1"
+    },
+    "releases/final_v3/model_policy/registry.json": {
+      "bytes": 1461,
+      "sha256": "cc4f8ae1d48d9030e58b0fe6c45e4725c25e657ebf5c8646b52662a4988cf84c"
+    },
+    "releases/final_v3/README.md": {
+      "bytes": 4566,
+      "sha256": "4c3562b699889902df4efd45b8d36d8388f7ae5d27f1568f5f281cd53a7fe6f0"
+    },
+    "releases/final_v3/requirements-gpu.txt": {
+      "bytes": 324,
+      "sha256": "7da0a0b799e72f5f3ec45e971dd2c9777a1f3cace431e01cbdb7ec3751e69a98"
+    },
+    "releases/final_v3/requirements.txt": {
+      "bytes": 138,
+      "sha256": "8b1226ad12136d0a907e5346c0d71c81c600fa192273466ed5eb097f9f0695e8"
+    },
+    "releases/final_v3/scripts/api/probe_hkust_api.py": {
+      "bytes": 3755,
+      "sha256": "f146aa34ea0d977eabdac3ee4bca5df48900b35274413dcce6ecdfb316573299"
+    },
+    "releases/final_v3/scripts/api/reconcile_usage.py": {
+      "bytes": 1365,
+      "sha256": "e8c16ea18d8e9f2cb1d890dcd89819fa66f1615c215d0602fcbd89e5c0f02f24"
+    },
+    "releases/final_v3/scripts/benchmark.py": {
+      "bytes": 241,
+      "sha256": "92b7e0b9db711bcd9a4a7f3181eb57e4a86b69d430fcd8018959d187e09c4c50"
+    },
+    "releases/final_v3/scripts/check_artifacts.py": {
+      "bytes": 253,
+      "sha256": "f2264270eaee872fbdbf554621b33ead2069969c81567e9201b12939ba0bf403"
+    },
+    "releases/final_v3/scripts/check_frozen_workflow.py": {
+      "bytes": 265,
+      "sha256": "be5eb0fb14aa480ff99eb1925b8e15ece3f117f380becc7737b48b379aa13460"
+    },
+    "releases/final_v3/scripts/data/convert_numpy_task.py": {
+      "bytes": 5263,
+      "sha256": "d771831e88987a23c7c2a6367b78e7ff51e2daf4a348c73441858f3effea3560"
+    },
+    "releases/final_v3/scripts/decision_timeline.py": {
+      "bytes": 255,
+      "sha256": "fcdd62ccc6eb01b1ecffbc2294bbe84a3d53011d2669bd970d1de861ed3e22fd"
+    },
+    "releases/final_v3/scripts/probe_hkust_api.py": {
+      "bytes": 239,
+      "sha256": "5b289f26ddcc1317d5679059efee5bfcf62e4317bc5ae86dec441ada9c32188e"
+    },
+    "releases/final_v3/scripts/README.md": {
+      "bytes": 1352,
+      "sha256": "69238cfbaffbdd520812d0e2ef7284bb7fa4bdfc3fdd6185be0a4ea72924490d"
+    },
+    "releases/final_v3/scripts/reporting/decision_timeline.py": {
+      "bytes": 1316,
+      "sha256": "a75c3400b053d2785ab60049dfd2e94f7dcc8110e8a5fd7e6e06a4178281e655"
+    },
+    "releases/final_v3/scripts/reporting/update_report_data.py": {
+      "bytes": 5434,
+      "sha256": "547aff65ef40d51faa5ca4dd80c82d4a2c0db041cf70fa31d13275b29e6dc999"
+    },
+    "releases/final_v3/scripts/run_released_batch.py": {
+      "bytes": 257,
+      "sha256": "c2f5488bf5df228a99e7617bd62401454d9179ab759800eddb53b253459ed97f"
+    },
+    "releases/final_v3/scripts/setup/download_models.py": {
+      "bytes": 5525,
+      "sha256": "67f3e9fb8c851387379adcb5dc6d793a49e6ea71ccc2d0c27871ce11eff227ee"
+    },
+    "releases/final_v3/scripts/test_numpy_task.py": {
+      "bytes": 247,
+      "sha256": "d0b25e1590a8b24d4de4fa4ec20455459bd5aa73f12da6aea7d5f550675d83b3"
+    },
+    "releases/final_v3/scripts/train_resilient.py": {
+      "bytes": 251,
+      "sha256": "4001227efdedf500d1eca025bd76562a4309e450a1762335eeef845df494a944"
+    },
+    "releases/final_v3/scripts/validation/benchmark.py": {
+      "bytes": 6379,
+      "sha256": "c945648eb274c6ce6b5aa7cf5d9ed0f3b4c1552201ae9af45938fcaaea1dd6d2"
+    },
+    "releases/final_v3/scripts/validation/check_artifacts.py": {
+      "bytes": 6719,
+      "sha256": "0b7ce1a127b268dd21981c2f09078807bf77c0b6b9fd15f82c36c6f7473f7d33"
+    },
+    "releases/final_v3/scripts/validation/check_frozen_workflow.py": {
+      "bytes": 4551,
+      "sha256": "cc7ea6bb49a80325d6adc838e21dca7ca5a5cd0e69e4c436738febdc95d57216"
+    },
+    "releases/final_v3/scripts/workflows/run_released_batch.py": {
+      "bytes": 7743,
+      "sha256": "89c00059d33574c9800b380fd2c229b67cc80ceddb0c8b7c6405cd12e1d1589b"
+    },
+    "releases/final_v3/scripts/workflows/train_resilient.py": {
+      "bytes": 1105,
+      "sha256": "d11af24022bec21a748772c1cbfaf7c5915799c5c1cfec172be90c339da228d0"
+    },
+    "releases/final_v3/superagent/__init__.py": {
+      "bytes": 96,
+      "sha256": "840d90262273ce7b63b639b34d86f544368416ca5c5d6842760ed6a40c9ac01a"
+    },
+    "releases/final_v3/superagent/cli.py": {
+      "bytes": 4012,
+      "sha256": "fe02b126b4a67989d99b61a4d6982023877da3bcf45cc1076715570ad4b864c5"
+    },
+    "releases/final_v3/superagent/common/__init__.py": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "releases/final_v3/superagent/common/json_io.py": {
+      "bytes": 773,
+      "sha256": "3878b4c7772b8d31076466b560148ebc43798c8aaf8471b5419915a9bb533270"
+    },
+    "releases/final_v3/superagent/config.py": {
+      "bytes": 10011,
+      "sha256": "8cf2ecdaba3fd44d33ef055f4ee4d4c674c56b48060ec71febb1ef7626b8a1d4"
+    },
+    "releases/final_v3/superagent/embeddings.py": {
+      "bytes": 136,
+      "sha256": "5639a8f70dc1251ed236d1093dd9504cb471be8e8bc65d4ad2cbc2910fd7b61f"
+    },
+    "releases/final_v3/superagent/evaluation/__init__.py": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "releases/final_v3/superagent/evaluation/inference.py": {
+      "bytes": 6068,
+      "sha256": "307aa0d9b5a8d6a52f205e705a186e27245541144a4c67802d09ee691fd6a3d7"
+    },
+    "releases/final_v3/superagent/evaluation/metrics.py": {
+      "bytes": 1400,
+      "sha256": "1a6b9bbd5b98333d10ef38e4afb7381cf321fa4a1f64c2fdf8552dcd79819d01"
+    },
+    "releases/final_v3/superagent/evaluation/nested_cv.py": {
+      "bytes": 5060,
+      "sha256": "1afe618e5bcb8b0e960a3fade3894344ff14a41c3ebbad83593d00b30f97dd72"
+    },
+    "releases/final_v3/superagent/evaluation/split_overlap.py": {
+      "bytes": 1038,
+      "sha256": "6ed4fe803d6a7c4769726d398642896a326c1d4a243c44166f5cf697bf03da56"
+    },
+    "releases/final_v3/superagent/features.py": {
+      "bytes": 148,
+      "sha256": "34c9ae5ddf6d77cc27911a18493fc12594c137e2146083150ac8a23eefa74467"
+    },
+    "releases/final_v3/superagent/governance/__init__.py": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "releases/final_v3/superagent/governance/frozen_bundle.py": {
+      "bytes": 9317,
+      "sha256": "f7e9ae60624158b71ffd16f91c3be35ea087edfeb01661d2342158e6b6894beb"
+    },
+    "releases/final_v3/superagent/governance/test_access.py": {
+      "bytes": 815,
+      "sha256": "0442d841d23f2752652242da1a71455423cbe1cae8f8f522773bc6fa6bb98845"
+    },
+    "releases/final_v3/superagent/governance/usage_ledger.py": {
+      "bytes": 20170,
+      "sha256": "64fe767fb136f9c85cf00698a3e516dde9ee2d3298527cfd251be8f9360f4ca9"
+    },
+    "releases/final_v3/superagent/models/__init__.py": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "releases/final_v3/superagent/models/cache.py": {
+      "bytes": 653,
+      "sha256": "11071ec200ab31e698402fbd1e4d6c5c54164c0653b67265e5a02d7e1b540335"
+    },
+    "releases/final_v3/superagent/models/decision.py": {
+      "bytes": 3796,
+      "sha256": "b3e811ff3f44ebf5012d41b6576f1093794ba0e8c58f4863f7648ac052625f48"
+    },
+    "releases/final_v3/superagent/models/factory.py": {
+      "bytes": 31058,
+      "sha256": "cd08fd0a38eb63e83c0cadeb07fac6c415777d37ae449eee0c43d4a5b7781dff"
+    },
+    "releases/final_v3/superagent/models/fusion.py": {
+      "bytes": 2166,
+      "sha256": "3899c9bc2f3bb491e7b4fb35bcbcd216c14f96054cc81559f02cdf30d03057a5"
+    },
+    "releases/final_v3/superagent/models/neural.py": {
+      "bytes": 21202,
+      "sha256": "ca688eb4c89608f9fbba9ae31f780959b53e2ca3d74e66b3d1e0c6ac6a440013"
+    },
+    "releases/final_v3/superagent/models/pairwise.py": {
+      "bytes": 242,
+      "sha256": "7f4f2fc20fe6b5719329dfa0c3ef9221608d65355ab54811253cef8220ca30c4"
+    },
+    "releases/final_v3/superagent/models/tabular.py": {
+      "bytes": 12081,
+      "sha256": "c81cec779a4c678cba3d9385913b7425397e78fb70e9feab1098afedd2aff8aa"
+    },
+    "releases/final_v3/superagent/models/text/__init__.py": {
+      "bytes": 95,
+      "sha256": "6a103cb56484c95cb2efaeec12c1e180ad17c7a0b737284d4bd61e80e5374164"
+    },
+    "releases/final_v3/superagent/models/text/encoders.py": {
+      "bytes": 11307,
+      "sha256": "5b363af5a838eae93dddbf6f3fc0a96bd591da0dd639309c989634a974bc89a2"
+    },
+    "releases/final_v3/superagent/models/text/finetuning.py": {
+      "bytes": 7292,
+      "sha256": "a8b652f652c595aed85f31cc13c1190d28d19213fdd1a44d59e57574a3982543"
+    },
+    "releases/final_v3/superagent/models/text/networks.py": {
+      "bytes": 10796,
+      "sha256": "da72c75f9dfb972535c3c39bd1f6901a95c0b80d494c4ed1b0c69e5822e0db88"
+    },
+    "releases/final_v3/superagent/models/text/pairwise.py": {
+      "bytes": 2799,
+      "sha256": "1092c49242c0496a2cb5d0c18a44d6fc2e2b9bab01d017983e42b09d993e857b"
+    },
+    "releases/final_v3/superagent/models/text_encoder.py": {
+      "bytes": 307,
+      "sha256": "60d3ff0d023619efa5a5b7ab9fa11af577688b12d59d82658beef4a41499e341"
+    },
+    "releases/final_v3/superagent/models/text_finetune.py": {
+      "bytes": 176,
+      "sha256": "286be590e54410cfb6f608dd307bb04dee0e89c5f8dea311a44d035eb2e514a0"
+    },
+    "releases/final_v3/superagent/models/text_neural.py": {
+      "bytes": 175,
+      "sha256": "67df4c64d2dffaf40c77a0ee6d6f562b740310dcd2f5e839389359bf2b0a60a8"
+    },
+    "releases/final_v3/superagent/planning/__init__.py": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "releases/final_v3/superagent/planning/llm.py": {
+      "bytes": 23328,
+      "sha256": "0ef843f982d5a8ffb7e48709f0be263c9e1a2b2bedb8c56a9484fb3d8a5a0388"
+    },
+    "releases/final_v3/superagent/planning/memory.py": {
+      "bytes": 1556,
+      "sha256": "30ef711f6a560bfae8521f2518d69bfc5555030d2c843797b31cf66365e6c923"
+    },
+    "releases/final_v3/superagent/planning/proposals.py": {
+      "bytes": 11599,
+      "sha256": "aafe90786660ae23c03744eccd70e5d53307ae1e0b1808584fceaf2f7221fe6d"
+    },
+    "releases/final_v3/superagent/planning/search/__init__.py": {
+      "bytes": 218,
+      "sha256": "6a101f4a72ef989dee04c57aa4c2ac4110762b1aa9daaa5e88c67b143d5b3ee8"
+    },
+    "releases/final_v3/superagent/planning/search/allocation.py": {
+      "bytes": 5393,
+      "sha256": "6bb9e9353117e1ee9872e32687a5a75eb9ff160fcdc0cbe309d562c7e4170107"
+    },
+    "releases/final_v3/superagent/planning/search/candidates.py": {
+      "bytes": 31551,
+      "sha256": "4a4b18e66fec1d9a9ce31aff304144bbc92eb2dc88eebfb69c3f95b8cd7f69e6"
+    },
+    "releases/final_v3/superagent/planning/search_space.py": {
+      "bytes": 265,
+      "sha256": "f94e4f9ccfb2214c42f0bb9ae3083182ef53d638f2096af6dc5a995a6528bd13"
+    },
+    "releases/final_v3/superagent/preprocessing/__init__.py": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "releases/final_v3/superagent/preprocessing/components/__init__.py": {
+      "bytes": 66,
+      "sha256": "e8f354c275dae4ef7d4db109fe5aea8ec734233118556b09b27efa4825c4a30f"
+    },
+    "releases/final_v3/superagent/preprocessing/components/base.py": {
+      "bytes": 1047,
+      "sha256": "5d2f7f853a84ae6388b3c38344e1f42b8a0ba43a01bd8a6944208fd8c9b51fd4"
+    },
+    "releases/final_v3/superagent/preprocessing/components/image.py": {
+      "bytes": 1326,
+      "sha256": "6726ea2eb70f1f72a62c06990480d9b6c7b1ccf0dee2b82cedd086c907f862f1"
+    },
+    "releases/final_v3/superagent/preprocessing/components/tabular.py": {
+      "bytes": 3360,
+      "sha256": "80463f54a44f923b8b30d8948b4374403304583ec3f61818a5cec6cbf044bdda"
+    },
+    "releases/final_v3/superagent/preprocessing/components/text.py": {
+      "bytes": 10085,
+      "sha256": "d17d809b23cbb26cf8a4f9399eb8e7c4cd6e3b37cea5c76ddf861d55ef1f9d96"
+    },
+    "releases/final_v3/superagent/preprocessing/datasets.py": {
+      "bytes": 10014,
+      "sha256": "598839a689449451ceb82fb543c1679875515143cce41c85d384a4fb0289efc3"
+    },
+    "releases/final_v3/superagent/preprocessing/feature_selection.py": {
+      "bytes": 1559,
+      "sha256": "05f1243784e670aa1051eb78e5472f1ef7687bf4032ca85f4c10c355914778b7"
+    },
+    "releases/final_v3/superagent/preprocessing/pipelines.py": {
+      "bytes": 6308,
+      "sha256": "fba5c9a46fd8eb248bcc1ce273ce1b3f71aa95bb6e60b11573a4d89bf48c6dc2"
+    },
+    "releases/final_v3/superagent/preprocessing/transformers.py": {
+      "bytes": 532,
+      "sha256": "788c5fb5a60fc7b636429d44460c6d267a671628338b3d4a5be029e024da7f35"
+    },
+    "releases/final_v3/superagent/runtime/__init__.py": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "releases/final_v3/superagent/runtime/checkpoint.py": {
+      "bytes": 7588,
+      "sha256": "e0ec6af61c79ac0a220c221697b1b592cc1a8e95c08e63397b1f2530d1cc603b"
+    },
+    "releases/final_v3/superagent/runtime/orchestrator.py": {
+      "bytes": 25773,
+      "sha256": "8fef4d5cffe6d222d14a91a9bfa7f4e86053445a1e5ba1593ef5fbd18347fe27"
+    },
+    "releases/final_v3/superagent/runtime/worker.py": {
+      "bytes": 7824,
+      "sha256": "74c6c82990d12ace9f9e3f2461f84cab636873bd5e56ad6319cfba4644cf3371"
+    },
+    "releases/final_v3/superagent/selection.py": {
+      "bytes": 158,
+      "sha256": "6bc5639f309936483b1d834d12b296f66b3963309e37987a963043449a7f4deb"
+    },
+    "releases/final_v3/superagent/tabular_models.py": {
+      "bytes": 124,
+      "sha256": "cce9c12e5c4443e57d9f5488b7d6740b4e8f528e77ff39f0077caaf09b061a83"
+    },
+    "releases/final_v3/superagent/torch_models.py": {
+      "bytes": 122,
+      "sha256": "356b67c658582083cdb25cf3c29e0cda3609f3264d1f0c7e2ca129f19175a5e4"
+    },
+    "releases/final_v3/tests/__init__.py": {
+      "bytes": 66,
+      "sha256": "99e8821111aa297788fbcb105eb816bb810d5215bcebe0c730896eaf43d34552"
+    },
+    "releases/final_v3/tests/contracts/__init__.py": {
+      "bytes": 57,
+      "sha256": "9edf9e5156548889bd56a01122077a964925f765fda1c4184f2cd61c4779ce8b"
+    },
+    "releases/final_v3/tests/contracts/test_contracts.py": {
+      "bytes": 5214,
+      "sha256": "4199f5daf2354e3651fbc68e1d0588d21840664ef4b496ab67ee494f8e8a279b"
+    },
+    "releases/final_v3/tests/contracts/test_dns_usage.py": {
+      "bytes": 2761,
+      "sha256": "0c13007c9401f63ff1ebd5de4ad4f056551ecb3043f487d79fc86ba118933a21"
+    },
+    "releases/final_v3/tests/contracts/test_evidence_archives.py": {
+      "bytes": 1153,
+      "sha256": "73168722f1aa625ff1cd4bd062c8e33d2b9f03f8b7c74b779a1b408d92c639e7"
+    },
+    "releases/final_v3/tests/contracts/test_full_requirements.py": {
+      "bytes": 17179,
+      "sha256": "d5d2dbd12c9ee5810cb2c6bd884fbd4cd4527c0eead850f22defffca8bf5bfb4"
+    },
+    "releases/final_v3/tests/contracts/test_module_layout.py": {
+      "bytes": 3225,
+      "sha256": "0ef538bcfa163efad9ced72f5edaa0db21993e928f6e624af1e0acaca9c808f0"
+    },
+    "releases/final_v3/tests/contracts/test_provisional_budget.py": {
+      "bytes": 1287,
+      "sha256": "0f872f89172a4d6d3043433956e2926fbdf835a6ba79d2ca97c2635c0cc936ba"
+    },
+    "releases/final_v3/tests/contracts/test_reconciliation.py": {
+      "bytes": 3547,
+      "sha256": "09db4e2869cb5ed33d41a5f8a9371f685b392558ee4fd262b7641994f253c585"
+    },
+    "releases/final_v3/tests/contracts/test_single_agent.py": {
+      "bytes": 4088,
+      "sha256": "cb7fbd5e05c66c4282ba7e585cbcc15b2023ec62249eba4954e27c28ddfe87c1"
+    },
+    "releases/final_v3/tests/models/__init__.py": {
+      "bytes": 53,
+      "sha256": "2b9535b1f1cdca2065fe06685f305e0f17fe03feb6f1a1ffe7aebdad75626787"
+    },
+    "releases/final_v3/tests/models/test_general_extensions.py": {
+      "bytes": 16257,
+      "sha256": "b4aeff89df0dce296f6933fe0c9b3cadb12f354c739c0454c55eb6e6cb1b8416"
+    },
+    "releases/final_v3/tests/models/test_generalization_search.py": {
+      "bytes": 3500,
+      "sha256": "44d9ee6dfd926c01dbf97d6958fe58baada3d9945851f2184742a3ec1ea4e574"
+    },
+    "releases/final_v3/tests/models/test_metric_decisions.py": {
+      "bytes": 4220,
+      "sha256": "889dd9845d22cb106309e3bd6846b0013bf5b317cb1238a3354ee6c8d27b1503"
+    },
+    "releases/final_v3/tests/models/test_multitext.py": {
+      "bytes": 6703,
+      "sha256": "ff8cf227521b7b022910f84d5e27a7bdfe1065aff8e0d7dd9caf32864bc12af0"
+    },
+    "releases/final_v3/tests/models/test_pairwise_overlap.py": {
+      "bytes": 2913,
+      "sha256": "9bf049d2d16cae879da77fcbf22734c83c1b2994019860772a2fc3b9bb5703a7"
+    },
+    "releases/final_v3/tests/models/test_pairwise_word_branch.py": {
+      "bytes": 3986,
+      "sha256": "48a6866b5e0da0947996b1f423c9447ed48979e8d77daff5345b8699ea81d4dc"
+    },
+    "releases/final_v3/tests/models/test_tabular_models.py": {
+      "bytes": 4201,
+      "sha256": "332367bc05357b6b6bd36ab0e2c67e23c0c31fdea9edce7dd49e62ac61f2dfb6"
+    },
+    "releases/final_v3/tests/models/test_torch_models.py": {
+      "bytes": 6058,
+      "sha256": "6fb7367d597f0a7d4548b0db511bff8fef4fda73c958f42a95d9369ec5d9c8eb"
+    },
+    "releases/final_v3/tests/planning/__init__.py": {
+      "bytes": 51,
+      "sha256": "6b204474d567ec52a4ef947e5537c5efdc00b89f0c14bbd70419be428186f428"
+    },
+    "releases/final_v3/tests/planning/test_gpu_search.py": {
+      "bytes": 2674,
+      "sha256": "16288be4d455ccbeca3d540a16df98506e55462fb19caede4c542385d6c9c68e"
+    },
+    "releases/final_v3/tests/planning/test_llm_responses.py": {
+      "bytes": 986,
+      "sha256": "fabf316d831a61365bed3e67dba124a90bfa6cce0de9af4e1182d144db050ffb"
+    },
+    "releases/final_v3/tests/planning/test_proposals.py": {
+      "bytes": 2033,
+      "sha256": "93936e852f60cce4896def2f4489ec9489522e32a2d9b2400015b886ce20014f"
+    },
+    "releases/final_v3/tests/planning/test_seed_budget.py": {
+      "bytes": 1430,
+      "sha256": "3a0b3a4cd20c4c0d051ab272bb57ca2bd255ba8752ad80b5d8d5a5b2d2d3ef45"
+    },
+    "releases/final_v3/tests/planning/test_trial_memory.py": {
+      "bytes": 871,
+      "sha256": "5451ca1c849bb055ed23f3cfedc034073ce79f651f9166a632754128f6464d17"
+    },
+    "releases/final_v3/tests/preprocessing/__init__.py": {
+      "bytes": 50,
+      "sha256": "ab5c53d8aee6faff9e79efa892a432d1e327379acb98e5136c610dbd31fe3669"
+    },
+    "releases/final_v3/tests/preprocessing/test_embeddings.py": {
+      "bytes": 2275,
+      "sha256": "a856bd5a6adabc03ad10558359a7e187b51f14c029154d0a37e3e2d98de6af76"
+    },
+    "releases/final_v3/tests/workflows/__init__.py": {
+      "bytes": 47,
+      "sha256": "d32e2c14aaad7997d43dc467967526b24ac462ccc476004cb8f5fbd820a1070d"
+    },
+    "releases/final_v3/tests/workflows/test_extensions.py": {
+      "bytes": 6240,
+      "sha256": "519d17de394d95a79ffc544e3c2461bb7e7adf9a271cb03dacfb746fa1973d8a"
+    },
+    "releases/final_v3/tests/workflows/test_hidden_safety.py": {
+      "bytes": 6072,
+      "sha256": "23fc9160196288fabe0e4072f59a145e77062636b209cff045dd419f2b822c44"
+    },
+    "releases/final_v3/tests/workflows/test_resilience.py": {
+      "bytes": 4052,
+      "sha256": "1c5e76572f1e4d1a24c8d3f5facc3d84d33f9d6d26526c2b454a6100cb12c8ff"
+    },
+    "releases/generalization_v2/AI_USAGE.md": {
+      "bytes": 293,
+      "sha256": "393d17971dbfe75ca13535f256bd6c57536e3931ed8f855a96265cd21b991059"
     },
     "releases/generalization_v2/configs/evidence/flash_20260910_prices_cn.jpeg.base64.json": {
       "bytes": 80913,
@@ -1904,6 +2535,10 @@
       "bytes": 1451,
       "sha256": "d347e477fca4c27b07b89c252eae7fe92438513f18769c5483f11c189d7cf078"
     },
+    "releases/generalization_v2/configs/README.md": {
+      "bytes": 1062,
+      "sha256": "b60bf82cb6a5170abf9215511366e093d57a4c8066e6e060825cb4f30b655cb8"
+    },
     "releases/generalization_v2/configs/released.example.json": {
       "bytes": 401,
       "sha256": "359ab1381d8d6c19b121fbc0e6539d64a58f49a229abec7e5ac946fa56972012"
@@ -1920,14 +2555,6 @@
       "bytes": 391,
       "sha256": "737784551b93c89fbe8802f621ce797fe7d4cd4f4067363a316faa602a75b11e"
     },
-    "releases/generalization_v2/docs/README.md": {
-      "bytes": 1726,
-      "sha256": "c66b3c13a299f03e3df3d47f4720e708f3ccb9963071e74391f15f57ef93a3ae"
-    },
-    "releases/generalization_v2/docs/accounting/README.md": {
-      "bytes": 2595,
-      "sha256": "efef2f6ae11a2a5294997598a5fa28c1f58896ddade27597676d346340623873"
-    },
     "releases/generalization_v2/docs/accounting/ledger_inventory.json": {
       "bytes": 1602,
       "sha256": "bf2d9c526d82a4a2052d8933f085fa1047dab01b2b3319700e754e1f69e75ec1"
@@ -1939,6 +2566,10 @@
     "releases/generalization_v2/docs/accounting/pricing_confirmation.json": {
       "bytes": 2153,
       "sha256": "46a2b7cf39d0cf9ce5c1f118366c0f9b51fac41ead428e36e11f0530754ed664"
+    },
+    "releases/generalization_v2/docs/accounting/README.md": {
+      "bytes": 2595,
+      "sha256": "efef2f6ae11a2a5294997598a5fa28c1f58896ddade27597676d346340623873"
     },
     "releases/generalization_v2/docs/architecture.md": {
       "bytes": 8965,
@@ -2000,13 +2631,17 @@
       "bytes": 6558,
       "sha256": "564163412a20365a1c9842ea1773c406f5385c36a2435f73059d7749f7a55fed"
     },
-    "releases/generalization_v2/docs/report/README.md": {
-      "bytes": 1434,
-      "sha256": "86e4d2ece6b89e73ec2b5c90532952081171a64901c42b000035cc673eb03989"
+    "releases/generalization_v2/docs/README.md": {
+      "bytes": 1726,
+      "sha256": "c66b3c13a299f03e3df3d47f4720e708f3ccb9963071e74391f15f57ef93a3ae"
     },
     "releases/generalization_v2/docs/report/latex/BUILD.md": {
       "bytes": 771,
       "sha256": "8abc97b266742d98132aa7c15e773b71c271d272932cb7b0a67148077f9822e9"
+    },
+    "releases/generalization_v2/docs/report/README.md": {
+      "bytes": 1434,
+      "sha256": "86e4d2ece6b89e73ec2b5c90532952081171a64901c42b000035cc673eb03989"
     },
     "releases/generalization_v2/frozen_manifest.json": {
       "bytes": 17906,
@@ -2032,6 +2667,10 @@
       "bytes": 1461,
       "sha256": "cc4f8ae1d48d9030e58b0fe6c45e4725c25e657ebf5c8646b52662a4988cf84c"
     },
+    "releases/generalization_v2/README.md": {
+      "bytes": 4272,
+      "sha256": "7fa3206ec7f9906705fe7ded26d2e68ce47823464ed27f5348a4cfabaef8473d"
+    },
     "releases/generalization_v2/requirements-gpu.txt": {
       "bytes": 324,
       "sha256": "7da0a0b799e72f5f3ec45e971dd2c9777a1f3cace431e01cbdb7ec3751e69a98"
@@ -2039,10 +2678,6 @@
     "releases/generalization_v2/requirements.txt": {
       "bytes": 138,
       "sha256": "8b1226ad12136d0a907e5346c0d71c81c600fa192273466ed5eb097f9f0695e8"
-    },
-    "releases/generalization_v2/scripts/README.md": {
-      "bytes": 1352,
-      "sha256": "69238cfbaffbdd520812d0e2ef7284bb7fa4bdfc3fdd6185be0a4ea72924490d"
     },
     "releases/generalization_v2/scripts/api/probe_hkust_api.py": {
       "bytes": 3755,
@@ -2075,6 +2710,10 @@
     "releases/generalization_v2/scripts/probe_hkust_api.py": {
       "bytes": 239,
       "sha256": "5b289f26ddcc1317d5679059efee5bfcf62e4317bc5ae86dec441ada9c32188e"
+    },
+    "releases/generalization_v2/scripts/README.md": {
+      "bytes": 1352,
+      "sha256": "69238cfbaffbdd520812d0e2ef7284bb7fa4bdfc3fdd6185be0a4ea72924490d"
     },
     "releases/generalization_v2/scripts/reporting/decision_timeline.py": {
       "bytes": 1316,
@@ -2465,20 +3104,20 @@
       "sha256": "1c5e76572f1e4d1a24c8d3f5facc3d84d33f9d6d26526c2b454a6100cb12c8ff"
     },
     "report.pdf": {
-      "bytes": 189179,
-      "sha256": "8db4a5a704a2313eed7e57008f3cd84fadc9571205985661f19fb59c4b68f02f"
+      "bytes": 190477,
+      "sha256": "e16bed01e2c147a168a31b8189c6a47695f3d918024b38801a8a0e629419265b"
     },
     "report_latex/BUILD.md": {
       "bytes": 771,
       "sha256": "8abc97b266742d98132aa7c15e773b71c271d272932cb7b0a67148077f9822e9"
     },
     "report_latex/report.pdf": {
-      "bytes": 189179,
-      "sha256": "8db4a5a704a2313eed7e57008f3cd84fadc9571205985661f19fb59c4b68f02f"
+      "bytes": 190477,
+      "sha256": "e16bed01e2c147a168a31b8189c6a47695f3d918024b38801a8a0e629419265b"
     },
     "report_latex/report.tex": {
-      "bytes": 30523,
-      "sha256": "3a88a321268ad8bc1c7b507c6f5011c9188f5d43c87750a8fbdc81988b770d6d"
+      "bytes": 31919,
+      "sha256": "073b0d320b91bf0af24eaf086d85c11107981df54a6bb699a573fa68567b1b47"
     },
     "requirements-gpu.txt": {
       "bytes": 324,
@@ -2487,10 +3126,6 @@
     "requirements.txt": {
       "bytes": 138,
       "sha256": "8b1226ad12136d0a907e5346c0d71c81c600fa192273466ed5eb097f9f0695e8"
-    },
-    "scripts/README.md": {
-      "bytes": 1352,
-      "sha256": "69238cfbaffbdd520812d0e2ef7284bb7fa4bdfc3fdd6185be0a4ea72924490d"
     },
     "scripts/api/probe_hkust_api.py": {
       "bytes": 3755,
@@ -2523,6 +3158,10 @@
     "scripts/probe_hkust_api.py": {
       "bytes": 239,
       "sha256": "5b289f26ddcc1317d5679059efee5bfcf62e4317bc5ae86dec441ada9c32188e"
+    },
+    "scripts/README.md": {
+      "bytes": 1352,
+      "sha256": "69238cfbaffbdd520812d0e2ef7284bb7fa4bdfc3fdd6185be0a4ea72924490d"
     },
     "scripts/reporting/decision_timeline.py": {
       "bytes": 1316,
@@ -2605,8 +3244,8 @@
       "sha256": "1a6b9bbd5b98333d10ef38e4afb7381cf321fa4a1f64c2fdf8552dcd79819d01"
     },
     "superagent/evaluation/nested_cv.py": {
-      "bytes": 2681,
-      "sha256": "ea16ffae4c5369aa135256a1aeb15dbb62856e02d523b263aea358f35e63aa56"
+      "bytes": 5060,
+      "sha256": "1afe618e5bcb8b0e960a3fade3894344ff14a41c3ebbad83593d00b30f97dd72"
     },
     "superagent/evaluation/split_overlap.py": {
       "bytes": 1038,
@@ -2632,10 +3271,6 @@
       "bytes": 20170,
       "sha256": "64fe767fb136f9c85cf00698a3e516dde9ee2d3298527cfd251be8f9360f4ca9"
     },
-    "superagent/models/README.md": {
-      "bytes": 1017,
-      "sha256": "3e26606394d81a2ddb575708a799c83e6045c53301251bbe36ec684ca49f5c34"
-    },
     "superagent/models/__init__.py": {
       "bytes": 0,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
@@ -2649,8 +3284,12 @@
       "sha256": "b3e811ff3f44ebf5012d41b6576f1093794ba0e8c58f4863f7648ac052625f48"
     },
     "superagent/models/factory.py": {
-      "bytes": 27608,
-      "sha256": "7787e51af141ff8bfdf0c7d6deaf0f8dc2144d308d52b074d780b27a6bb9b777"
+      "bytes": 31058,
+      "sha256": "cd08fd0a38eb63e83c0cadeb07fac6c415777d37ae449eee0c43d4a5b7781dff"
+    },
+    "superagent/models/fusion.py": {
+      "bytes": 2166,
+      "sha256": "3899c9bc2f3bb491e7b4fb35bcbcd216c14f96054cc81559f02cdf30d03057a5"
     },
     "superagent/models/neural.py": {
       "bytes": 21202,
@@ -2659,6 +3298,10 @@
     "superagent/models/pairwise.py": {
       "bytes": 242,
       "sha256": "7f4f2fc20fe6b5719329dfa0c3ef9221608d65355ab54811253cef8220ca30c4"
+    },
+    "superagent/models/README.md": {
+      "bytes": 1017,
+      "sha256": "3e26606394d81a2ddb575708a799c83e6045c53301251bbe36ec684ca49f5c34"
     },
     "superagent/models/tabular.py": {
       "bytes": 12081,
@@ -2696,45 +3339,41 @@
       "bytes": 175,
       "sha256": "67df4c64d2dffaf40c77a0ee6d6f562b740310dcd2f5e839389359bf2b0a60a8"
     },
-    "superagent/planning/README.md": {
-      "bytes": 758,
-      "sha256": "b6c25099e61679e2fdf3dccbf17a57902400d4fac341e526a08e2ede63f9fbbb"
-    },
     "superagent/planning/__init__.py": {
       "bytes": 0,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "superagent/planning/llm.py": {
-      "bytes": 23237,
-      "sha256": "cf633f7dd4a59634b428adc86c9514b7bff672e24bf3b235b3acec3da803a6f6"
+      "bytes": 23328,
+      "sha256": "0ef843f982d5a8ffb7e48709f0be263c9e1a2b2bedb8c56a9484fb3d8a5a0388"
     },
     "superagent/planning/memory.py": {
       "bytes": 1556,
       "sha256": "30ef711f6a560bfae8521f2518d69bfc5555030d2c843797b31cf66365e6c923"
     },
     "superagent/planning/proposals.py": {
-      "bytes": 10802,
-      "sha256": "936948967513f4953ae8eda01a22738e506268032ad3235407fba98ba8c02c4f"
+      "bytes": 11599,
+      "sha256": "aafe90786660ae23c03744eccd70e5d53307ae1e0b1808584fceaf2f7221fe6d"
+    },
+    "superagent/planning/README.md": {
+      "bytes": 758,
+      "sha256": "b6c25099e61679e2fdf3dccbf17a57902400d4fac341e526a08e2ede63f9fbbb"
     },
     "superagent/planning/search/__init__.py": {
       "bytes": 218,
       "sha256": "6a101f4a72ef989dee04c57aa4c2ac4110762b1aa9daaa5e88c67b143d5b3ee8"
     },
     "superagent/planning/search/allocation.py": {
-      "bytes": 5121,
-      "sha256": "b6097cae189e7f4d2af67958ced7a8237078aac43a7f5dda42ad04587684b263"
+      "bytes": 5393,
+      "sha256": "6bb9e9353117e1ee9872e32687a5a75eb9ff160fcdc0cbe309d562c7e4170107"
     },
     "superagent/planning/search/candidates.py": {
-      "bytes": 29341,
-      "sha256": "5390e814f3e9636b056db0faf24e30dfab35d8b3df03f4c6a1d74a0a8e2b785d"
+      "bytes": 31551,
+      "sha256": "4a4b18e66fec1d9a9ce31aff304144bbc92eb2dc88eebfb69c3f95b8cd7f69e6"
     },
     "superagent/planning/search_space.py": {
       "bytes": 265,
       "sha256": "f94e4f9ccfb2214c42f0bb9ae3083182ef53d638f2096af6dc5a995a6528bd13"
-    },
-    "superagent/preprocessing/README.md": {
-      "bytes": 824,
-      "sha256": "b7d4dadc812b48cc5d18353be6965bbc21e74ff53ddf33ef0c2a6658e25b7a7e"
     },
     "superagent/preprocessing/__init__.py": {
       "bytes": 0,
@@ -2772,6 +3411,10 @@
       "bytes": 6308,
       "sha256": "fba5c9a46fd8eb248bcc1ce273ce1b3f71aa95bb6e60b11573a4d89bf48c6dc2"
     },
+    "superagent/preprocessing/README.md": {
+      "bytes": 824,
+      "sha256": "b7d4dadc812b48cc5d18353be6965bbc21e74ff53ddf33ef0c2a6658e25b7a7e"
+    },
     "superagent/preprocessing/transformers.py": {
       "bytes": 532,
       "sha256": "788c5fb5a60fc7b636429d44460c6d267a671628338b3d4a5be029e024da7f35"
@@ -2789,8 +3432,8 @@
       "sha256": "8fef4d5cffe6d222d14a91a9bfa7f4e86053445a1e5ba1593ef5fbd18347fe27"
     },
     "superagent/runtime/worker.py": {
-      "bytes": 7439,
-      "sha256": "174065d11465181054818ec4efb503ba1cc5924ec88ea5717b941ca1097d60af"
+      "bytes": 7824,
+      "sha256": "74c6c82990d12ace9f9e3f2461f84cab636873bd5e56ad6319cfba4644cf3371"
     },
     "superagent/selection.py": {
       "bytes": 158,
@@ -2851,6 +3494,10 @@
     "tests/models/test_general_extensions.py": {
       "bytes": 16257,
       "sha256": "b4aeff89df0dce296f6933fe0c9b3cadb12f354c739c0454c55eb6e6cb1b8416"
+    },
+    "tests/models/test_generalization_search.py": {
+      "bytes": 3500,
+      "sha256": "44d9ee6dfd926c01dbf97d6958fe58baada3d9945851f2184742a3ec1ea4e574"
     },
     "tests/models/test_metric_decisions.py": {
       "bytes": 4220,

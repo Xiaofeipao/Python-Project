@@ -159,6 +159,10 @@ def next_candidate(profile, history, metric):
                      'batch_size': profile.get('neural_batch_size', 64), 'max_length': 256}
             initial.insert(0, fused)
             initial.insert(1, dict(fused, mlp_weight=.3))
+            # General seed averaging does not assume swapped texts invert labels.
+            if len(profile.get('class_counts') or {}) == 2:
+                initial.append(dict(fused, family='pairwise_semantic_mlp_seed_blend',
+                                    mlp_seeds=3, swap_tta=False))
             if metric == 'accuracy' and len(profile.get('class_counts') or {}) == 2:
                 # Compare this preset generic threshold using validation scores.
                 # Validation compares it with the unthresholded fusion; test
@@ -293,6 +297,14 @@ def next_candidate(profile, history, metric):
             balanced.append({'family': 'xgboost', 'iterations': 1600, 'depth': 6,
                              'learning_rate': .03, 'reg_lambda': 10, 'balanced': True})
         initial[0:0] = balanced
+    # Optional generic methods follow established anchors, never task identity.
+    if profile['data_type'] == 'tabular':
+        initial.append({'family': 'hist_boost', 'iterations': 200, 'num_leaves': 15, 'reg_lambda': 10.})
+        if not profile.get('categorical_columns') and 10 <= profile.get('rows', 0) <= 5000:
+            initial.append({'family': 'numeric_knn', 'neighbors': 3})
+    if (profile['data_type'] == 'image' and profile.get('torch_available')
+            and importlib.util.find_spec('torchvision') is not None):
+        initial.append({'family': 'frozen_image_extra_trees'})
     initial = metric_candidates(profile, history, metric) + initial
     for candidate in allocate_candidates(initial, profile, history):
         if candidate_key(candidate) not in tried:
@@ -371,7 +383,18 @@ def next_candidate(profile, history, metric):
             variants += [dict(candidate, reg_lambda=value) for value in (1., 40.)]
             variants += [dict(candidate, learning_rate=value) for value in (.02, .08)]
         elif family == 'cross_boost_blend':
-            variants = []
+            variants = [dict(candidate, cat_depth=value) for value in (6, 10)]
+            variants += [dict(candidate, cat_l2=value) for value in (3., 10.)]
+            variants += [dict(candidate, xgb_depth=value) for value in (4, 8)]
+            variants += [dict(candidate, xgb_reg_lambda=value) for value in (5., 20.)]
+            if min(profile.get('fitting_class_counts', profile.get('class_counts', {})).values(), default=0) >= 3:
+                variants += [dict(candidate, fusion_mode=mode, oof_folds=3)
+                             for mode in ('oof_average', 'oof_stack')]
+        elif family == 'hist_boost':
+            variants = [dict(candidate, num_leaves=value) for value in (7, 31)]
+            variants += [dict(candidate, reg_lambda=value) for value in (1., 30.)]
+        elif family == 'numeric_knn':
+            variants = [dict(candidate, neighbors=value) for value in (5, 9)]
         elif family == 'text_blend':
             variants = [dict(candidate, linear_weight=w) for w in (.25, .75)]
             variants += [dict(candidate, C=c) for c in (.03, .3)]
@@ -392,11 +415,24 @@ def next_candidate(profile, history, metric):
             variants = [dict(candidate, semantic_weight=value) for value in (.05, .2)]
             variants += [dict(candidate, C=value) for value in (.1, 10.)]
             variants += [dict(candidate, encoder=value) for value in ('bge', 'e5')]
+        elif family == 'pairwise_semantic_mlp_seed_blend':
+            # Vary only seed count; validation and the resource guard decide.
+            variants = [dict(candidate, mlp_seeds=count) for count in (3, 5)
+                        if count != candidate.get('mlp_seeds', 3)]
+            variants += [dict(candidate, hidden=value) for value in (128, 256)]
+            variants += [dict(candidate, weight_decay=value) for value in (.03, .05)]
+            # TTA is never enabled automatically: label inversion is task semantics.
+            if candidate.get('swap_tta'):
+                variants.append(dict(candidate, swap_tta=False))
+            if min(profile.get('fitting_class_counts', profile.get('class_counts', {})).values(), default=0) >= 3:
+                variants += [dict(candidate, fusion_mode=mode, oof_folds=3)
+                             for mode in ('oof_average', 'oof_stack')]
         elif family == 'pairwise_semantic_mlp_blend':
             variants = [dict(candidate, mlp_weight=value) for value in (.25, .45)]
             variants += [dict(candidate, semantic_weight=value) for value in (.02, .1)]
             variants += [dict(candidate, hidden=value) for value in (256, 512)]
             variants += [dict(candidate, epochs=candidate.get('epochs', 40) + 10)]
+            variants += [dict(candidate, hidden=128), dict(candidate, weight_decay=.05)]
         elif family == 'catboost_cross':
             variants = [dict(candidate, max_ctr_complexity=value) for value in (3, 8)]
             variants += [dict(candidate, one_hot_max_size=value) for value in (8, 64)]

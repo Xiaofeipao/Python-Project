@@ -15,15 +15,16 @@
   "ledgers": [
     {
       "task": "Coupon",
-      "evaluation_id": "latest24_20261130_162740-coupon",
+      "evaluation_id": "submission_rerun_20261130_213033_coupon",
       "scope": "development",
       "trials": 24,
       "complete_24_trial_run": true,
       "call_count": 22,
-      "actual_recorded_cost_rmb": 0.146918,
+      "actual_recorded_cost_rmb": 0.165705,
       "within_budget": true,
-      "sha256": "33987a3f3f22a75408dc08138b5939976d6e7083e9eb95d6503bf14d591784e0",
-      "package_path": "final_artifacts/billing/coupon_24trial_ledger.json"
+      "sha256": "a855cf5f5bffb753e96626c904b62588a8d947d30fb6c3ce406686354c1ce2a2",
+      "package_path": "final_artifacts/billing/coupon_24trial_ledger.json",
+      "source_sha256": "07c7154aaba30eec7e331a95336d92162a5b343f288a18d377f7df252d79f45e"
     },
     {
       "task": "Headlines",
@@ -42,7 +43,8 @@
     "ledger_count": 2,
     "all_complete_24_trial_runs": true,
     "call_count": 44,
-    "actual_recorded_cost_rmb": 0.374683,
-    "all_within_rmb20": true
+    "actual_recorded_cost_rmb": 0.39347,
+    "all_within_rmb20": true,
+    "same_source_for_both_tasks": false
   }
 }

@@ -31,3 +31,10 @@ The first combined batch completed Coupon but stopped Headlines at 20/24 with `[
 Test labels and test inputs were read only after `selection_completed`. This protects the final choice from test feedback, but does not erase earlier development exposure to the released benchmark. The reported test values are released-test estimates, not untouched unseen-task results.
 
 Artifact-level checks pass. The runtime summaries still report `formal_runtime_checks_passed=false`, `eligible_for_formal_submission=false` and `submission_review_required=true` because both runs used `evaluation_stage=development`; formal eligibility requires manual review.
+
+
+## 2026-11-30 current-source rerun decision
+
+- Coupon: current source `07c7154a...`, 24/24 trials, final refit, test 0.791486 (2008/2537), equal to the retained result. Promoted to the final Coupon artifact.
+- Headlines: current source `07c7154a...`, 24/24 trials, final refit, test 0.726795 (2349/3232), below the retained 0.752785. Stopped by the agreed accuracy rule; the previous-source Headlines model, predictions, evaluation and ledger are retained unchanged.
+- This creates a deliberate mixed-source package: Coupon matches the active source; Headlines is a retained-model exception. Formal submission eligibility remains false pending review.

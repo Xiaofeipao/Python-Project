@@ -9,74 +9,12 @@
       "gpu_weight": 0.275,
       "leaf_weight": 0.0
     },
-    "f19711e6bdb6e48773f310e0e05721e4bb16f540055791871c3eabc5c6f6679d": {
-      "family": "catboost_cross",
-      "iterations": 2200,
-      "depth": 7,
-      "learning_rate": 0.035,
-      "l2_leaf_reg": 15,
-      "max_ctr_complexity": 8,
-      "one_hot_max_size": 64,
-      "random_strength": 1.0,
-      "bagging_temperature": 0.5,
-      "grow_policy": "Lossguide",
-      "max_leaves": 96
-    },
-    "0637433ef9b9071ff3b50baae5a7f687bcc4ec70e33adfa96fb7fcd87155e64f": {
+    "28200dc17686fecaa464f5a589ce826c80145256298ff1bad065149180c6bf45": {
       "family": "xgboost",
       "iterations": 2000,
-      "depth": 4,
-      "learning_rate": 0.03,
-      "reg_lambda": 10
-    },
-    "96c76f3351ae9b5d4d36abf58828776297f6d212ab2a48a9c17df395ddd9637b": {
-      "family": "catboost",
-      "iterations": 1400,
-      "depth": 7,
-      "learning_rate": 0.035,
-      "l2_leaf_reg": 15
-    },
-    "b0b39103d0719bf12483c353c8e4fe837f9ed904e8c20ca15e749a2be240ea4e": {
-      "family": "lightgbm",
-      "iterations": 1400,
-      "num_leaves": 63,
+      "depth": 5,
       "learning_rate": 0.025,
-      "min_child_samples": 20,
-      "reg_lambda": 10.0
-    },
-    "5564da10da2bf5d587d3b6ea77dce12a9e6bb441b3d4ed0f072a236c4e7ffde2": {
-      "family": "tabular_blend"
-    },
-    "6d29b0bde5415882fc831fde8737d1fc27b2c38774e2f1dd55bc52aef13a8413": {
-      "family": "catboost_ensemble",
-      "iterations": 1200,
-      "depth": 8,
-      "learning_rate": 0.05,
-      "l2_leaf_reg": 5
-    },
-    "5fe8ae090b27e28e5c655a25437596e4992f71bc8d33ea10755da5d8d53dea59": {
-      "family": "cross_boost_blend",
-      "gpu_weight": 0.3,
-      "gpu_seeds": 3,
-      "leaf_weight": 0.0
-    },
-    "149171de0cadf778808673dfb7767066aa0ba580f737a24aacfc56df87ed93b2": {
-      "family": "cross_boost_blend",
-      "gpu_weight": 0.35,
-      "gpu_seeds": 3,
-      "leaf_weight": 0.0
-    },
-    "07f7e1d134a621694210410f794abc5ddc0b56619d81e36f88027ad2f5257372": {
-      "family": "cross_boost_blend",
-      "gpu_weight": 0.2,
-      "gpu_seeds": 3,
-      "leaf_weight": 0.0
-    },
-    "cb7513cf2ae34a1d9ec7be88ad3f0aa25e22e35f4d4bf5a3c60032d0ce8e6079": {
-      "family": "cross_boost_blend",
-      "gpu_weight": 0.275,
-      "gpu_seeds": 3,
-      "leaf_weight": 0.05
+      "reg_lambda": 20
     },
     "a6002725b9350e59472e404b4a7d8b2ad9fb6243ed9558a70bddc7787a0858ed": {
       "family": "catboost_cross",
@@ -91,6 +29,37 @@
       "grow_policy": "Lossguide",
       "max_leaves": 64
     },
+    "6d29b0bde5415882fc831fde8737d1fc27b2c38774e2f1dd55bc52aef13a8413": {
+      "family": "catboost_ensemble",
+      "iterations": 1200,
+      "depth": 8,
+      "learning_rate": 0.05,
+      "l2_leaf_reg": 5
+    },
+    "5564da10da2bf5d587d3b6ea77dce12a9e6bb441b3d4ed0f072a236c4e7ffde2": {
+      "family": "tabular_blend"
+    },
+    "7110d4930157500cf890c48fbc8469d398da2f5610158b0aa7e48ac5efcd678f": {
+      "family": "catboost",
+      "iterations": 1200,
+      "depth": 8,
+      "learning_rate": 0.04,
+      "l2_leaf_reg": 10
+    },
+    "81c0454f59186abcb95d4aca8a41c8f683c1441d996d01ab957a82ffebe01fef": {
+      "family": "lightgbm",
+      "iterations": 1200,
+      "num_leaves": 63,
+      "learning_rate": 0.03,
+      "min_child_samples": 20,
+      "reg_lambda": 10.0
+    },
+    "5fe8ae090b27e28e5c655a25437596e4992f71bc8d33ea10755da5d8d53dea59": {
+      "family": "cross_boost_blend",
+      "gpu_weight": 0.3,
+      "gpu_seeds": 3,
+      "leaf_weight": 0.0
+    },
     "7b46de8c12161da7ff30165344659ee95755ba0baf898dcfdac19ce1c97ea993": {
       "family": "cross_boost_blend",
       "gpu_weight": 0.25,
@@ -100,58 +69,79 @@
     "e8e6764de7fb48b051867337fbe9b6f6b9f1990b1e685b9e7de8d6f51965b40b": {
       "family": "cross_boost_blend"
     },
+    "e9fb4fad0b16d55d71c71195a683e04e76a14326e992b1f47ac927a211ae357e": {
+      "family": "cross_boost_blend",
+      "gpu_seeds": 3,
+      "gpu_weight": 0.27,
+      "leaf_weight": 0.0
+    },
     "1a0e7797d3390e32a33f7e0ad46f5560203fa380cf9a75fe9feab8b42e1529ca": {
       "family": "cross_boost_blend",
       "gpu_seeds": 3,
       "gpu_weight": 0.28,
       "leaf_weight": 0.0
     },
+    "382a844a948dc7655741f155b2930b0682332c7d294623e38386c56205cf5c24": {
+      "family": "cross_boost_blend",
+      "gpu_seeds": 3,
+      "gpu_weight": 0.285,
+      "leaf_weight": 0.0
+    },
     "663cd690db207a8c2a95fea94be9336dce0d94da38a8b3ac5bb5b4a7420d8eda": {
       "family": "cross_boost_blend",
       "gpu_weight": 0.1
     },
-    "d61cb7c2696b492a809814dd26cb7700e73eefb0c9c5e2472e5185e033c4a787": {
+    "cb7513cf2ae34a1d9ec7be88ad3f0aa25e22e35f4d4bf5a3c60032d0ce8e6079": {
       "family": "cross_boost_blend",
       "gpu_seeds": 3,
-      "gpu_weight": 0.3,
+      "gpu_weight": 0.275,
       "leaf_weight": 0.05
-    },
-    "d913e242880fb4266c14eb67fc79cb45f0cf2740b865207150998625c3afd9a5": {
-      "family": "xgboost",
-      "iterations": 1600,
-      "depth": 6,
-      "learning_rate": 0.03,
-      "reg_lambda": 10
-    },
-    "c28a6467843688b99de3800f04d07294b7b6e51466bc972a38a6a60afaf349be": {
-      "family": "cross_boost_blend",
-      "gpu_seeds": 3,
-      "gpu_weight": 0.26,
-      "leaf_weight": 0.0
     },
     "06c3b043219a28b8e14a881e539ee0cb8c351b87cf3e7e0e0356502989057e4a": {
       "family": "cross_boost_blend",
       "gpu_weight": 0.5
     },
-    "7ea6b8cfedb5a621dc8b230a4d248e83ef5f9b1bbecf05054bdc0257fb5b26c3": {
-      "family": "xgboost",
-      "iterations": 1200,
-      "depth": 8,
-      "learning_rate": 0.03,
-      "reg_lambda": 20
+    "149171de0cadf778808673dfb7767066aa0ba580f737a24aacfc56df87ed93b2": {
+      "family": "cross_boost_blend",
+      "gpu_seeds": 3,
+      "gpu_weight": 0.35,
+      "leaf_weight": 0.0
     },
-    "e719d55ee274741e935fe8b092ef8e9c2e2568d8878a7a4e3a3e63ecacba80a8": {
-      "family": "catboost",
-      "iterations": 600,
-      "depth": 6,
-      "learning_rate": 0.05,
-      "l2_leaf_reg": 3
+    "0637433ef9b9071ff3b50baae5a7f687bcc4ec70e33adfa96fb7fcd87155e64f": {
+      "family": "xgboost",
+      "iterations": 2000,
+      "depth": 4,
+      "learning_rate": 0.03,
+      "reg_lambda": 10
+    },
+    "7cdbc26ff3e6ca9cd163297ba199bd5e9e37025d23ad39f5b3df49d728fe018f": {
+      "family": "cross_boost_blend",
+      "gpu_seeds": 3,
+      "gpu_weight": 0.3,
+      "leaf_weight": 0.0,
+      "cat_l2": 10.0
+    },
+    "d62b7fd25a563d3ac61fb968bbc1bbad37f2f29553f44890125d521163c4890e": {
+      "family": "cross_boost_blend",
+      "gpu_weight": 0.75
+    },
+    "79e3ec3ff2a43b130799e90cdfac20ca8aae4c3fe0be5c6bd3830b7ee3d8b98e": {
+      "family": "cross_boost_blend",
+      "gpu_seeds": 3,
+      "gpu_weight": 0.25,
+      "leaf_weight": 0.15
+    },
+    "bb6e47d7d736b40527a194c1a52cae78814a94209b8d5e94302e048d26b35692": {
+      "family": "cross_boost_blend",
+      "gpu_seeds": 3,
+      "gpu_weight": 0.5,
+      "leaf_weight": 0.0
     }
   },
   "families": {
     "dummy": {
       "failures": 0,
-      "seconds": 7.265999999988708,
+      "seconds": 6.9689999999973224,
       "successes": 1,
       "best_utility": 0.5684729064039409,
       "mean_utility": 0.5684729064039409,
@@ -160,64 +150,64 @@
     },
     "cross_boost_blend": {
       "failures": 0,
-      "seconds": 700.3440000000119,
-      "successes": 12,
+      "seconds": 1396.767000000007,
+      "successes": 15,
       "best_utility": 0.7587848932676519,
-      "mean_utility": 0.7574849480021894,
-      "std": 0.0008904881994265905,
-      "retired": false
-    },
-    "catboost_cross": {
-      "failures": 0,
-      "seconds": 70.79699999999139,
-      "successes": 2,
-      "best_utility": 0.7520525451559935,
-      "mean_utility": 0.7513957307060756,
-      "std": 0.0006568144499179418,
+      "mean_utility": 0.7573727422003284,
+      "std": 0.0009457519897736294,
       "retired": false
     },
     "xgboost": {
       "failures": 0,
-      "seconds": 63.35900000001129,
-      "successes": 3,
-      "best_utility": 0.755008210180624,
-      "mean_utility": 0.7528188286808977,
-      "std": 0.0027552737709148206,
-      "retired": false
-    },
-    "catboost": {
-      "failures": 0,
-      "seconds": 341.1409999999887,
+      "seconds": 47.76599999998871,
       "successes": 2,
-      "best_utility": 0.7482758620689655,
-      "mean_utility": 0.7463875205254515,
-      "std": 0.0018883415435139161,
+      "best_utility": 0.7510673234811165,
+      "mean_utility": 0.75,
+      "std": 0.0010673234811165444,
       "retired": false
     },
-    "lightgbm": {
+    "catboost_cross": {
       "failures": 0,
-      "seconds": 9.453000000008615,
+      "seconds": 44.625,
       "successes": 1,
-      "best_utility": 0.7561576354679803,
-      "mean_utility": 0.7561576354679803,
+      "best_utility": 0.7507389162561576,
+      "mean_utility": 0.7507389162561576,
+      "std": 0.0,
+      "retired": false
+    },
+    "catboost_ensemble": {
+      "failures": 0,
+      "seconds": 9.014999999999418,
+      "successes": 1,
+      "best_utility": 0.7559934318555008,
+      "mean_utility": 0.7559934318555008,
       "std": 0.0,
       "retired": false
     },
     "tabular_blend": {
       "failures": 0,
-      "seconds": 8.844000000011874,
+      "seconds": 8.922000000005937,
       "successes": 1,
       "best_utility": 0.7543513957307061,
       "mean_utility": 0.7543513957307061,
       "std": 0.0,
       "retired": false
     },
-    "catboost_ensemble": {
+    "catboost": {
       "failures": 0,
-      "seconds": 7.437000000005355,
+      "seconds": 277.625,
       "successes": 1,
-      "best_utility": 0.7559934318555008,
-      "mean_utility": 0.7559934318555008,
+      "best_utility": 0.7490968801313628,
+      "mean_utility": 0.7490968801313628,
+      "std": 0.0,
+      "retired": false
+    },
+    "lightgbm": {
+      "failures": 0,
+      "seconds": 8.46799999999348,
+      "successes": 1,
+      "best_utility": 0.7551724137931034,
+      "mean_utility": 0.7551724137931034,
       "std": 0.0,
       "retired": false
     }
@@ -228,19 +218,19 @@
       "trial": 19,
       "candidate": {
         "family": "xgboost",
-        "iterations": 1600,
-        "depth": 6,
+        "iterations": 2000,
+        "depth": 4,
         "learning_rate": 0.03,
         "reg_lambda": 10
       },
       "reason": "Compare a general xgboost method for tabular data",
       "status": "success",
-      "score": 0.7545155993431857,
-      "validation_std": 0.0016255328303139056,
+      "score": 0.7489326765188834,
+      "validation_std": 0.003275851780502442,
       "seed_scores": [
-        0.7556650246305419,
-        0.7522167487684729,
-        0.7556650246305419
+        0.7443349753694581,
+        0.7517241379310344,
+        0.7507389162561576
       ],
       "seeds": [
         42,
@@ -248,8 +238,8 @@
         244
       ],
       "uncertainty_scope": "training seeds on the same official validation split; not unseen generalization",
-      "checkpoint_path": "D:\\DoubaoRuns\\latest24_both_20261130_162740\\coupon\\agent\\experiments\\trial_019\\validated_model.joblib",
-      "checkpoint_sha256": "0f2db2dd33512e10841845df7a7c55dce6289d3ed46f9b97eb8c563d1e35d784",
+      "checkpoint_path": "C:\\DoubaoRuns\\submission_rerun_20261130_213033\\coupon\\experiments\\trial_019\\validated_model.joblib",
+      "checkpoint_sha256": "0a61e7481efe56fdcbac86da021fc4788a3f122e702abc8a16d4da2d79c5934f",
       "hardware_recoveries": [],
       "feature_resources": {
         "classifier": {
@@ -264,26 +254,165 @@
         "training_rows": 8117
       },
       "warnings": [],
-      "elapsed_seconds": 21.687000000005355,
-      "wall_seconds_including_startup": 22.313000000009197,
+      "elapsed_seconds": 22.25,
+      "wall_seconds_including_startup": 23.14100000000326,
       "environment_ref": "environment.json",
-      "source_sha256": "419067ab544c5c9467985ca9bd531dcfc33f00bd5e264af15bdb2d903dc5bb24"
+      "source_sha256": "07c7154aaba30eec7e331a95336d92162a5b343f288a18d377f7df252d79f45e"
     },
     {
       "trial": 20,
       "candidate": {
         "family": "cross_boost_blend",
         "gpu_seeds": 3,
-        "gpu_weight": 0.26,
-        "leaf_weight": 0.0
+        "gpu_weight": 0.3,
+        "leaf_weight": 0.0,
+        "cat_l2": 10.0
       },
-      "reason": "LLM menu selection (bce0eafebf4b45dab189437c5a60dc91): cross_boost_blend is the best family, but scores have plateaued near gpu_weight 0.275 with low seed variation; exact best combo should not be repeated.",
+      "reason": "LLM menu selection (41c015f298204475ac6e598cba398ac3): cross_boost_blend is the strongest family; prior best uses gpu_weight near 0.275 with leaf_weight 0.0, while higher gpu_weight values score lower.",
       "status": "success",
-      "score": 0.7587848932676519,
-      "validation_std": 0.0010122190481065415,
+      "score": 0.7556650246305417,
+      "validation_std": 0.0010641610342213086,
       "seed_scores": [
-        0.7600985221674876,
-        0.7586206896551724,
+        0.7571428571428571,
+        0.7546798029556651,
+        0.7551724137931034
+      ],
+      "seeds": [
+        42,
+        143,
+        244
+      ],
+      "uncertainty_scope": "training seeds on the same official validation split; not unseen generalization",
+      "checkpoint_path": "C:\\DoubaoRuns\\submission_rerun_20261130_213033\\coupon\\experiments\\trial_020\\validated_model.joblib",
+      "checkpoint_sha256": "394414b275d4d28778a89a513dd89cbf320eb3694a2957114c42acf23762b306",
+      "hardware_recoveries": [],
+      "feature_resources": {
+        "classifier": {
+          "device": "cuda",
+          "members": [
+            {},
+            {},
+            {},
+            {
+              "device": "cuda",
+              "backend": "xgboost",
+              "training_rows": 8117
+            },
+            {
+              "device": "cuda",
+              "backend": "xgboost",
+              "training_rows": 8117
+            },
+            {
+              "device": "cuda",
+              "backend": "xgboost",
+              "training_rows": 8117
+            }
+          ]
+        }
+      },
+      "training_resources": {
+        "device": "cuda",
+        "members": [
+          {},
+          {},
+          {},
+          {
+            "device": "cuda",
+            "backend": "xgboost",
+            "training_rows": 8117
+          },
+          {
+            "device": "cuda",
+            "backend": "xgboost",
+            "training_rows": 8117
+          },
+          {
+            "device": "cuda",
+            "backend": "xgboost",
+            "training_rows": 8117
+          }
+        ]
+      },
+      "warnings": [],
+      "elapsed_seconds": 533.6570000000065,
+      "wall_seconds_including_startup": 534.1720000000059,
+      "environment_ref": "environment.json",
+      "source_sha256": "07c7154aaba30eec7e331a95336d92162a5b343f288a18d377f7df252d79f45e"
+    },
+    {
+      "trial": 21,
+      "candidate": {
+        "family": "cross_boost_blend",
+        "gpu_weight": 0.75
+      },
+      "reason": "Compare a general cross_boost_blend method for tabular data",
+      "status": "success",
+      "score": 0.7566502463054187,
+      "validation_std": 0.001608860257985638,
+      "seed_scores": [
+        0.7566502463054188,
+        0.7546798029556651,
+        0.7586206896551724
+      ],
+      "seeds": [
+        42,
+        143,
+        244
+      ],
+      "uncertainty_scope": "training seeds on the same official validation split; not unseen generalization",
+      "checkpoint_path": "C:\\DoubaoRuns\\submission_rerun_20261130_213033\\coupon\\experiments\\trial_021\\validated_model.joblib",
+      "checkpoint_sha256": "7c6d5fbf493ec362263ddaf39a069f493033681f81e774994b171bb734226278",
+      "hardware_recoveries": [],
+      "feature_resources": {
+        "classifier": {
+          "device": "cuda",
+          "members": [
+            {},
+            {},
+            {},
+            {
+              "device": "cuda",
+              "backend": "xgboost",
+              "training_rows": 8117
+            }
+          ]
+        }
+      },
+      "training_resources": {
+        "device": "cuda",
+        "members": [
+          {},
+          {},
+          {},
+          {
+            "device": "cuda",
+            "backend": "xgboost",
+            "training_rows": 8117
+          }
+        ]
+      },
+      "warnings": [],
+      "elapsed_seconds": 12.75,
+      "wall_seconds_including_startup": 13.328000000008615,
+      "environment_ref": "environment.json",
+      "source_sha256": "07c7154aaba30eec7e331a95336d92162a5b343f288a18d377f7df252d79f45e"
+    },
+    {
+      "trial": 22,
+      "candidate": {
+        "family": "cross_boost_blend",
+        "gpu_seeds": 3,
+        "gpu_weight": 0.25,
+        "leaf_weight": 0.15
+      },
+      "reason": "LLM menu selection (5418dd5e039d48cc9a3f859d3ebe72bc): cross_boost_blend has the best prior mean (0.7588) and low std (0.00116); best setting used gpu_weight 0.275 with leaf_weight 0.0, while nearby leaf_weight has not been tested. Menu seed 2 is close to the best region and is not a duplicate combination.",
+      "status": "success",
+      "score": 0.7566502463054188,
+      "validation_std": 0.0013933138545547613,
+      "seed_scores": [
+        0.7546798029556651,
+        0.7576354679802956,
         0.7576354679802956
       ],
       "seeds": [
@@ -292,8 +421,8 @@
         244
       ],
       "uncertainty_scope": "training seeds on the same official validation split; not unseen generalization",
-      "checkpoint_path": "D:\\DoubaoRuns\\latest24_both_20261130_162740\\coupon\\agent\\experiments\\trial_020\\validated_model.joblib",
-      "checkpoint_sha256": "4b09e90b59782651338cd7c1da833e4bcfa7395a043215de8f82218171b1f470",
+      "checkpoint_path": "C:\\DoubaoRuns\\submission_rerun_20261130_213033\\coupon\\experiments\\trial_022\\validated_model.joblib",
+      "checkpoint_sha256": "09b9468d1c7fd63082ce886771606fec65a713279ed3d3400804261b0dc0e69c",
       "hardware_recoveries": [],
       "feature_resources": {
         "classifier": {
@@ -316,7 +445,8 @@
               "device": "cuda",
               "backend": "xgboost",
               "training_rows": 8117
-            }
+            },
+            {}
           ]
         }
       },
@@ -340,135 +470,32 @@
             "device": "cuda",
             "backend": "xgboost",
             "training_rows": 8117
-          }
+          },
+          {}
         ]
       },
       "warnings": [],
-      "elapsed_seconds": 11.26600000000326,
-      "wall_seconds_including_startup": 11.702999999994063,
+      "elapsed_seconds": 12.452999999994063,
+      "wall_seconds_including_startup": 12.860000000000582,
       "environment_ref": "environment.json",
-      "source_sha256": "419067ab544c5c9467985ca9bd531dcfc33f00bd5e264af15bdb2d903dc5bb24"
-    },
-    {
-      "trial": 21,
-      "candidate": {
-        "family": "cross_boost_blend",
-        "gpu_weight": 0.5
-      },
-      "reason": "Compare a general cross_boost_blend method for tabular data",
-      "status": "success",
-      "score": 0.7576354679802956,
-      "validation_std": 0.0018431809787063588,
-      "seed_scores": [
-        0.7571428571428571,
-        0.7556650246305419,
-        0.7600985221674876
-      ],
-      "seeds": [
-        42,
-        143,
-        244
-      ],
-      "uncertainty_scope": "training seeds on the same official validation split; not unseen generalization",
-      "checkpoint_path": "D:\\DoubaoRuns\\latest24_both_20261130_162740\\coupon\\agent\\experiments\\trial_021\\validated_model.joblib",
-      "checkpoint_sha256": "a6c68128c164cdee1482e5ed26db5f42fd94ee23d9427519682389cc0a470038",
-      "hardware_recoveries": [],
-      "feature_resources": {
-        "classifier": {
-          "device": "cuda",
-          "members": [
-            {},
-            {},
-            {},
-            {
-              "device": "cuda",
-              "backend": "xgboost",
-              "training_rows": 8117
-            }
-          ]
-        }
-      },
-      "training_resources": {
-        "device": "cuda",
-        "members": [
-          {},
-          {},
-          {},
-          {
-            "device": "cuda",
-            "backend": "xgboost",
-            "training_rows": 8117
-          }
-        ]
-      },
-      "warnings": [],
-      "elapsed_seconds": 8.797000000005937,
-      "wall_seconds_including_startup": 9.187000000005355,
-      "environment_ref": "environment.json",
-      "source_sha256": "419067ab544c5c9467985ca9bd531dcfc33f00bd5e264af15bdb2d903dc5bb24"
-    },
-    {
-      "trial": 22,
-      "candidate": {
-        "family": "xgboost",
-        "iterations": 1200,
-        "depth": 8,
-        "learning_rate": 0.03,
-        "reg_lambda": 20
-      },
-      "reason": "Compare a general xgboost method for tabular data",
-      "status": "success",
-      "score": 0.755008210180624,
-      "validation_std": 0.0010122190481065836,
-      "seed_scores": [
-        0.7551724137931034,
-        0.7561576354679803,
-        0.7536945812807881
-      ],
-      "seeds": [
-        42,
-        143,
-        244
-      ],
-      "uncertainty_scope": "training seeds on the same official validation split; not unseen generalization",
-      "checkpoint_path": "D:\\DoubaoRuns\\latest24_both_20261130_162740\\coupon\\agent\\experiments\\trial_022\\validated_model.joblib",
-      "checkpoint_sha256": "048995dc0f2ab6cecd2c8316f605b10bc85fdf7812690d3288debc6311e38dae",
-      "hardware_recoveries": [],
-      "feature_resources": {
-        "classifier": {
-          "device": "cuda",
-          "backend": "xgboost",
-          "training_rows": 8117
-        }
-      },
-      "training_resources": {
-        "device": "cuda",
-        "backend": "xgboost",
-        "training_rows": 8117
-      },
-      "warnings": [],
-      "elapsed_seconds": 23.172000000005937,
-      "wall_seconds_including_startup": 23.843000000008033,
-      "environment_ref": "environment.json",
-      "source_sha256": "419067ab544c5c9467985ca9bd531dcfc33f00bd5e264af15bdb2d903dc5bb24"
+      "source_sha256": "07c7154aaba30eec7e331a95336d92162a5b343f288a18d377f7df252d79f45e"
     },
     {
       "trial": 23,
       "candidate": {
-        "family": "catboost",
-        "iterations": 600,
-        "depth": 6,
-        "learning_rate": 0.05,
-        "l2_leaf_reg": 3
+        "family": "cross_boost_blend",
+        "gpu_seeds": 3,
+        "gpu_weight": 0.5,
+        "leaf_weight": 0.0
       },
-      "reason": "LLM menu selection (b95c5f79faea496390b6ee0d22a18140): Last proposal was rejected as a duplicate family and parameter combination; switching to a distinct family seed avoids repeating the same configuration.",
+      "reason": "Compare a general cross_boost_blend method for tabular data",
       "status": "success",
-      "score": 0.7444991789819376,
-      "validation_std": 0.0037372107312778555,
+      "score": 0.7579638752052545,
+      "validation_std": 0.0006143936595687929,
       "seed_scores": [
-        0.7482758620689656,
-        0.7458128078817734,
-        0.7394088669950739
+        0.7571428571428571,
+        0.758128078817734,
+        0.7586206896551724
       ],
       "seeds": [
         42,
@@ -476,19 +503,66 @@
         244
       ],
       "uncertainty_scope": "training seeds on the same official validation split; not unseen generalization",
-      "checkpoint_path": "D:\\DoubaoRuns\\latest24_both_20261130_162740\\coupon\\agent\\experiments\\trial_023\\validated_model.joblib",
-      "checkpoint_sha256": "44e508504305e46f1cb4d8ffc695df3ae8956657ab9a2184a23530eb7c8527bb",
+      "checkpoint_path": "C:\\DoubaoRuns\\submission_rerun_20261130_213033\\coupon\\experiments\\trial_023\\validated_model.joblib",
+      "checkpoint_sha256": "5e638db48076883554e3ce01601c48a8bca2724b6fa55aa302361c07efb1900f",
       "hardware_recoveries": [],
-      "feature_resources": {},
+      "feature_resources": {
+        "classifier": {
+          "device": "cuda",
+          "members": [
+            {},
+            {},
+            {},
+            {
+              "device": "cuda",
+              "backend": "xgboost",
+              "training_rows": 8117
+            },
+            {
+              "device": "cuda",
+              "backend": "xgboost",
+              "training_rows": 8117
+            },
+            {
+              "device": "cuda",
+              "backend": "xgboost",
+              "training_rows": 8117
+            }
+          ]
+        }
+      },
+      "training_resources": {
+        "device": "cuda",
+        "members": [
+          {},
+          {},
+          {},
+          {
+            "device": "cuda",
+            "backend": "xgboost",
+            "training_rows": 8117
+          },
+          {
+            "device": "cuda",
+            "backend": "xgboost",
+            "training_rows": 8117
+          },
+          {
+            "device": "cuda",
+            "backend": "xgboost",
+            "training_rows": 8117
+          }
+        ]
+      },
       "warnings": [],
-      "elapsed_seconds": 88.56299999999464,
-      "wall_seconds_including_startup": 88.95299999999406,
+      "elapsed_seconds": 11.235000000000582,
+      "wall_seconds_including_startup": 11.625,
       "environment_ref": "environment.json",
-      "source_sha256": "419067ab544c5c9467985ca9bd531dcfc33f00bd5e264af15bdb2d903dc5bb24"
+      "source_sha256": "07c7154aaba30eec7e331a95336d92162a5b343f288a18d377f7df252d79f45e"
     }
   ],
-  "last_rejection": null,
+  "last_rejection": "Duplicate family and parameter combination",
   "restored_reflections": [],
-  "repair_used": true,
-  "consecutive_invalid_plans": 0
+  "repair_used": false,
+  "consecutive_invalid_plans": 1
 }

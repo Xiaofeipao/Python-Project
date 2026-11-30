@@ -1,0 +1,1063 @@
+{
+  "schema_version": 1,
+  "evaluation_id": "submission_rerun_20261130_213033_coupon",
+  "budget_scope": "development",
+  "calls": [
+    {
+      "call_id": "2a67f4c0ce7c41f192d8ddfbf670fb2c",
+      "agent_id": "planner",
+      "run_id": "c4be8ba5c57142c9ac33d8a78e45d7fa",
+      "evaluation_id": "submission_rerun_20261130_213033_coupon",
+      "status": "recorded",
+      "evaluation_stage": "development",
+      "budget_scope": "development",
+      "model_id": "DeepSeek-V4.1-Flash",
+      "family": "DeepSeek",
+      "pricing_as_of": "2026-10-21",
+      "official_standard_pricing": [
+        {
+          "input_tokens_up_to": null,
+          "input_rmb_per_million": "1",
+          "output_rmb_per_million": "4"
+        }
+      ],
+      "reserved_rmb": "1.06496",
+      "request_path": "C:\\DoubaoRuns\\submission_rerun_20261130_213033\\coupon\\model_calls\\e7f24269f0f34a8dab8d0696415cf0f4.request.json",
+      "max_output_tokens": 4096,
+      "timestamp_utc": "2026-11-30T13:48:21.683548+00:00",
+      "input_tokens": 1897,
+      "output_tokens": 735,
+      "raw_usage": {
+        "completion_tokens": 735,
+        "prompt_tokens": 1897,
+        "total_tokens": 2632,
+        "completion_tokens_details": {
+          "reasoning_tokens": 582
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "cost_rmb": "0.004837",
+      "accounting_complete": true,
+      "applied_rates": {
+        "input_tokens_up_to": null,
+        "input_rmb_per_million": "1",
+        "output_rmb_per_million": "4"
+      },
+      "course_budget_cost_rmb": "0",
+      "error": null,
+      "http_status": null,
+      "provider_request_id": null,
+      "finished_at_utc": "2026-11-30T13:48:46.355947+00:00"
+    },
+    {
+      "call_id": "498e8486c291419595725fef323213c0",
+      "agent_id": "planner",
+      "run_id": "c4be8ba5c57142c9ac33d8a78e45d7fa",
+      "evaluation_id": "submission_rerun_20261130_213033_coupon",
+      "status": "recorded",
+      "evaluation_stage": "development",
+      "budget_scope": "development",
+      "model_id": "DeepSeek-V4.1-Flash",
+      "family": "DeepSeek",
+      "pricing_as_of": "2026-10-21",
+      "official_standard_pricing": [
+        {
+          "input_tokens_up_to": null,
+          "input_rmb_per_million": "1",
+          "output_rmb_per_million": "4"
+        }
+      ],
+      "reserved_rmb": "1.06496",
+      "request_path": "C:\\DoubaoRuns\\submission_rerun_20261130_213033\\coupon\\model_calls\\8e48aef757d0486fb1eca5080b55c1c2.request.json",
+      "max_output_tokens": 4096,
+      "timestamp_utc": "2026-11-30T13:49:12.895238+00:00",
+      "input_tokens": 2200,
+      "output_tokens": 877,
+      "raw_usage": {
+        "completion_tokens": 877,
+        "prompt_tokens": 2200,
+        "total_tokens": 3077,
+        "completion_tokens_details": {
+          "reasoning_tokens": 720
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        }
+      },
+      "cost_rmb": "0.005708",
+      "accounting_complete": true,
+      "applied_rates": {
+        "input_tokens_up_to": null,
+        "input_rmb_per_million": "1",
+        "output_rmb_per_million": "4"
+      },
+      "course_budget_cost_rmb": "0",
+      "error": null,
+      "http_status": null,
+      "provider_request_id": null,
+      "finished_at_utc": "2026-11-30T13:49:33.615619+00:00"
+    },
+    {
+      "call_id": "0a3cef67a8574c9d8412b32393666d9e",
+      "agent_id": "planner",
+      "run_id": "c4be8ba5c57142c9ac33d8a78e45d7fa",
+      "evaluation_id": "submission_rerun_20261130_213033_coupon",
+      "status": "recorded",
+      "evaluation_stage": "development",
+      "budget_scope": "development",
+      "model_id": "DeepSeek-V4.1-Flash",
+      "family": "DeepSeek",
+      "pricing_as_of": "2026-10-21",
+      "official_standard_pricing": [
+        {
+          "input_tokens_up_to": null,
+          "input_rmb_per_million": "1",
+          "output_rmb_per_million": "4"
+        }
+      ],
+      "reserved_rmb": "1.06496",
+      "request_path": "C:\\DoubaoRuns\\submission_rerun_20261130_213033\\coupon\\model_calls\\430e2604966f493cbf96f0f80c05eb73.request.json",
+      "max_output_tokens": 4096,
+      "timestamp_utc": "2026-11-30T13:50:18.939371+00:00",
+      "input_tokens": 2279,
+      "output_tokens": 1090,
+      "raw_usage": {
+        "completion_tokens": 1090,
+        "prompt_tokens": 2279,
+        "total_tokens": 3369,
+        "completion_tokens_details": {
+          "reasoning_tokens": 926
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        }
+      },
+      "cost_rmb": "0.006639",
+      "accounting_complete": true,
+      "applied_rates": {
+        "input_tokens_up_to": null,
+        "input_rmb_per_million": "1",
+        "output_rmb_per_million": "4"
+      },
+      "course_budget_cost_rmb": "0",
+      "error": null,
+      "http_status": null,
+      "provider_request_id": null,
+      "finished_at_utc": "2026-11-30T13:50:41.097605+00:00"
+    },
+    {
+      "call_id": "d5ca5e83e0134b1d810b009bba6d2719",
+      "agent_id": "planner",
+      "run_id": "c4be8ba5c57142c9ac33d8a78e45d7fa",
+      "evaluation_id": "submission_rerun_20261130_213033_coupon",
+      "status": "recorded",
+      "evaluation_stage": "development",
+      "budget_scope": "development",
+      "model_id": "DeepSeek-V4.1-Flash",
+      "family": "DeepSeek",
+      "pricing_as_of": "2026-10-21",
+      "official_standard_pricing": [
+        {
+          "input_tokens_up_to": null,
+          "input_rmb_per_million": "1",
+          "output_rmb_per_million": "4"
+        }
+      ],
+      "reserved_rmb": "1.06496",
+      "request_path": "C:\\DoubaoRuns\\submission_rerun_20261130_213033\\coupon\\model_calls\\b1299542e04440d7a5b5938ff469dbf9.request.json",
+      "max_output_tokens": 4096,
+      "timestamp_utc": "2026-11-30T13:50:50.820492+00:00",
+      "input_tokens": 2477,
+      "output_tokens": 2773,
+      "raw_usage": {
+        "completion_tokens": 2773,
+        "prompt_tokens": 2477,
+        "total_tokens": 5250,
+        "completion_tokens_details": {
+          "reasoning_tokens": 2621
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        }
+      },
+      "cost_rmb": "0.013569",
+      "accounting_complete": true,
+      "applied_rates": {
+        "input_tokens_up_to": null,
+        "input_rmb_per_million": "1",
+        "output_rmb_per_million": "4"
+      },
+      "course_budget_cost_rmb": "0",
+      "error": null,
+      "http_status": null,
+      "provider_request_id": null,
+      "finished_at_utc": "2026-11-30T13:51:43.707962+00:00"
+    },
+    {
+      "call_id": "66e1f109f61d42ba9388720f3555a066",
+      "agent_id": "planner",
+      "run_id": "c4be8ba5c57142c9ac33d8a78e45d7fa",
+      "evaluation_id": "submission_rerun_20261130_213033_coupon",
+      "status": "recorded",
+      "evaluation_stage": "development",
+      "budget_scope": "development",
+      "model_id": "DeepSeek-V4.1-Flash",
+      "family": "DeepSeek",
+      "pricing_as_of": "2026-10-21",
+      "official_standard_pricing": [
+        {
+          "input_tokens_up_to": null,
+          "input_rmb_per_million": "1",
+          "output_rmb_per_million": "4"
+        }
+      ],
+      "reserved_rmb": "1.06496",
+      "request_path": "C:\\DoubaoRuns\\submission_rerun_20261130_213033\\coupon\\model_calls\\48f30ec7ef464e1896142302f7c348c7.request.json",
+      "max_output_tokens": 4096,
+      "timestamp_utc": "2026-11-30T13:51:53.138392+00:00",
+      "input_tokens": 2582,
+      "output_tokens": 606,
+      "raw_usage": {
+        "completion_tokens": 606,
+        "prompt_tokens": 2582,
+        "total_tokens": 3188,
+        "completion_tokens_details": {
+          "reasoning_tokens": 452
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "cost_rmb": "0.005006",
+      "accounting_complete": true,
+      "applied_rates": {
+        "input_tokens_up_to": null,
+        "input_rmb_per_million": "1",
+        "output_rmb_per_million": "4"
+      },
+      "course_budget_cost_rmb": "0",
+      "error": null,
+      "http_status": null,
+      "provider_request_id": null,
+      "finished_at_utc": "2026-11-30T13:52:14.801222+00:00"
+    },
+    {
+      "call_id": "8792189f35a3445f8f843f288dda2da3",
+      "agent_id": "planner",
+      "run_id": "c4be8ba5c57142c9ac33d8a78e45d7fa",
+      "evaluation_id": "submission_rerun_20261130_213033_coupon",
+      "status": "recorded",
+      "evaluation_stage": "development",
+      "budget_scope": "development",
+      "model_id": "DeepSeek-V4.1-Flash",
+      "family": "DeepSeek",
+      "pricing_as_of": "2026-10-21",
+      "official_standard_pricing": [
+        {
+          "input_tokens_up_to": null,
+          "input_rmb_per_million": "1",
+          "output_rmb_per_million": "4"
+        }
+      ],
+      "reserved_rmb": "1.06496",
+      "request_path": "C:\\DoubaoRuns\\submission_rerun_20261130_213033\\coupon\\model_calls\\df8e4deadece4e50a104fe0f90814339.request.json",
+      "max_output_tokens": 4096,
+      "timestamp_utc": "2026-11-30T13:56:53.052416+00:00",
+      "input_tokens": 2603,
+      "output_tokens": 470,
+      "raw_usage": {
+        "completion_tokens": 470,
+        "prompt_tokens": 2603,
+        "total_tokens": 3073,
+        "completion_tokens_details": {
+          "reasoning_tokens": 280
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "cost_rmb": "0.004483",
+      "accounting_complete": true,
+      "applied_rates": {
+        "input_tokens_up_to": null,
+        "input_rmb_per_million": "1",
+        "output_rmb_per_million": "4"
+      },
+      "course_budget_cost_rmb": "0",
+      "error": null,
+      "http_status": null,
+      "provider_request_id": null,
+      "finished_at_utc": "2026-11-30T13:57:15.811752+00:00"
+    },
+    {
+      "call_id": "50b064e57b294eb595ed007ca3f5d65f",
+      "agent_id": "planner",
+      "run_id": "c4be8ba5c57142c9ac33d8a78e45d7fa",
+      "evaluation_id": "submission_rerun_20261130_213033_coupon",
+      "status": "recorded",
+      "evaluation_stage": "development",
+      "budget_scope": "development",
+      "model_id": "DeepSeek-V4.1-Flash",
+      "family": "DeepSeek",
+      "pricing_as_of": "2026-10-21",
+      "official_standard_pricing": [
+        {
+          "input_tokens_up_to": null,
+          "input_rmb_per_million": "1",
+          "output_rmb_per_million": "4"
+        }
+      ],
+      "reserved_rmb": "1.06496",
+      "request_path": "C:\\DoubaoRuns\\submission_rerun_20261130_213033\\coupon\\model_calls\\31e30beda2f74621990c414ddca22b3a.request.json",
+      "max_output_tokens": 4096,
+      "timestamp_utc": "2026-11-30T13:57:24.756853+00:00",
+      "input_tokens": 2442,
+      "output_tokens": 770,
+      "raw_usage": {
+        "completion_tokens": 770,
+        "prompt_tokens": 2442,
+        "total_tokens": 3212,
+        "completion_tokens_details": {
+          "reasoning_tokens": 609
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        }
+      },
+      "cost_rmb": "0.005522",
+      "accounting_complete": true,
+      "applied_rates": {
+        "input_tokens_up_to": null,
+        "input_rmb_per_million": "1",
+        "output_rmb_per_million": "4"
+      },
+      "course_budget_cost_rmb": "0",
+      "error": null,
+      "http_status": null,
+      "provider_request_id": null,
+      "finished_at_utc": "2026-11-30T13:57:35.968089+00:00"
+    },
+    {
+      "call_id": "d781303e7a5841cc9cea52080df258ad",
+      "agent_id": "planner",
+      "run_id": "c4be8ba5c57142c9ac33d8a78e45d7fa",
+      "evaluation_id": "submission_rerun_20261130_213033_coupon",
+      "status": "recorded",
+      "evaluation_stage": "development",
+      "budget_scope": "development",
+      "model_id": "DeepSeek-V4.1-Flash",
+      "family": "DeepSeek",
+      "pricing_as_of": "2026-10-21",
+      "official_standard_pricing": [
+        {
+          "input_tokens_up_to": null,
+          "input_rmb_per_million": "1",
+          "output_rmb_per_million": "4"
+        }
+      ],
+      "reserved_rmb": "1.06496",
+      "request_path": "C:\\DoubaoRuns\\submission_rerun_20261130_213033\\coupon\\model_calls\\42e2e93dc47346948b8d4cd992ffbecf.request.json",
+      "max_output_tokens": 4096,
+      "timestamp_utc": "2026-11-30T13:57:48.160318+00:00",
+      "input_tokens": 2387,
+      "output_tokens": 1373,
+      "raw_usage": {
+        "completion_tokens": 1373,
+        "prompt_tokens": 2387,
+        "total_tokens": 3760,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1197
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        }
+      },
+      "cost_rmb": "0.007879",
+      "accounting_complete": true,
+      "applied_rates": {
+        "input_tokens_up_to": null,
+        "input_rmb_per_million": "1",
+        "output_rmb_per_million": "4"
+      },
+      "course_budget_cost_rmb": "0",
+      "error": null,
+      "http_status": null,
+      "provider_request_id": null,
+      "finished_at_utc": "2026-11-30T13:58:09.377017+00:00"
+    },
+    {
+      "call_id": "d3acc98a0ae04a39a3f9318e4319c789",
+      "agent_id": "planner",
+      "run_id": "c4be8ba5c57142c9ac33d8a78e45d7fa",
+      "evaluation_id": "submission_rerun_20261130_213033_coupon",
+      "status": "recorded",
+      "evaluation_stage": "development",
+      "budget_scope": "development",
+      "model_id": "DeepSeek-V4.1-Flash",
+      "family": "DeepSeek",
+      "pricing_as_of": "2026-10-21",
+      "official_standard_pricing": [
+        {
+          "input_tokens_up_to": null,
+          "input_rmb_per_million": "1",
+          "output_rmb_per_million": "4"
+        }
+      ],
+      "reserved_rmb": "1.06496",
+      "request_path": "C:\\DoubaoRuns\\submission_rerun_20261130_213033\\coupon\\model_calls\\5506938961194cb1bdfaefde49dcbc61.request.json",
+      "max_output_tokens": 4096,
+      "timestamp_utc": "2026-11-30T13:58:21.468498+00:00",
+      "input_tokens": 2383,
+      "output_tokens": 2439,
+      "raw_usage": {
+        "completion_tokens": 2439,
+        "prompt_tokens": 2383,
+        "total_tokens": 4822,
+        "completion_tokens_details": {
+          "reasoning_tokens": 2245
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "cost_rmb": "0.012139",
+      "accounting_complete": true,
+      "applied_rates": {
+        "input_tokens_up_to": null,
+        "input_rmb_per_million": "1",
+        "output_rmb_per_million": "4"
+      },
+      "course_budget_cost_rmb": "0",
+      "error": null,
+      "http_status": null,
+      "provider_request_id": null,
+      "finished_at_utc": "2026-11-30T14:00:11.476298+00:00"
+    },
+    {
+      "call_id": "2ee92d680da24c6694b9d65ef2df4693",
+      "agent_id": "planner",
+      "run_id": "c4be8ba5c57142c9ac33d8a78e45d7fa",
+      "evaluation_id": "submission_rerun_20261130_213033_coupon",
+      "status": "recorded",
+      "evaluation_stage": "development",
+      "budget_scope": "development",
+      "model_id": "DeepSeek-V4.1-Flash",
+      "family": "DeepSeek",
+      "pricing_as_of": "2026-10-21",
+      "official_standard_pricing": [
+        {
+          "input_tokens_up_to": null,
+          "input_rmb_per_million": "1",
+          "output_rmb_per_million": "4"
+        }
+      ],
+      "reserved_rmb": "1.06496",
+      "request_path": "C:\\DoubaoRuns\\submission_rerun_20261130_213033\\coupon\\model_calls\\ce673d6e5cc84d39bd2f0cc02154e446.request.json",
+      "max_output_tokens": 4096,
+      "timestamp_utc": "2026-11-30T14:00:20.831687+00:00",
+      "input_tokens": 2418,
+      "output_tokens": 1720,
+      "raw_usage": {
+        "completion_tokens": 1720,
+        "prompt_tokens": 2418,
+        "total_tokens": 4138,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1561
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        }
+      },
+      "cost_rmb": "0.009298",
+      "accounting_complete": true,
+      "applied_rates": {
+        "input_tokens_up_to": null,
+        "input_rmb_per_million": "1",
+        "output_rmb_per_million": "4"
+      },
+      "course_budget_cost_rmb": "0",
+      "error": null,
+      "http_status": null,
+      "provider_request_id": null,
+      "finished_at_utc": "2026-11-30T14:00:49.667452+00:00"
+    },
+    {
+      "call_id": "0947fb9d30e14f78923b9149c11fe5e3",
+      "agent_id": "planner",
+      "run_id": "c4be8ba5c57142c9ac33d8a78e45d7fa",
+      "evaluation_id": "submission_rerun_20261130_213033_coupon",
+      "status": "recorded",
+      "evaluation_stage": "development",
+      "budget_scope": "development",
+      "model_id": "DeepSeek-V4.1-Flash",
+      "family": "DeepSeek",
+      "pricing_as_of": "2026-10-21",
+      "official_standard_pricing": [
+        {
+          "input_tokens_up_to": null,
+          "input_rmb_per_million": "1",
+          "output_rmb_per_million": "4"
+        }
+      ],
+      "reserved_rmb": "1.06496",
+      "request_path": "C:\\DoubaoRuns\\submission_rerun_20261130_213033\\coupon\\model_calls\\b920ec25038d46e49c4a8bf7e12d0b02.request.json",
+      "max_output_tokens": 4096,
+      "timestamp_utc": "2026-11-30T14:01:01.322988+00:00",
+      "input_tokens": 2413,
+      "output_tokens": 1523,
+      "raw_usage": {
+        "completion_tokens": 1523,
+        "prompt_tokens": 2413,
+        "total_tokens": 3936,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1338
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        }
+      },
+      "cost_rmb": "0.008505",
+      "accounting_complete": true,
+      "applied_rates": {
+        "input_tokens_up_to": null,
+        "input_rmb_per_million": "1",
+        "output_rmb_per_million": "4"
+      },
+      "course_budget_cost_rmb": "0",
+      "error": null,
+      "http_status": null,
+      "provider_request_id": null,
+      "finished_at_utc": "2026-11-30T14:01:26.583438+00:00"
+    },
+    {
+      "call_id": "deb8983f0efb4290a6b7df5a4cbcc174",
+      "agent_id": "planner",
+      "run_id": "c4be8ba5c57142c9ac33d8a78e45d7fa",
+      "evaluation_id": "submission_rerun_20261130_213033_coupon",
+      "status": "recorded",
+      "evaluation_stage": "development",
+      "budget_scope": "development",
+      "model_id": "DeepSeek-V4.1-Flash",
+      "family": "DeepSeek",
+      "pricing_as_of": "2026-10-21",
+      "official_standard_pricing": [
+        {
+          "input_tokens_up_to": null,
+          "input_rmb_per_million": "1",
+          "output_rmb_per_million": "4"
+        }
+      ],
+      "reserved_rmb": "1.06496",
+      "request_path": "C:\\DoubaoRuns\\submission_rerun_20261130_213033\\coupon\\model_calls\\d803af7dfaa344078dc8f3af8ea8ca53.request.json",
+      "max_output_tokens": 4096,
+      "timestamp_utc": "2026-11-30T14:01:38.552910+00:00",
+      "input_tokens": 2407,
+      "output_tokens": 2841,
+      "raw_usage": {
+        "completion_tokens": 2841,
+        "prompt_tokens": 2407,
+        "total_tokens": 5248,
+        "completion_tokens_details": {
+          "reasoning_tokens": 2684
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        }
+      },
+      "cost_rmb": "0.013771",
+      "accounting_complete": true,
+      "applied_rates": {
+        "input_tokens_up_to": null,
+        "input_rmb_per_million": "1",
+        "output_rmb_per_million": "4"
+      },
+      "course_budget_cost_rmb": "0",
+      "error": null,
+      "http_status": null,
+      "provider_request_id": null,
+      "finished_at_utc": "2026-11-30T14:02:22.619378+00:00"
+    },
+    {
+      "call_id": "531e8c723bfd4e4494dc272d0c71207d",
+      "agent_id": "planner",
+      "run_id": "c4be8ba5c57142c9ac33d8a78e45d7fa",
+      "evaluation_id": "submission_rerun_20261130_213033_coupon",
+      "status": "recorded",
+      "evaluation_stage": "development",
+      "budget_scope": "development",
+      "model_id": "DeepSeek-V4.1-Flash",
+      "family": "DeepSeek",
+      "pricing_as_of": "2026-10-21",
+      "official_standard_pricing": [
+        {
+          "input_tokens_up_to": null,
+          "input_rmb_per_million": "1",
+          "output_rmb_per_million": "4"
+        }
+      ],
+      "reserved_rmb": "1.06496",
+      "request_path": "C:\\DoubaoRuns\\submission_rerun_20261130_213033\\coupon\\model_calls\\2c20f19dc9e142e5a8f0ac93d913d3ef.request.json",
+      "max_output_tokens": 4096,
+      "timestamp_utc": "2026-11-30T14:02:34.371599+00:00",
+      "input_tokens": 2406,
+      "output_tokens": 1400,
+      "raw_usage": {
+        "completion_tokens": 1400,
+        "prompt_tokens": 2406,
+        "total_tokens": 3806,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1218
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        }
+      },
+      "cost_rmb": "0.008006",
+      "accounting_complete": true,
+      "applied_rates": {
+        "input_tokens_up_to": null,
+        "input_rmb_per_million": "1",
+        "output_rmb_per_million": "4"
+      },
+      "course_budget_cost_rmb": "0",
+      "error": null,
+      "http_status": null,
+      "provider_request_id": null,
+      "finished_at_utc": "2026-11-30T14:02:54.762193+00:00"
+    },
+    {
+      "call_id": "d133cce2c9c14ae48da9eec05f234293",
+      "agent_id": "planner",
+      "run_id": "c4be8ba5c57142c9ac33d8a78e45d7fa",
+      "evaluation_id": "submission_rerun_20261130_213033_coupon",
+      "status": "recorded",
+      "evaluation_stage": "development",
+      "budget_scope": "development",
+      "model_id": "DeepSeek-V4.1-Flash",
+      "family": "DeepSeek",
+      "pricing_as_of": "2026-10-21",
+      "official_standard_pricing": [
+        {
+          "input_tokens_up_to": null,
+          "input_rmb_per_million": "1",
+          "output_rmb_per_million": "4"
+        }
+      ],
+      "reserved_rmb": "1.06496",
+      "request_path": "C:\\DoubaoRuns\\submission_rerun_20261130_213033\\coupon\\model_calls\\5678d35e347945c9bfcd18f7ba896097.request.json",
+      "max_output_tokens": 4096,
+      "timestamp_utc": "2026-11-30T14:03:04.634040+00:00",
+      "input_tokens": 2407,
+      "output_tokens": 1039,
+      "raw_usage": {
+        "completion_tokens": 1039,
+        "prompt_tokens": 2407,
+        "total_tokens": 3446,
+        "completion_tokens_details": {
+          "reasoning_tokens": 905
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "cost_rmb": "0.006563",
+      "accounting_complete": true,
+      "applied_rates": {
+        "input_tokens_up_to": null,
+        "input_rmb_per_million": "1",
+        "output_rmb_per_million": "4"
+      },
+      "course_budget_cost_rmb": "0",
+      "error": null,
+      "http_status": null,
+      "provider_request_id": null,
+      "finished_at_utc": "2026-11-30T14:03:52.146832+00:00"
+    },
+    {
+      "call_id": "d08db0dd3db24e61a21d491e05f96aa4",
+      "agent_id": "planner",
+      "run_id": "c4be8ba5c57142c9ac33d8a78e45d7fa",
+      "evaluation_id": "submission_rerun_20261130_213033_coupon",
+      "status": "recorded",
+      "evaluation_stage": "development",
+      "budget_scope": "development",
+      "model_id": "DeepSeek-V4.1-Flash",
+      "family": "DeepSeek",
+      "pricing_as_of": "2026-10-21",
+      "official_standard_pricing": [
+        {
+          "input_tokens_up_to": null,
+          "input_rmb_per_million": "1",
+          "output_rmb_per_million": "4"
+        }
+      ],
+      "reserved_rmb": "1.06496",
+      "request_path": "C:\\DoubaoRuns\\submission_rerun_20261130_213033\\coupon\\model_calls\\823d65b527974d388482e53f6d5c9741.request.json",
+      "max_output_tokens": 4096,
+      "timestamp_utc": "2026-11-30T14:04:07.447901+00:00",
+      "input_tokens": 2425,
+      "output_tokens": 662,
+      "raw_usage": {
+        "completion_tokens": 662,
+        "prompt_tokens": 2425,
+        "total_tokens": 3087,
+        "completion_tokens_details": {
+          "reasoning_tokens": 506
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "cost_rmb": "0.005073",
+      "accounting_complete": true,
+      "applied_rates": {
+        "input_tokens_up_to": null,
+        "input_rmb_per_million": "1",
+        "output_rmb_per_million": "4"
+      },
+      "course_budget_cost_rmb": "0",
+      "error": null,
+      "http_status": null,
+      "provider_request_id": null,
+      "finished_at_utc": "2026-11-30T14:04:35.662391+00:00"
+    },
+    {
+      "call_id": "cc3dbfaa325d43b2ae3bffa005bd681c",
+      "agent_id": "planner",
+      "run_id": "c4be8ba5c57142c9ac33d8a78e45d7fa",
+      "evaluation_id": "submission_rerun_20261130_213033_coupon",
+      "status": "recorded",
+      "evaluation_stage": "development",
+      "budget_scope": "development",
+      "model_id": "DeepSeek-V4.1-Flash",
+      "family": "DeepSeek",
+      "pricing_as_of": "2026-10-21",
+      "official_standard_pricing": [
+        {
+          "input_tokens_up_to": null,
+          "input_rmb_per_million": "1",
+          "output_rmb_per_million": "4"
+        }
+      ],
+      "reserved_rmb": "1.06496",
+      "request_path": "C:\\DoubaoRuns\\submission_rerun_20261130_213033\\coupon\\model_calls\\566e6800fe3e4b709bf257bc25ddcb14.request.json",
+      "max_output_tokens": 4096,
+      "timestamp_utc": "2026-11-30T14:04:45.293935+00:00",
+      "input_tokens": 2431,
+      "output_tokens": 893,
+      "raw_usage": {
+        "completion_tokens": 893,
+        "prompt_tokens": 2431,
+        "total_tokens": 3324,
+        "completion_tokens_details": {
+          "reasoning_tokens": 725
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "cost_rmb": "0.006003",
+      "accounting_complete": true,
+      "applied_rates": {
+        "input_tokens_up_to": null,
+        "input_rmb_per_million": "1",
+        "output_rmb_per_million": "4"
+      },
+      "course_budget_cost_rmb": "0",
+      "error": null,
+      "http_status": null,
+      "provider_request_id": null,
+      "finished_at_utc": "2026-11-30T14:05:21.583726+00:00"
+    },
+    {
+      "call_id": "ad1148e184da4041a68229f14da42378",
+      "agent_id": "planner",
+      "run_id": "c4be8ba5c57142c9ac33d8a78e45d7fa",
+      "evaluation_id": "submission_rerun_20261130_213033_coupon",
+      "status": "recorded",
+      "evaluation_stage": "development",
+      "budget_scope": "development",
+      "model_id": "DeepSeek-V4.1-Flash",
+      "family": "DeepSeek",
+      "pricing_as_of": "2026-10-21",
+      "official_standard_pricing": [
+        {
+          "input_tokens_up_to": null,
+          "input_rmb_per_million": "1",
+          "output_rmb_per_million": "4"
+        }
+      ],
+      "reserved_rmb": "1.06496",
+      "request_path": "C:\\DoubaoRuns\\submission_rerun_20261130_213033\\coupon\\model_calls\\caa69e0ac21b4ac2b732f1395afa08f2.request.json",
+      "max_output_tokens": 4096,
+      "timestamp_utc": "2026-11-30T14:05:35.057374+00:00",
+      "input_tokens": 2425,
+      "output_tokens": 1463,
+      "raw_usage": {
+        "completion_tokens": 1463,
+        "prompt_tokens": 2425,
+        "total_tokens": 3888,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1269
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        }
+      },
+      "cost_rmb": "0.008277",
+      "accounting_complete": true,
+      "applied_rates": {
+        "input_tokens_up_to": null,
+        "input_rmb_per_million": "1",
+        "output_rmb_per_million": "4"
+      },
+      "course_budget_cost_rmb": "0",
+      "error": null,
+      "http_status": null,
+      "provider_request_id": null,
+      "finished_at_utc": "2026-11-30T14:05:57.864047+00:00"
+    },
+    {
+      "call_id": "41c015f298204475ac6e598cba398ac3",
+      "agent_id": "planner",
+      "run_id": "c4be8ba5c57142c9ac33d8a78e45d7fa",
+      "evaluation_id": "submission_rerun_20261130_213033_coupon",
+      "status": "recorded",
+      "evaluation_stage": "development",
+      "budget_scope": "development",
+      "model_id": "DeepSeek-V4.1-Flash",
+      "family": "DeepSeek",
+      "pricing_as_of": "2026-10-21",
+      "official_standard_pricing": [
+        {
+          "input_tokens_up_to": null,
+          "input_rmb_per_million": "1",
+          "output_rmb_per_million": "4"
+        }
+      ],
+      "reserved_rmb": "1.06496",
+      "request_path": "C:\\DoubaoRuns\\submission_rerun_20261130_213033\\coupon\\model_calls\\627394fe91de4931844b935c637a5ab9.request.json",
+      "max_output_tokens": 4096,
+      "timestamp_utc": "2026-11-30T14:06:21.267304+00:00",
+      "input_tokens": 2427,
+      "output_tokens": 1170,
+      "raw_usage": {
+        "completion_tokens": 1170,
+        "prompt_tokens": 2427,
+        "total_tokens": 3597,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1014
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "cost_rmb": "0.007107",
+      "accounting_complete": true,
+      "applied_rates": {
+        "input_tokens_up_to": null,
+        "input_rmb_per_million": "1",
+        "output_rmb_per_million": "4"
+      },
+      "course_budget_cost_rmb": "0",
+      "error": null,
+      "http_status": null,
+      "provider_request_id": null,
+      "finished_at_utc": "2026-11-30T14:07:10.326560+00:00"
+    },
+    {
+      "call_id": "7ce736b19dce4a19a7f363ae4d6e907f",
+      "agent_id": "planner",
+      "run_id": "c4be8ba5c57142c9ac33d8a78e45d7fa",
+      "evaluation_id": "submission_rerun_20261130_213033_coupon",
+      "status": "recorded",
+      "evaluation_stage": "development",
+      "budget_scope": "development",
+      "model_id": "DeepSeek-V4.1-Flash",
+      "family": "DeepSeek",
+      "pricing_as_of": "2026-10-21",
+      "official_standard_pricing": [
+        {
+          "input_tokens_up_to": null,
+          "input_rmb_per_million": "1",
+          "output_rmb_per_million": "4"
+        }
+      ],
+      "reserved_rmb": "1.06496",
+      "request_path": "C:\\DoubaoRuns\\submission_rerun_20261130_213033\\coupon\\model_calls\\774d31b4c95249d48e7e707af538e986.request.json",
+      "max_output_tokens": 4096,
+      "timestamp_utc": "2026-11-30T14:16:04.797243+00:00",
+      "input_tokens": 2455,
+      "output_tokens": 1395,
+      "raw_usage": {
+        "completion_tokens": 1395,
+        "prompt_tokens": 2455,
+        "total_tokens": 3850,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1252
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        }
+      },
+      "cost_rmb": "0.008035",
+      "accounting_complete": true,
+      "applied_rates": {
+        "input_tokens_up_to": null,
+        "input_rmb_per_million": "1",
+        "output_rmb_per_million": "4"
+      },
+      "course_budget_cost_rmb": "0",
+      "error": null,
+      "http_status": null,
+      "provider_request_id": null,
+      "finished_at_utc": "2026-11-30T14:16:25.014117+00:00"
+    },
+    {
+      "call_id": "5418dd5e039d48cc9a3f859d3ebe72bc",
+      "agent_id": "planner",
+      "run_id": "c4be8ba5c57142c9ac33d8a78e45d7fa",
+      "evaluation_id": "submission_rerun_20261130_213033_coupon",
+      "status": "recorded",
+      "evaluation_stage": "development",
+      "budget_scope": "development",
+      "model_id": "DeepSeek-V4.1-Flash",
+      "family": "DeepSeek",
+      "pricing_as_of": "2026-10-21",
+      "official_standard_pricing": [
+        {
+          "input_tokens_up_to": null,
+          "input_rmb_per_million": "1",
+          "output_rmb_per_million": "4"
+        }
+      ],
+      "reserved_rmb": "1.06496",
+      "request_path": "C:\\DoubaoRuns\\submission_rerun_20261130_213033\\coupon\\model_calls\\2740fdf8d8424e7f97a540e445643b69.request.json",
+      "max_output_tokens": 4096,
+      "timestamp_utc": "2026-11-30T14:16:38.603128+00:00",
+      "input_tokens": 2549,
+      "output_tokens": 941,
+      "raw_usage": {
+        "completion_tokens": 941,
+        "prompt_tokens": 2549,
+        "total_tokens": 3490,
+        "completion_tokens_details": {
+          "reasoning_tokens": 761
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "cost_rmb": "0.006313",
+      "accounting_complete": true,
+      "applied_rates": {
+        "input_tokens_up_to": null,
+        "input_rmb_per_million": "1",
+        "output_rmb_per_million": "4"
+      },
+      "course_budget_cost_rmb": "0",
+      "error": null,
+      "http_status": null,
+      "provider_request_id": null,
+      "finished_at_utc": "2026-11-30T14:17:23.178867+00:00"
+    },
+    {
+      "call_id": "89ae5e3fb9ac4824a976ffff0e77d745",
+      "agent_id": "planner",
+      "run_id": "c4be8ba5c57142c9ac33d8a78e45d7fa",
+      "evaluation_id": "submission_rerun_20261130_213033_coupon",
+      "status": "recorded",
+      "evaluation_stage": "development",
+      "budget_scope": "development",
+      "model_id": "DeepSeek-V4.1-Flash",
+      "family": "DeepSeek",
+      "pricing_as_of": "2026-10-21",
+      "official_standard_pricing": [
+        {
+          "input_tokens_up_to": null,
+          "input_rmb_per_million": "1",
+          "output_rmb_per_million": "4"
+        }
+      ],
+      "reserved_rmb": "1.06496",
+      "request_path": "C:\\DoubaoRuns\\submission_rerun_20261130_213033\\coupon\\model_calls\\d08d95b5ce3f4269afa19fa097d0749d.request.json",
+      "max_output_tokens": 4096,
+      "timestamp_utc": "2026-11-30T14:17:36.258637+00:00",
+      "input_tokens": 2560,
+      "output_tokens": 1092,
+      "raw_usage": {
+        "completion_tokens": 1092,
+        "prompt_tokens": 2560,
+        "total_tokens": 3652,
+        "completion_tokens_details": {
+          "reasoning_tokens": 918
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "cost_rmb": "0.006928",
+      "accounting_complete": true,
+      "applied_rates": {
+        "input_tokens_up_to": null,
+        "input_rmb_per_million": "1",
+        "output_rmb_per_million": "4"
+      },
+      "course_budget_cost_rmb": "0",
+      "error": null,
+      "http_status": null,
+      "provider_request_id": null,
+      "finished_at_utc": "2026-11-30T14:18:24.881543+00:00"
+    },
+    {
+      "call_id": "8d361fd4688c4cccaa87f528e90e6b52",
+      "agent_id": "planner",
+      "run_id": "c4be8ba5c57142c9ac33d8a78e45d7fa",
+      "evaluation_id": "submission_rerun_20261130_213033_coupon",
+      "status": "recorded",
+      "evaluation_stage": "development",
+      "budget_scope": "development",
+      "model_id": "DeepSeek-V4.1-Flash",
+      "family": "DeepSeek",
+      "pricing_as_of": "2026-10-21",
+      "official_standard_pricing": [
+        {
+          "input_tokens_up_to": null,
+          "input_rmb_per_million": "1",
+          "output_rmb_per_million": "4"
+        }
+      ],
+      "reserved_rmb": "1.06496",
+      "request_path": "C:\\DoubaoRuns\\submission_rerun_20261130_213033\\coupon\\model_calls\\f54f5d49f2fd4ad5a85cca8e1674430e.request.json",
+      "max_output_tokens": 4096,
+      "timestamp_utc": "2026-11-30T14:18:36.721077+00:00",
+      "input_tokens": 2676,
+      "output_tokens": 842,
+      "raw_usage": {
+        "completion_tokens": 842,
+        "prompt_tokens": 2676,
+        "total_tokens": 3518,
+        "completion_tokens_details": {
+          "reasoning_tokens": 676
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "cost_rmb": "0.006044",
+      "accounting_complete": true,
+      "applied_rates": {
+        "input_tokens_up_to": null,
+        "input_rmb_per_million": "1",
+        "output_rmb_per_million": "4"
+      },
+      "course_budget_cost_rmb": "0",
+      "error": null,
+      "http_status": null,
+      "provider_request_id": null,
+      "finished_at_utc": "2026-11-30T14:19:18.174400+00:00"
+    }
+  ]
+}

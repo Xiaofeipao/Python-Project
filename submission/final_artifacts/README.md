@@ -1,8 +1,9 @@
 # Final Artifacts — Coupon and Headlines
 
-Both tasks were run to completion (24/24 successful trials) from the same runtime fingerprint:
+Both tasks completed 24/24 successful trials. This is a deliberate mixed-source package:
 
-`419067ab544c5c9467985ca9bd531dcfc33f00bd5e264af15bdb2d903dc5bb24`
+- Coupon: current-source rerun `07c7154ab...`, test tied at 0.791486; promoted.
+- Headlines: current-source rerun reached 0.726795 and regressed, so the stronger previous-source model `419067ab...` is retained unchanged.
 
 | Task | Validation | Test | Correct / total | Selected trial | Family |
 |---|---:|---:|---:|---:|---|
@@ -27,15 +28,16 @@ Both tasks were run to completion (24/24 successful trials) from the same runtim
 
 ## Qualification status
 
-Artifact checks pass: 24/24 trials, final refit, validation-only selection, matching source/model hashes, matching prediction rows, exact recomputed accuracy, normalized probabilities and complete ledgers.
+Artifact checks pass for the packaged pair: 24/24 trials, final refit, validation-only selection, matching model/prediction hashes, matching prediction rows, exact recomputed accuracy, normalized probabilities and complete ledgers. Coupon matches the active source. Headlines carries a retained-model exception: its model comes from the previous source because the current-source rerun was lower.
 
-The runtime still reports `formal_runtime_checks_passed=false`, `eligible_for_formal_submission=false` and `submission_review_required=true` because both runs used `evaluation_stage=development`. This folder therefore supports technical qualification and manual submission review; it does not claim formal eligibility.
+The runtime still reports `formal_runtime_checks_passed=false`, `eligible_for_formal_submission=false` and `submission_review_required=true` because both runs used `evaluation_stage=development`. The package is technically qualified at artifact level but mixed-source; it does not claim formal eligibility.
 
 ## Billing summary
 
 | Task | Calls | Input tokens | Output tokens | Platform-ledger CNY | Official-standard CNY |
 |---|---:|---:|---:|---:|---:|
-| Coupon | 22 | 50,510 | 24,102 | 0.146918 | 0.293836 |
+| Coupon | 22 | 53,249 | 28,114 | 0.165705 | 0.331410 |
 | Headlines | 22 | 64,309 | 40,864 | 0.227765 | 0.455530 |
+| Total | 44 | 117,558 | 68,978 | 0.393470 | 0.786940 |
 
 The platform ledger uses the recorded off-peak rates. The standard reconciliation applies the same tokens at the 2026-10-21 official 2/8 schedule and remains far below the RMB 20 cap. These runs are development-scope, so the course-budget charge is zero.

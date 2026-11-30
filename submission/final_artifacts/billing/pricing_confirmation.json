@@ -20,14 +20,14 @@
   },
   "all_calls_accounting_complete": true,
   "platform_ledger_costs_rmb": {
-    "coupon": 0.146918,
+    "coupon": 0.165705,
     "headlines": 0.227765
   },
   "official_standard_costs_rmb": {
-    "coupon": 0.293836,
+    "coupon": 0.33141,
     "headlines": 0.45553
   },
-  "official_standard_total_rmb": 0.749366,
+  "official_standard_total_rmb": 0.78694,
   "course_budget_scope": "development",
   "course_budget_rmb": 20,
   "course_budget_cost_rmb": 0,
@@ -40,5 +40,15 @@
     "final_artifacts/billing/headlines_24trial_ledger.json",
     "docs/accounting/policy.md"
   ],
-  "note": "Both figures use the same recorded token counts and exclude cache discounts and free credits. The platform ledger was explicitly configured for the official off-peak schedule (1/4 CNY per million); the standard-price reconciliation applies the 2026-10-21 official standard schedule (2/8 CNY per million) so the RMB 20 cap can be checked without relying on the lower off-peak figure. These runs are development-scope, so the course-budget charge is zero; the standard-rate total is still well below RMB 20."
+  "note": "Both figures use the same recorded token counts and exclude cache discounts and free credits. The platform ledger was explicitly configured for the official off-peak schedule (1/4 CNY per million); the standard-price reconciliation applies the 2026-10-21 official standard schedule (2/8 CNY per million) so the RMB 20 cap can be checked without relying on the lower off-peak figure. These runs are development-scope, so the course-budget charge is zero; the standard-rate total is still well below RMB 20. Coupon's ledger and pricing were refreshed for the current-source rerun; Headlines retains its previous-source ledger and model.",
+  "source_versions": {
+    "coupon": {
+      "source_sha256": "07c7154aaba30eec7e331a95336d92162a5b343f288a18d377f7df252d79f45e",
+      "status": "current_source_rerun"
+    },
+    "headlines": {
+      "source_sha256": "419067ab544c5c9467985ca9bd531dcfc33f00bd5e264af15bdb2d903dc5bb24",
+      "status": "retained_previous_source"
+    }
+  }
 }

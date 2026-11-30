@@ -27,11 +27,11 @@
     "gpu_cache_fraction": 0.2,
     "cache_preprocessing": true,
     "evaluation_stage": "development",
-    "evaluation_id": "latest24_20261130_162740-coupon",
+    "evaluation_id": "submission_rerun_20261130_213033_coupon",
     "frozen_manifest": null,
     "unseen_released_at": null,
     "llm_mode": "required",
-    "llm_registry": "D:\\Python Project\\configs\\model_registry.flash.json",
+    "llm_registry": "D:\\Python Project\\submission\\configs\\model_registry.json",
     "llm_model_id": "DeepSeek-V4.1-Flash",
     "llm_base_url": "https://aigc-api.hkust-gz.edu.cn/api/v2",
     "llm_api_key_env": "HKUST_API_KEY",
@@ -41,7 +41,7 @@
     "llm_budget_rmb": "20",
     "progressive_output": false,
     "max_cost_rmb": "20",
-    "allow_provisional_accounting": true,
+    "allow_provisional_accounting": false,
     "enable_minilm": false,
     "stability_repeats": 3,
     "search_patience": 0,
@@ -77,11 +77,11 @@
     "gpu_cache_fraction": 0.2,
     "cache_preprocessing": true,
     "evaluation_stage": "development",
-    "evaluation_id": "latest24_20261130_162740-coupon",
+    "evaluation_id": "submission_rerun_20261130_213033_coupon",
     "frozen_manifest": null,
     "unseen_released_at": null,
     "llm_mode": "required",
-    "llm_registry": "D:\\Python Project\\configs\\model_registry.flash.json",
+    "llm_registry": "D:\\Python Project\\submission\\configs\\model_registry.json",
     "llm_model_id": "DeepSeek-V4.1-Flash",
     "llm_base_url": "https://aigc-api.hkust-gz.edu.cn/api/v2",
     "llm_api_key_env": "HKUST_API_KEY",
@@ -91,7 +91,7 @@
     "llm_budget_rmb": "20",
     "progressive_output": false,
     "max_cost_rmb": "20",
-    "allow_provisional_accounting": true,
+    "allow_provisional_accounting": false,
     "enable_minilm": false,
     "stability_repeats": 1,
     "search_patience": 0,
@@ -99,7 +99,7 @@
     "nested_cv_max_rows": 600,
     "enable_feature_search": false
   },
-  "source_sha256": "419067ab544c5c9467985ca9bd531dcfc33f00bd5e264af15bdb2d903dc5bb24",
+  "source_sha256": "07c7154aaba30eec7e331a95336d92162a5b343f288a18d377f7df252d79f45e",
   "data_sha256": {
     "train_csv": "5c5218277d48c83212d2930ac191e1331cab58aed22fcc1169c771e3733ea078",
     "validation_csv": "3a5382d97fa1b3611a620effd1b6a67c9440238746f98b7f8dc6683041bd5521"
@@ -10262,9 +10262,9 @@
   "test_access_policy": "Test input is blocked throughout search and refitting. Only final prediction/evaluation follows selection.",
   "submission": {
     "evaluation_stage": "development",
-    "evaluation_id": "latest24_20261130_162740-coupon"
+    "evaluation_id": "submission_rerun_20261130_213033_coupon"
   },
   "model_usage": "model_usage.json",
   "resource_accounting": "wall-clock, configured threads, CUDA training memory and official-standard-price LLM token costs",
-  "original_started_at": "2026-11-30T08:27:53.850834+00:00"
+  "original_started_at": "2026-11-30T13:36:02.025395+00:00"
 }

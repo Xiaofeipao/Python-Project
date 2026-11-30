@@ -86,6 +86,11 @@ def main():
                 if config.nested_cv_folds:
                     from superagent.evaluation.nested_cv import nested_diagnostic
                     result['nested_validation']=nested_diagnostic(train,request['profile'],candidate,config)
+                    from superagent.evaluation.nested_cv import grouped_diagnostic
+                    try:
+                        result['group_validation'] = grouped_diagnostic(train, request['profile'], candidate, config)
+                    except (ValueError, TypeError) as exc:
+                        result['group_validation'] = {'status': 'skipped', 'reason': str(exc)}
                 # Keep the first-seed fitted pipeline as a last-resort solution.
                 # Only train rows were fitted; no test input is accessed here.
                 destination = Path(result_path).parent / 'validated_model.joblib'

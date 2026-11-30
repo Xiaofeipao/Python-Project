@@ -16,19 +16,20 @@
   "llm_mode": "required",
   "llm_budget_rmb": "20",
   "max_cost_rmb": "20",
-  "llm_registry": "D:\\Python Project\\configs\\model_registry.flash.json",
+  "llm_registry": "D:\\Python Project\\submission\\configs\\model_registry.json",
   "llm_model_id": "DeepSeek-V4.1-Flash",
   "llm_base_url": "https://aigc-api.hkust-gz.edu.cn/api/v2",
+  "llm_api_key_env": "HKUST_API_KEY",
   "llm_max_output_tokens": 4096,
   "llm_timeout_seconds": 300.0,
   "progressive_output": false,
   "evaluation_stage": "development",
-  "allow_provisional_accounting": true,
+  "allow_provisional_accounting": false,
   "data_type": "tabular",
   "target_column": "label",
   "id_column": "id",
   "train_csv": "D:\\DoubaoRuns\\latest24_both_20261130_162740\\coupon\\converted\\train.csv",
   "validation_csv": "D:\\DoubaoRuns\\latest24_both_20261130_162740\\coupon\\converted\\val.csv",
   "metric": "accuracy",
-  "evaluation_id": "latest24_20261130_162740-coupon"
+  "evaluation_id": "submission_rerun_20261130_213033_coupon"
 }

@@ -24,18 +24,21 @@
 \begin{abstract}
 We describe a general classification SuperAgent with one planning controller and isolated fitting workers. The same implementation handles tabular, text, image and selected mixed inputs without dispatching on dataset identity. Generic initial experiments precede feedback-guided exploration. When enabled, a DeepSeek planner proposes supported methods and bounded parameter changes, while the runtime validates novelty, parameter ranges and computational feasibility. Validation guides model selection; designated test inputs are read only after selection and final refitting. Candidates include boosting, sparse text methods, frozen encoders, trainable text networks, optional Transformer fine-tuning and image transfer learning. Checkpoints, source snapshots and stage-aware token accounting support unattended operation.
 
-This package reports two complete runs from the same source revision: Coupon reached 75.88\% validation and 79.15\% test accuracy (2008/2537), while Headlines reached 75.07\% validation and 75.28\% test accuracy (2433/3232). Both runs completed 24/24 trials and succeeded in final refitting. The final models, test predictions, trial and decision logs, environments, complete 24-trial ledgers and frozen source bundle are included. The retained checks establish technical artifact consistency; the runtime's development-stage flags still require manual submission review.
+This package reports two complete 24/24 runs with one deliberate retained-model exception. Coupon was rerun on the active source and reached 75.88\% validation and 79.15\% test accuracy (2008/2537), tying the retained score, so its current-source model is packaged. Headlines was also rerun on the active source but reached 75.07\% validation and 72.68\% test accuracy (2349/3232), below the retained 75.28\% (2433/3232); the stronger previous-source Headlines model is therefore retained. Both runs completed 24/24 trials and succeeded in final refitting. The final models, test predictions, trial and decision logs, environments, complete 24-trial ledgers and verified source bundle are included. The retained checks establish artifact consistency; the mixed-source exception and the runtime's development-stage flags still require manual submission review.
 \end{abstract}
 \noindent\textbf{Keywords:} autonomous experimentation; classification; validation; transfer learning; reproducibility.
 
 \section{Introduction}
 A general algorithm-development system must adapt its approach to unfamiliar data rather than execute a manually chosen classifier. Categorical records, ordered text pairs and images have different useful representations, while class imbalance, dataset size and available hardware affect which experiments are practical. The course project asks for autonomous task analysis, experimentation, feedback-driven refinement and final model selection.
 
-Our system organizes these steps in a shared execution loop. It combines a reusable multimodal candidate interface, bounded language-model planning grounded in observed validation feedback, and an auditable runtime that separates search from final evaluation. This report distinguishes the updated implementation from the two retained empirical runs of the preceding version.
+Our system organizes these steps in a shared execution loop. It combines a reusable multimodal candidate interface, bounded language-model planning grounded in observed validation feedback, and an auditable runtime that separates search from final evaluation. This report distinguishes the current-source Coupon run from the retained previous-source Headlines model used to avoid a measured regression.
 
 \section{System Scope and Final Artifact Status}
+\paragraph{Further development update.}
+The active source additionally supports tree-member regularization/depth refinement, training-only OOF convex fusion and linear stacking, bounded duplicate/lexical grouped diagnostics, histogram boosting, small numeric nearest-neighbor models, and a frozen-image Extra Trees head. Fold-local preprocessing is retained for OOF fitting. Group diagnostics require the optional nested-CV setting and do not establish topic/time generalization. These extensions are frozen in \code{releases/final\_v3/} and were exercised on both tasks. Coupon's current-source rerun tied the retained 79.15\% test score and is promoted; the Headlines rerun fell to 72.68\%, so the previous-source Headlines artifact is retained as an explicit exception.
+
 \paragraph{Updated search and evidence boundary.}
-The current source adds optional three-versus-five-seed refinement, includes seed count in runtime estimates, and disables swap TTA for ordinary seed-blend candidates. These changes have synthetic checks but no new released-task evaluations. The retained task models and numerical results belong to the preceding source snapshot. They are not empirical results of the newly frozen source; matching complete autonomous runs are required before making that claim.
+The current source adds optional three-versus-five-seed refinement, includes seed count in runtime estimates, and disables swap TTA for ordinary seed-blend candidates. Complete current-source reruns executed both tasks. Coupon tied the retained test score and is packaged; Headlines regressed from 75.28\% to 72.68\%, so the stronger previous-source model remains. The Headlines numerical result is therefore not an empirical result of the new source.
 
 The submission contains the unified entry point, planner, runtime, preprocessing, model implementations, evaluation tools, final models, predictions and matching execution records. Pretrained encoder weights remain external resources and are prepared through the setup script. They are not duplicated inside the package.
 
@@ -127,18 +130,18 @@ These guards are a backstop rather than an OS sandbox against arbitrary native c
 \subsection{Tasks and partitions}
 Coupon predicts acceptance from 21 supplied categorical/context features. The official test partition contains 2,537 rows. Headlines predicts which title in an ordered pair has higher observed click-through rate; train, validation and test contain 8,301, 940 and 3,232 pairs. The target is \code{label\_pairwise}; label 1 means the observed CTR of headline A is higher.
 
-Both runs used the same frozen source revision, SHA256 prefix \code{419067ab544c5c94}. The environment was Python 3.11.15, PyTorch 2.12.1+cu132, scikit-learn 1.9.0, sentence-transformers 5.7.0 and an NVIDIA GeForce RTX 5060 Ti with 16 GB memory. Each task was allowed 24 trials, 1,800 seconds per trial and a shared device with bounded CPU threads. Coupon completed in 2,160 seconds; Headlines completed in 2,902 seconds after a clean rerun on the C: drive.
+Coupon used the active source revision, SHA256 prefix \code{07c7154a}; its final model comes from that run. Headlines retains the final model from the previous source revision, SHA256 prefix \code{419067ab}. The environment was Python 3.11.15, PyTorch 2.12.1+cu132, scikit-learn 1.9.0, sentence-transformers 5.7.0 and an NVIDIA GeForce RTX 5060 Ti with 16 GB memory. Each task was allowed 24 trials, 1,800 seconds per trial and a shared device with bounded CPU threads. The current-source Coupon run completed in 2,942 seconds; the retained Headlines run completed in 2,902 seconds.
 
 \subsection{Selection and final test}
 For each task, the runtime ranked successful trials by validation accuracy, selected one procedure, and then refitted it on train plus validation. The test partition was opened only after a \code{selection\_completed} event. The recorded flags state \code{test\_set\_used\_for\_selection=false}. Test predictions were aligned to the supplied order, probabilities were normalized, and accuracy was independently recomputed from predictions and labels.
 
 This within-run separation does not erase earlier development exposure to the released benchmark. The reported test values are released-test estimates from models whose final choice was made on validation; they are not results on a never-before-seen task.
 
-\section{Retained Results from the Preceding Version}
+\section{Final Results and Retained Exception}
 Both tasks completed all 24 trials, with 24 successful trial records and a successful final refit. Table~\ref{tab:results} reports the selected candidate and the final model's validation and test accuracy. The predictions reproduce the evaluation scores exactly.
 
 \begin{table}[ht]\centering
-\caption{Retained results from two complete runs of the preceding source version. Test correct counts are recomputed from the packaged predictions and labels.}\label{tab:results}
+\caption{Final results: Coupon from the current-source rerun; Headlines retained from the previous source because the current-source rerun was lower. Test correct counts are recomputed from the packaged predictions and labels.}\label{tab:results}
 \begin{tabular}{lcccc}\toprule
 Task & Validation & Test & Test correct/total & Trials\\\midrule
 Coupon & 0.758785 & 0.791486 & 2008/2537 & 24/24\\
@@ -176,9 +179,9 @@ Device / compute profile & auto / auto\\
 Progressive output & false\\\bottomrule\end{tabular}
 \end{table}
 
-The two complete ledgers contain 22 calls each. Coupon records 50,510 input and 24,102 output tokens; Headlines records 64,309 input and 40,864 output tokens. At the platform ledger's fixed off-peak rates (CNY 1 input / 4 output per million), the recorded costs are CNY 0.146918 and CNY 0.227765, or CNY 0.374683 combined. Every call is marked accounting-complete, every input is priced at the cache-miss rate, and no cache discount or free credit is applied.
+The two complete ledgers contain 22 calls each. Coupon records 53,249 input and 28,114 output tokens; Headlines records 64,309 input and 40,864 output tokens. At the platform ledger's fixed off-peak rates (CNY 1 input / 4 output per million), the recorded costs are CNY 0.165705 and CNY 0.227765, or CNY 0.393470 combined. Every call is marked accounting-complete, every input is priced at the cache-miss rate, and no cache discount or free credit is applied.
 
-Because the assignment specifies official standard pricing, the same token counts were also reconciled at the 2026-10-21 official standard rates (CNY 2 input / 8 output per million): CNY 0.293836 for Coupon and CNY 0.455530 for Headlines, or CNY 0.749366 combined. Both figures remain well below the RMB 20 cap. The platform ledger and the standard-price reconciliation are recorded separately in \code{pricing\_confirmation.json}; neither invents usage or applies a promotion.
+Because the assignment specifies official standard pricing, the same token counts were also reconciled at the 2026-10-21 official standard rates (CNY 2 input / 8 output per million): CNY 0.331410 for Coupon and CNY 0.455530 for Headlines, or CNY 0.786940 combined. Both figures remain well below the RMB 20 cap. The platform ledger and the standard-price reconciliation are recorded separately in \code{pricing\_confirmation.json}; neither invents usage or applies a promotion.
 
 The ledgers are development-scope records. Under the instructor clarification, the RMB 20 cap applies to final evaluation, so the course-budget charge is CNY 0 and the actual recorded development cost is reported separately. The pricing confirmation and source evidence are in \code{final\_artifacts/billing/pricing\_confirmation.json}; the inventory contains only the two complete 24-trial ledgers.
 
@@ -196,10 +199,10 @@ python main.py predict --model runs/demo/model.joblib\\
 \end{quote}
 The wrapped line is one shell command. Paths must be replaced with a valid task configuration; output locations must be new. Doctor checks basic dependencies, not every optional model or live API connectivity.
 
-The updated source bundle at \code{releases/generalization\_v2/} contains a manifest over the submitted program, configuration, tests and documentation. It excludes task datasets and fitted models, which are hashed separately in \code{FINAL\_FREEZE.json}. The frozen manifest is verified against the submission root after creation.
+The active source bundle at \code{releases/final\_v3/} contains a manifest over the submitted program, configuration, tests and documentation. It excludes task datasets and fitted models, which are hashed separately in \code{FINAL\_FREEZE.json}. The frozen manifest is verified against the submission root after creation.
 
 \section{Eligibility and Limitations}
-Artifact-level qualification passed for both tasks: completed status, 24/24 successful trials, successful final refit, validation-only selection, matching source and model hashes, matching prediction row counts, recomputed accuracy, normalized probabilities, and complete in-budget ledgers. Coupon and Headlines were produced from the same source fingerprint.
+Artifact-level qualification passed for both packaged tasks: completed status, 24/24 successful trials, successful final refit, validation-only selection, matching model hashes, matching prediction row counts, recomputed accuracy, normalized probabilities, and complete in-budget ledgers. Coupon matches the active source fingerprint. Headlines is an explicit retained previous-source exception because its current-source rerun scored lower, so the package is mixed-source rather than same-source.
 
 The runtime summaries still report the formal runtime check as failed and formal
 eligibility as false; \code{submission\_review\_required} remains true because

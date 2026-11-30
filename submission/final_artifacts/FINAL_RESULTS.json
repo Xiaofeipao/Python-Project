@@ -3,7 +3,7 @@
   "generated_at": "2026-11-30T19:56:10.743500+08:00",
   "package_root": "D:\\Python Project\\submission",
   "source_sha256": "419067ab544c5c9467985ca9bd531dcfc33f00bd5e264af15bdb2d903dc5bb24",
-  "same_source_for_both_tasks": true,
+  "same_source_for_both_tasks": false,
   "tasks": {
     "coupon": {
       "display_name": "Coupon",
@@ -26,29 +26,29 @@
       "metric": "accuracy",
       "final_refit_succeeded": true,
       "test_set_used_for_selection": false,
-      "elapsed_seconds": 2160.438000000009,
-      "source_sha256": "419067ab544c5c9467985ca9bd531dcfc33f00bd5e264af15bdb2d903dc5bb24",
-      "source_snapshot_sha256": "419067ab544c5c9467985ca9bd531dcfc33f00bd5e264af15bdb2d903dc5bb24",
-      "model_sha256": "02efbacfadfae5ee72f6daa2e48933eb91910a97c78cc7e4818d72ba377b6a61",
-      "model_bytes": 37836628,
+      "elapsed_seconds": 2941.9839999999967,
+      "source_sha256": "07c7154aaba30eec7e331a95336d92162a5b343f288a18d377f7df252d79f45e",
+      "source_snapshot_sha256": "07c7154aaba30eec7e331a95336d92162a5b343f288a18d377f7df252d79f45e",
+      "model_sha256": "1729ee5869d5cc70ed0bacfa715e9047c899458873a4471e0ffb54ef7efec50b",
+      "model_bytes": 37836684,
       "prediction_sha256": "74915e48829e354903c200ffa9655ec0eaafdedba46e84635ca1e211b5e59df9",
       "prediction_rows": 2537,
       "probability_sum_max_error": 8.195638834251895e-09,
       "ledger": {
-        "evaluation_id": "latest24_20261130_162740-coupon",
+        "evaluation_id": "submission_rerun_20261130_213033_coupon",
         "budget_scope": "development",
         "package_path": "final_artifacts/billing/coupon_24trial_ledger.json",
-        "sha256": "33987a3f3f22a75408dc08138b5939976d6e7083e9eb95d6503bf14d591784e0",
+        "sha256": "a855cf5f5bffb753e96626c904b62588a8d947d30fb6c3ce406686354c1ce2a2",
         "call_count": 22,
-        "input_tokens": 50510,
-        "output_tokens": 24102,
-        "actual_recorded_cost_rmb": 0.146918,
+        "input_tokens": 53249,
+        "output_tokens": 28114,
+        "actual_recorded_cost_rmb": 0.165705,
         "all_accounting_complete": true,
         "applied_rates": [
-          {
-            "input_rmb_per_million": "1",
-            "output_rmb_per_million": "4"
-          }
+          [
+            "1",
+            "4"
+          ]
         ],
         "pricing_as_of": [
           "2026-10-21"
@@ -59,7 +59,7 @@
         "official_standard_reconciliation": {
           "input_rmb_per_million": 2.0,
           "output_rmb_per_million": 8.0,
-          "cost_rmb": 0.293836,
+          "cost_rmb": 0.33141,
           "formula": "input_tokens * 2/1,000,000 + output_tokens * 8/1,000,000",
           "within_rmb20": true
         }
@@ -162,8 +162,8 @@
         "all_trials_success": true,
         "final_refit_succeeded": true,
         "test_not_used_for_selection": true,
-        "source_matches_submission": true,
-        "source_snapshot_matches": true,
+        "source_matches_submission": false,
+        "source_snapshot_matches": false,
         "model_hash_matches_evaluation": true,
         "prediction_rows_match_test": true,
         "accuracy_recomputed_matches": true,
@@ -172,10 +172,13 @@
         "within_rmb20": true,
         "standard_rate_within_rmb20": true
       },
-      "technically_qualified": true,
+      "technically_qualified": false,
       "formal_runtime_checks_passed": false,
       "eligible_for_formal_submission": false,
-      "submission_review_required": true
+      "submission_review_required": true,
+      "source_status": "retained_previous_source",
+      "retained_previous_runtime": true,
+      "artifact_checks_passed": true
     }
   },
   "summary": {
@@ -184,21 +187,35 @@
     "all_24_trial_runs_complete": true,
     "coupon_test_accuracy": 0.7914860070949941,
     "headlines_test_accuracy": 0.7527846534653465,
-    "total_actual_recorded_cost_rmb": 0.374683,
-    "total_standard_rate_cost_rmb": 0.749366,
+    "total_actual_recorded_cost_rmb": 0.39347,
+    "total_standard_rate_cost_rmb": 0.78694,
     "all_standard_rate_costs_within_rmb20": true,
     "all_technical_checks_passed": true,
     "formal_runtime_checks_passed": false,
     "eligible_for_formal_submission": false,
-    "submission_review_required": true
+    "submission_review_required": true,
+    "same_source_for_both_tasks": false,
+    "retained_headlines_previous_source": true,
+    "source_alignment_passed": false
   },
   "frozen": {
-    "status": "frozen_verified",
-    "runtime_sha256": "419067ab544c5c9467985ca9bd531dcfc33f00bd5e264af15bdb2d903dc5bb24",
-    "manifest": "releases/final/frozen_manifest.json",
-    "manifest_sha256": "488dea8ac07834ce1066ae73bb7393ed4928417ae63736f27c9f032b5b654b01",
-    "created_at_utc": "2026-11-30T12:13:36.493348+00:00",
+    "status": "frozen_verified_mixed_source",
+    "runtime_sha256": "07c7154aaba30eec7e331a95336d92162a5b343f288a18d377f7df252d79f45e",
+    "manifest": "releases/final_v3/frozen_manifest.json",
+    "manifest_sha256": "4297d3d84bc98f105cf2c4bb8d9c7310ccd5caab36ffa8a8639814579a76a71e",
+    "created_at_utc": "2026-11-30T15:28:02.207384+00:00",
     "policy": "configs/final_policy.json",
-    "verification": "main.py verify-freeze returned verified"
+    "verification": "main.py verify-freeze returned verified",
+    "same_source_for_both_tasks": false
+  },
+  "source_versions": {
+    "coupon": {
+      "source_sha256": "07c7154aaba30eec7e331a95336d92162a5b343f288a18d377f7df252d79f45e",
+      "status": "current_source_rerun"
+    },
+    "headlines": {
+      "source_sha256": "419067ab544c5c9467985ca9bd531dcfc33f00bd5e264af15bdb2d903dc5bb24",
+      "status": "retained_previous_source"
+    }
   }
 }

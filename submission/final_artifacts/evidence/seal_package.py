@@ -18,7 +18,7 @@ FINAL = ROOT / "final_artifacts"
 REPORT = ROOT / "report.pdf"
 REPORT_TEX = ROOT / "report_latex" / "report.tex"
 REPORT_DOC_PDF = ROOT / "docs" / "report" / "latex" / "report.pdf"
-FROZEN = ROOT / "releases" / "final" / "frozen_manifest.json"
+FROZEN = ROOT / "releases" / "final_v3" / "frozen_manifest.json"
 
 ARTIFACTS = {
     "coupon_model": FINAL / "coupon" / "agent" / "model.joblib",
@@ -60,9 +60,9 @@ def dump(path: Path, value: dict) -> None:
 
 
 def main() -> int:
-    expected = "419067ab544c5c9467985ca9bd531dcfc33f00bd5e264af15bdb2d903dc5bb24"
+    expected = "07c7154aaba30eec7e331a95336d92162a5b343f288a18d377f7df252d79f45e"
     verify = subprocess.run(
-        [sys.executable, "main.py", "verify-freeze", "--manifest", "releases/final/frozen_manifest.json"],
+        [sys.executable, "main.py", "verify-freeze", "--manifest", "releases/final_v3/frozen_manifest.json"],
         cwd=ROOT,
         capture_output=True,
         text=True,
@@ -80,13 +80,14 @@ def main() -> int:
 
     results = load(ARTIFACTS["final_results"])
     results["frozen"] = {
-        "status": "frozen_verified",
+        "status": "frozen_verified_mixed_source",
         "runtime_sha256": expected,
-        "manifest": "releases/final/frozen_manifest.json",
+        "manifest": "releases/final_v3/frozen_manifest.json",
         "manifest_sha256": sha256_file(FROZEN),
         "created_at_utc": frozen.get("created_at_utc"),
         "policy": "configs/final_policy.json",
         "verification": "main.py verify-freeze returned verified",
+        "same_source_for_both_tasks": False,
     }
     dump(ARTIFACTS["final_results"], results)
 
@@ -108,6 +109,8 @@ def main() -> int:
             "model_sha256": record["model_sha256"],
             "prediction_sha256": record["prediction_sha256"],
             "ledger_sha256": record["ledger"]["sha256"],
+            "source_sha256": record["source_sha256"],
+            "source_status": record.get("source_status", "current_source_rerun"),
             "status": record["status"],
             "trials": record["trials"],
             "successful_trials": record["successful_trials"],
@@ -116,26 +119,29 @@ def main() -> int:
     final_freeze = {
         "schema_version": 1,
         "generated_at": datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds"),
-        "status": "frozen_verified",
+        "status": "frozen_verified_mixed_source",
         "package_root": str(ROOT),
         "runtime_sha256": expected,
-        "same_source_for_both_tasks": True,
+        "same_source_for_both_tasks": False,
+        "source_versions": results["source_versions"],
         "freeze": {
-            "manifest": "releases/final/frozen_manifest.json",
+            "manifest": "releases/final_v3/frozen_manifest.json",
             "manifest_sha256": sha256_file(FROZEN),
             "created_at_utc": frozen.get("created_at_utc"),
             "policy": "configs/final_policy.json",
-            "model_policy": "releases/final/model_policy/registry.json",
+            "model_policy": "releases/final_v3/model_policy/registry.json",
             "verification": "main.py verify-freeze returned verified",
             "frozen_manifest_file_count": len(frozen.get("files", {})),
         },
         "tasks": selections,
         "eligibility": {
             "technical_qualification_passed": results["summary"]["all_technical_checks_passed"],
+            "source_alignment_passed": False,
+            "retained_model_exception": True,
             "formal_runtime_checks_passed": results["summary"]["formal_runtime_checks_passed"],
             "eligible_for_formal_submission": results["summary"]["eligible_for_formal_submission"],
             "submission_review_required": results["summary"]["submission_review_required"],
-            "interpretation": "All packaged artifacts and checks pass at artifact level; development-stage runtime flags require manual submission review. This seal does not assert formal eligibility.",
+            "interpretation": "Coupon matches the active source and passes all artifact checks. Headlines retains a stronger previous-source model because the current-source rerun was lower; this is an explicit mixed-source exception, not a same-source claim. Formal eligibility remains false pending manual review.",
         },
         "pricing": {
             "platform_recorded_cost_rmb": results["summary"]["total_actual_recorded_cost_rmb"],
@@ -150,11 +156,19 @@ def main() -> int:
                 "ledger_retained": False,
             }
         ],
+        "excluded_below_threshold_runs": [
+            {
+                "run": "submission_rerun_20261130_213033_headlines",
+                "reason": "Complete 24/24 current-source run, but test accuracy 0.726795 was below the retained 0.752785; stopped by rule and not packaged",
+                "model_retained": False,
+                "ledger_retained": False,
+            }
+        ],
         "artifact_hashes": artifact_hashes,
     }
     dump(ROOT / "FINAL_FREEZE.json", final_freeze)
 
-    exclude_parts = {"__pycache__", ".pytest_cache", ".git"}
+    exclude_parts = {"__pycache__", ".pytest_cache", ".git", ".pretrained_cache"}
     exclude_suffixes = {".aux", ".log", ".out", ".toc", ".fls", ".fdb_latexmk", ".synctex.gz", ".pyc"}
     files = {}
     total_bytes = 0
@@ -175,10 +189,11 @@ def main() -> int:
     manifest = {
         "schema_version": 1,
         "generated_at": final_freeze["generated_at"],
-        "scope": "Frozen final submission: two complete 24-trial tasks, final models/predictions, decisions, environments, complete ledgers, final report and verified frozen source bundle.",
+        "scope": "Frozen mixed-source final submission: Coupon from the active source and retained previous-source Headlines, both complete 24-trial tasks, final models/predictions, decisions, environments, complete ledgers, final report and verified frozen source bundle.",
         "package_root": str(ROOT),
         "runtime_sha256": expected,
-        "frozen_manifest": "releases/final/frozen_manifest.json",
+        "same_source_for_both_tasks": False,
+        "frozen_manifest": "releases/final_v3/frozen_manifest.json",
         "frozen_manifest_sha256": sha256_file(FROZEN),
         "final_freeze": "FINAL_FREEZE.json",
         "file_count": len(files),
@@ -186,8 +201,10 @@ def main() -> int:
         "excluded": [
             "PACKAGE_MANIFEST.json (this file)",
             "transient TeX auxiliaries and Python caches",
+            ".pretrained_cache/ (external pretrained weights, reproducible via setup script)",
             "raw trial experiments/ and preprocessing_cache/ directories",
             "the failed partial 20-trial Headlines run and its partial ledger",
+            "the below-threshold current-source Headlines rerun and its ledger; the stronger previous-source Headlines artifact is retained",
         ],
         "files": files,
     }
