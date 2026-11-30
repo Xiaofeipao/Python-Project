@@ -17,7 +17,7 @@ Copy-Item -LiteralPath report.pdf -Destination ../report.pdf -Force
 
 Alternatively upload `report.tex` to Overleaf and choose pdfLaTeX. Standard packages used include fontenc, mathptmx, amsmath, amssymb, graphicx, booktabs, array, tabularx, geometry, microtype, fancyhdr, enumitem, titlesec and hyperref. The workflow diagram and references are embedded in the source. No BibTeX, external image, API key or model execution is required.
 
-The examined implementation is pushed commit `c835a0d4318d5d37fc83f380d299a8ee36ad7e00`. Empirical accuracy fields remain blank by request. Complete them only from matching autonomous runs and corresponding prediction/model/log artifacts. Confirm author information separately.
+The examined implementation is the local working tree based on commit `b4716f8`, including the reviewed unpushed changes. Empirical accuracy fields remain blank by request. Complete them only from matching autonomous runs and corresponding prediction/model/log artifacts. Confirm author information separately.
 
 Legacy `generated.tex`, `report_data.json`, figures and `IEEEtran.cls` remain historical assets; this manuscript does not import them. The historical `scripts/reporting/update_report_data.py` helper does not populate the new blank result table and should not be used to overwrite this report's evidence scope.
 

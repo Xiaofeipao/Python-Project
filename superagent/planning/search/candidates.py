@@ -158,6 +158,11 @@ def next_candidate(profile, history, metric):
                      'batch_size': profile.get('neural_batch_size', 64), 'max_length': 256}
             initial.insert(0, fused)
             initial.insert(1, dict(fused, mlp_weight=.3))
+            if metric == 'accuracy' and len(profile.get('class_counts') or {}) == 2:
+                # Compare this preset generic threshold using validation scores.
+                # Validation compares it with the unthresholded fusion; test
+                # outcomes must never determine this value or its selection.
+                initial.insert(1, dict(fused, decision_threshold=.475))
     if profile['data_type'] == 'text' and profile.get('torch_available'):
         # Trainable text stacks are independent of the TF-IDF vocabulary.  Keep
         # them after the established sparse anchors so a large candidate list

@@ -26,12 +26,16 @@ class GpuPlannerContracts(unittest.TestCase):
     def test_pairwise_text_exposes_semantic_mlp_fusion(self):
         profile = {"data_type": "text", "torch_available": True,
                    "text_encoder_available": True, "compute_profile": "gpu_large",
-                   "text_columns": ["headline_A", "headline_B"],
+                   "metric": "accuracy", "text_columns": ["headline_A", "headline_B"],
                    "neural_batch_size": 64, "class_counts": {"a": 30, "b": 30}}
         history = [{"candidate": {"family": "dummy"}, "status": "success", "score": .5}]
         candidate, _ = next_candidate(profile, history, "accuracy")
         self.assertEqual(candidate["family"], "pairwise_semantic_mlp_blend")
         self.assertAlmostEqual(candidate["semantic_weight"] + candidate["mlp_weight"], .405)
+        history.append({"candidate": candidate, "status": "success", "score": .7})
+        profile.pop('metric')  # The objective argument is authoritative.
+        thresholded, _ = next_candidate(profile, history, "accuracy")
+        self.assertEqual(thresholded["decision_threshold"], .475)
 
     def test_invalid_gpu_options(self):
         for changes in ({"compute_profile": "wrong"}, {"neural_batch_size": 0},

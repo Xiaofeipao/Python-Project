@@ -93,6 +93,12 @@ The current off-peak development pair reaches 79.15% Coupon accuracy (`coupon-re
 
 See docs/accounting/ledger_inventory.json for the retained ledger sources and their hashes. Selected-run costs are already included and must not be added again.
 
-The reported models have different frozen runtime hashes. They form a development frontier, not a single-version formal experiment. Deployment revision eligibility remains separate from accounting arithmetic. The published report documents pushed commit `c835a0d` and intentionally leaves accuracy fields blank; do not attribute later local refactoring or historical frontier scores to that report. Members must confirm AI_USAGE.md.
+The reported models have different frozen runtime hashes. They form a development frontier, not a single-version formal experiment. Deployment revision eligibility remains separate from accounting arithmetic. The local report documents the reviewed working tree based on `b4716f8`, including unpushed changes, and intentionally leaves accuracy fields blank. Its source fingerprint does not certify a completed autonomous evaluation. Members must confirm AI_USAGE.md.
 
 Only docs/report/report.pdf and its LaTeX sources are published as report material. Other PDFs, presentations, pre/, datasets, credentials, runs and local submission bundles are ignored. Official source evidence is stored as lossless Base64 archives with English metadata; decoded original bytes retain their registered hashes.
+
+## Submission draft
+
+The [submission folder](submission/README.md) contains a self-contained source/report
+draft. Its [missing-items list](submission/MISSING_ITEMS.md) identifies the final
+models, results, matching logs and confirmations still required. It is not frozen.

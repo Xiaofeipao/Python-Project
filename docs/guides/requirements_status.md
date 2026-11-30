@@ -61,7 +61,7 @@ window remains supported, but no unseen evaluation has been performed here.
   Future unseen evaluation must not repeat that procedure.
 - Confirm authors, student IDs, member contributions and individual AI usage.
 - Update report.pdf from the actual final experiment records. The current report
-  describes its earlier experiment, not all current source features.
+  describes the reviewed local working tree and leaves empirical accuracy blank.
 - Assemble models, runnable preprocessing/prediction code, results and execution
   logs with the source, README, dependencies, report and AI declaration.
 
@@ -82,3 +82,23 @@ accuracy after a new stochastic search.
 ## Accounting clarification supplied on 26 November 2026
 
 The newer course clarification supersedes earlier conservative unknown-cost holds: failed requests without usage do not consume the final-task budget and need no upper-bound reconciliation. Development costs are excluded from the course cap. See ../accounting/policy.md. All historical source records remain unchanged.
+
+## Local source review on 30 November 2026
+
+The review includes unpushed changes. The binary ordered-text semantic fusion
+threshold of 0.475 is a preset search candidate compared on validation.
+Its applicability uses the objective
+argument and input characteristics, not dataset identity. No new released-task
+accuracy, paid planner call or historical ledger update was generated.
+
+The existing package layering already separates proposal/allocation, estimator
+construction, feature components, runtime and governance. No additional module
+merge was needed for this small change. Compatibility facades remain necessary
+for historical imports. Source review and synthetic checks do not establish
+complete submission eligibility; the evidence items above remain outstanding.
+
+Verification: the full offline synthetic suite ran 106 tests, with 105 passing
+and one cache assertion failing under the long Windows sandbox temporary path.
+A focused rerun of that cache test and three planning tests passed using a short
+project-local TEMP/TMP directory. No cache algorithm change was required. This
+is verification evidence, not a new final-task experiment or accuracy result.

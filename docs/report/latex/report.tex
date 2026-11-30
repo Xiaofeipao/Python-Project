@@ -8,6 +8,7 @@
 \titleformat{\section}{\large\bfseries}{\thesection}{0.7em}{}
 \titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.7em}{}
 \setlength{\parindent}{1.5em}
+\setlength{\emergencystretch}{2em}
 \setlength{\parskip}{0pt}\linespread{1.08}
 \setlist{nosep,leftmargin=1.5em}
 \pagestyle{fancy}\fancyhf{}
@@ -17,12 +18,12 @@
 \newcommand{\code}[1]{\texttt{\small #1}}
 \title{\textbf{A General Classification SuperAgent with\newline Feedback-Guided Search and Auditable Execution}}
 \author{Project Team\thanks{Member names, student IDs, section and individual contributions require confirmation.}}
-\date{27 November 2026}
+\date{30 November 2026}
 \begin{document}
 \maketitle
-\begin{center}\small Implementation examined: pushed commit \code{c835a0d}.\\Single-column research manuscript; empirical accuracy fields intentionally left blank.\end{center}
+\begin{center}\small Implementation examined: local working tree based on \code{b4716f8}.\\Single-column research manuscript; empirical accuracy fields intentionally left blank.\end{center}
 \begin{abstract}
-Developing a classifier for an unseen task requires coordinated choices about representation, algorithms, validation and resources. We describe a general classification SuperAgent with one planning controller and isolated fitting workers. The same implementation handles tabular, text, image and selected mixed inputs without dispatching on dataset identity. Generic initial experiments precede feedback-guided exploration. When enabled, a Qwen/DeepSeek planner proposes supported methods and bounded parameter changes, while the runtime validates novelty, parameter ranges and computational feasibility. Validation guides model selection; designated test inputs remain outside search. Candidates include boosting, sparse text methods, frozen encoders, trainable text networks, optional Transformer fine-tuning and image transfer learning. Checkpoints, source/environment records and stage-aware token accounting support unattended operation. This manuscript documents the pushed implementation and its evaluation protocol. Accuracy fields remain unfilled, and no new experiment, API call or performance improvement is claimed.
+Developing a classifier for an unseen task requires coordinated choices about representation, algorithms, validation and resources. We describe a general classification SuperAgent with one planning controller and isolated fitting workers. The same implementation handles tabular, text, image and selected mixed inputs without dispatching on dataset identity. Generic initial experiments precede feedback-guided exploration. When enabled, a Qwen/DeepSeek planner proposes supported methods and bounded parameter changes, while the runtime validates novelty, parameter ranges and computational feasibility. Validation guides model selection; designated test inputs remain outside search. Candidates include boosting, sparse text methods, frozen encoders, trainable text networks, optional Transformer fine-tuning and image transfer learning. Checkpoints, source/environment records and stage-aware token accounting support unattended operation. This manuscript documents the reviewed local implementation and its evaluation protocol. Accuracy fields remain unfilled, and no new experiment, API call or performance improvement is claimed.
 \end{abstract}
 \noindent\textbf{Keywords:} autonomous experimentation; classification; validation; transfer learning; reproducibility.
 
@@ -32,7 +33,7 @@ A general algorithm-development system must adapt its approach to unfamiliar dat
 Our system organizes these steps in a shared execution loop. Its contributions are a reusable multimodal candidate interface, bounded language-model planning grounded in observed validation feedback, and an auditable runtime that separates search from final evaluation. These architectural capabilities do not imply that every candidate is beneficial or that language-model planning has already demonstrated a causal accuracy advantage.
 
 \section{Version and Reporting Scope}
-The implementation reference is commit \code{c835a0d4318d5d37fc83f380d299a8ee36ad7e00} of the project repository. The GitHub branch was checked when preparing this manuscript. Local unpushed changes and historical best-model scores are not evidence of this revision's performance.
+The implementation examined is the local working tree based on commit \code{b4716f8}, including the unpushed accuracy-threshold candidate and the review corrections. Its runtime SHA256 is \texttt{\small 65531af1\allowbreak 796c0a9f\allowbreak 8aa92905\allowbreak c025a8e7\allowbreak 6f851415\allowbreak de42bf3f\allowbreak 5a522ade\allowbreak 6a0c6e8f}. This identifies source code, not a completed evaluation. Historical model scores are not evidence of this working tree's performance.
 
 The supplied requirements call for a PDF describing system design, main experiments, results and limitations, with matching code, prediction solutions and execution logs. No specific journal template or page limit is prescribed. We use a single-column research layout without claiming publication in a named journal. All eventual reported results must come from complete autonomous runs of one final submitted version. Numerical accuracy fields in this draft are deliberately blank; author information and empirical evidence still require completion.
 
@@ -40,7 +41,7 @@ The scope is binary and multiclass classification. Supported objectives are accu
 
 \section{Single-Agent Architecture}
 \subsection{Responsibilities and execution flow}
-The unified entry point is \code{main.py}. Configuration validation belongs to \code{config.py}; orchestration, workers and checkpoints occupy \code{runtime/}. Candidate construction, proposals, LLM communication and memory occupy \code{planning/}. Preprocessing, classifiers, evaluation and governance are separate packages.
+The unified entry point is \code{main.py}. Configuration validation belongs to \code{config.py}; orchestration, workers and checkpoints occupy \code{runtime/\allowbreak{}}. Candidate proposal, LLM communication and memory occupy \code{planning/\allowbreak{}}; \code{planning/\allowbreak{}search/\allowbreak{}} separates the generic catalog from allocation, while \code{models/\allowbreak{}factory.py} constructs executable pipelines. Feature components are grouped by modality under \code{preprocessing/\allowbreak{}components/\allowbreak{}}, and text estimators under \code{models/\allowbreak{}text/\allowbreak{}}. Compatibility facades preserve historical class imports. Preprocessing, classifiers, evaluation and governance are separate packages.
 
 One \code{AutonomousPlanner} owns decisions and model API calls in each run. Workers execute specified experiments and do not inherit the planner API credential. Ensemble members, calibration folds and training seeds are estimators or evaluation procedures, not additional agents. Batch tasks execute serially through the same program and shared algorithm policy.
 
@@ -101,7 +102,7 @@ Explicit ImageNet weight enums replace floating defaults, following the Torchvis
 \subsection{Objective-specific decisions}
 Binary F1/balanced-accuracy tasks can compare fixed thresholds on validation. For positive-class probability $p(x)$,
 \begin{equation}\widehat y(x)=\begin{cases}y_+,&p(x)\geq t,\\ y_-,&p(x)<t.\end{cases}\end{equation}
-The selected $t$ stays fixed during final refitting and test prediction. Probability objectives can compare sigmoid calibration. The complete pipeline is fitted inside calibration folds, including preprocessing. Insufficient fitting-class counts exclude unsupported calibration procedures. These variants are not automatically introduced for accuracy objectives and do not guarantee improvement.
+The selected $t$ stays fixed during final refitting and test prediction. Probability objectives can compare sigmoid calibration. The complete pipeline is fitted inside calibration folds, including preprocessing. Insufficient fitting-class counts exclude unsupported calibration procedures. General threshold/calibration variants remain objective-specific. In addition, binary accuracy tasks with two text columns and the required encoder/neural resources can compare a preset $t=0.475$ semantic-MLP fusion candidate with its unthresholded counterpart. This preset constant is an optional configuration compared using internal validation. Only validation can select it; test outcomes must not guide its design or selection.
 
 \section{Execution and Reliability}
 \subsection{Validation and final selection}
@@ -168,6 +169,8 @@ This manuscript adds no live API or classifier experiments. Source inspection id
 Useful future comparisons include local-only versus LLM-enabled planning under identical candidates, data, seeds and compute limits; sparse text versus frozen encoders and fine-tuning; and image fine-tuning versus frozen features with augmentation on/off. These are proposed comparisons, not completed results. Selection must rely on training/internal validation, with designated test evaluation reserved until choices are fixed. Repeated cross-run selection by test accuracy would undermine that separation.
 
 \section{Reproducibility and Practical Use}
+Seven pinned text snapshots and two explicit ResNet ImageNet weight files can be prepared through \code{scripts/\allowbreak{}setup/\allowbreak{}download\_models.py}. Project-local caches are \code{.pretrained\_cache/\allowbreak{}text/\allowbreak{}} and \code{.pretrained\_cache/\allowbreak{}torch/\allowbreak{}}. The setup manifest records paths, revisions and hashes; workers inherit the controller's resolved cache locations even when using source snapshots. These resources are excluded from Git and must be copied or prepared separately on a new machine.
+
 Dependencies are declared in requirements files, including optional matched PyTorch~\cite{pytorch}/Torchvision and Transformer packages. Runs record source snapshots, data hashes, partitions, installed versions, seeds and devices. Generic pretrained models may need initial downloads; deployment must preserve the selected branch's tokenizer, configuration and model resources.
 
 The command-line interface separates environment checks, development and final use:

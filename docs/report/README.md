@@ -1,6 +1,6 @@
 # Single-Column Project Report
 
-The English manuscript documents GitHub commit `c835a0d4318d5d37fc83f380d299a8ee36ad7e00`, verified against `origin/main` on 2026-11-27. It uses an A4 single-column research-paper layout, rather than a journal-branded template.
+The English manuscript documents the local working tree based on Git commit `b4716f8`, including the reviewed unpushed changes, reviewed on 2026-11-30; the working tree has not been pushed. It uses an A4 single-column research-paper layout, rather than a journal-branded template.
 
 - `report.pdf`: canonical compiled report (9 pages).
 - `latex/report.tex`: editable manuscript and inline workflow figure.

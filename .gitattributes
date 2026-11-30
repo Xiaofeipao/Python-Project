@@ -1,0 +1,3 @@
+# Preserve the packaged snapshot bytes and its SHA256 manifest across clones.
+submission/** -text
+submission/configs/evidence/*.base64.json -diff

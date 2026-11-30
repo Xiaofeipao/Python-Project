@@ -26,6 +26,7 @@ examples/creative_experiment_20261117/
 # Only the canonical report PDF is published
 *.pdf
 !docs/report/report.pdf
+!submission/report.pdf
 *.ppt
 *.pptx
 *.pptm
@@ -41,3 +42,8 @@ examples/creative_experiment_20261117/
 *.fls
 *.fdb_latexmk
 *.synctex.gz
+
+# Inputs inside the public submission draft
+submission/data/
+submission/in_vehicle_coupon_recommendation/
+submission/Released_Task2-Headlines_CTR/
