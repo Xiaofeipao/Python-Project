@@ -1,6 +1,7 @@
 """Generic candidate catalog and feedback-guided local search."""
 
 import importlib.util
+import os
 from superagent.evaluation.metrics import utility
 from .allocation import candidate_key, metric_candidates, allocate_candidates
 
@@ -158,11 +159,30 @@ def next_candidate(profile, history, metric):
                      'batch_size': profile.get('neural_batch_size', 64), 'max_length': 256}
             initial.insert(0, fused)
             initial.insert(1, dict(fused, mlp_weight=.3))
+            # General seed averaging does not assume swapped texts invert labels.
+            if len(profile.get('class_counts') or {}) == 2:
+                initial.append(dict(fused, family='pairwise_semantic_mlp_seed_blend',
+                                    mlp_seeds=3, swap_tta=False))
             if metric == 'accuracy' and len(profile.get('class_counts') or {}) == 2:
                 # Compare this preset generic threshold using validation scores.
                 # Validation compares it with the unthresholded fusion; test
                 # outcomes must never determine this value or its selection.
                 initial.insert(1, dict(fused, decision_threshold=.475))
+            # Optional final-recipe anchor.  It is off by default so normal
+            # search is unchanged; an explicit environment variable selects
+            # either the OOF-calibrated blend or the earlier 3-seed TTA seed.
+            variant = os.environ.get('SUPERAGENT_SEED_BLEND')
+            if variant in {'oof75', 'baseline515'}:
+                seed = {'family': 'pairwise_semantic_mlp_seed_blend',
+                        'semantic_weight': .15 if variant == 'oof75' else .06,
+                        'mlp_weight': .35, 'C': 1.,
+                        'encoder_semantic': 'mpnet', 'encoder_mlp': 'bge',
+                        'hidden': 384, 'epochs': 40, 'learning_rate': .0007,
+                        'weight_decay': .02, 'dropout': .25,
+                        'batch_size': profile.get('neural_batch_size', 64),
+                        'max_length': 256, 'mlp_seeds': 3, 'swap_tta': True,
+                        'decision_threshold': .49 if variant == 'oof75' else .515}
+                initial.insert(0, seed)
     if profile['data_type'] == 'text' and profile.get('torch_available'):
         # Trainable text stacks are independent of the TF-IDF vocabulary.  Keep
         # them after the established sparse anchors so a large candidate list
@@ -283,8 +303,11 @@ def next_candidate(profile, history, metric):
             if candidate.get('calibration') or candidate.get('decision_threshold') is not None:
                 observed = [h['score'] for h in history if h['status'] == 'success'
                             and h['candidate']['family'] == candidate['family']]
-                best_score = max(observed, key=lambda score: utility(score, metric))
-                return candidate, f"Compare a metric-specific {candidate['family']} decision using observed {metric}={best_score:.6g}"
+                if observed:
+                    best_score = max(observed, key=lambda score: utility(score, metric))
+                    return candidate, (f"Compare a metric-specific {candidate['family']} decision using "
+                                       f"observed {metric}={best_score:.6g}")
+                return candidate, f"Evaluate preset {candidate['family']} threshold before metric variants"
             return candidate, f"Compare a general {candidate['family']} method for {profile['data_type']} data"
     successful = [h for h in history if h["status"] == "success" and h["candidate"]["family"] != "dummy"]
     successful.sort(key=lambda h: utility(h["score"], metric), reverse=True)
@@ -373,6 +396,10 @@ def next_candidate(profile, history, metric):
             variants = [dict(candidate, semantic_weight=value) for value in (.05, .2)]
             variants += [dict(candidate, C=value) for value in (.1, 10.)]
             variants += [dict(candidate, encoder=value) for value in ('bge', 'e5')]
+        elif family == 'pairwise_semantic_mlp_seed_blend':
+            # Vary only seed count; validation and the resource guard decide.
+            variants = [dict(candidate, mlp_seeds=count) for count in (3, 5)
+                        if count != candidate.get('mlp_seeds', 3)]
         elif family == 'pairwise_semantic_mlp_blend':
             variants = [dict(candidate, mlp_weight=value) for value in (.25, .45)]
             variants += [dict(candidate, semantic_weight=value) for value in (.02, .1)]

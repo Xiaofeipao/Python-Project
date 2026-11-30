@@ -21,6 +21,10 @@ def build_model(profile, candidate, config):
         from superagent.preprocessing.feature_selection import FeatureFilter
         model.steps.insert(-1, ('feature_filter', FeatureFilter(candidate['feature_filter'],
                            candidate.get('percentile',50),config.seed)))
+    if candidate.get('swap_tta'):
+        from superagent.models.decision import PairwiseSwapTTA
+        model = Pipeline([('preprocess', 'passthrough'),
+                          ('classifier', PairwiseSwapTTA(model, profile['text_columns']))])
     if candidate.get('decision_threshold') is not None or candidate.get('calibration'):
         from superagent.models.decision import DecisionClassifier
         model = Pipeline([('preprocess', 'passthrough'), ('classifier', DecisionClassifier(
@@ -202,6 +206,56 @@ def _build_model(profile, candidate, config):
     if family == 'pairwise_overlap_xgb':
         from superagent.models.text.pairwise import overlap_xgb_classifier
         return overlap_xgb_classifier(profile['text_columns'], candidate, config)
+    if family == 'pairwise_semantic_mlp_seed_blend':
+        from superagent.models.tabular import ProbabilityBlend
+        from superagent.models.text.encoders import TextEncoderFeatures
+        from superagent.models.neural import TorchEnsemble
+        from sklearn.preprocessing import StandardScaler
+        if profile['data_type'] != 'text' or len(profile.get('text_columns') or []) != 2:
+            raise ValueError('Pairwise seed blend requires two text columns')
+        semantic_weight = candidate.get('semantic_weight', .06)
+        mlp_weight = candidate.get('mlp_weight', .35)
+        pair_weight = 1. - semantic_weight - mlp_weight
+        if pair_weight <= 0:
+            raise ValueError('Blend weights must leave a positive pairwise share')
+        pairwise = build_model(profile, {
+            'family': 'pairwise_overlap', 'C': candidate.get('C', 1.),
+            'fit_intercept': True, 'rich_features': candidate.get('rich_features', False),
+            'vectorizer_options': candidate.get('vectorizer_options') or {'ngram_range': [3, 6]},
+        }, config)
+        semantic = build_model(profile, {
+            'family': 'embedding_logistic', 'C': candidate.get('C', 1.),
+            'encoder': candidate.get('encoder_semantic', 'mpnet'),
+            'batch_size': candidate.get('batch_size', 64),
+            'max_length': candidate.get('max_length', 256),
+        }, config)
+        mlp_params = {
+            'architecture': 'mlp',
+            'hidden': candidate.get('hidden', 384),
+            'epochs': candidate.get('epochs', 40),
+            'learning_rate': candidate.get('learning_rate', .0007),
+            'weight_decay': candidate.get('weight_decay', .02),
+            'batch_size': candidate.get('batch_size', 64),
+            'dropout': candidate.get('dropout', .25),
+            'threads': config.threads,
+            'mixed_precision': config.mixed_precision,
+            'gpu_cache_fraction': config.gpu_cache_fraction,
+        }
+        mlp = Pipeline([
+            ('preprocess', TextEncoderFeatures(
+                profile['text_columns'], text=True,
+                encoder=candidate.get('encoder_mlp', 'bge'), device=config.device,
+                batch_size=candidate.get('batch_size', 64),
+                max_length=candidate.get('max_length', 256))),
+            ('scale', StandardScaler()),
+            ('classifier', TorchEnsemble(
+                member_params=mlp_params, size=candidate.get('mlp_seeds', 3),
+                random_state=config.seed, device=config.device)),
+        ])
+        return Pipeline([('preprocess', 'passthrough'),
+                         ('classifier', ProbabilityBlend(
+                             [pairwise, semantic, mlp],
+                             weights=[pair_weight, semantic_weight, mlp_weight]))])
     if family == 'pairwise_semantic_mlp_blend':
         from superagent.models.tabular import ProbabilityBlend
         semantic_weight = candidate.get('semantic_weight', .05)
@@ -211,7 +265,7 @@ def _build_model(profile, candidate, config):
             raise ValueError('Blend weights must leave a positive pairwise share')
         pairwise = build_model(profile, {
             'family': 'pairwise_overlap', 'C': candidate.get('C', 1.),
-            'fit_intercept': True,
+            'fit_intercept': True, 'rich_features': candidate.get('rich_features', False),
             'vectorizer_options': candidate.get('vectorizer_options') or {'ngram_range': [3, 6]},
         }, config)
         semantic = build_model(profile, {
@@ -238,7 +292,7 @@ def _build_model(profile, candidate, config):
         weight = candidate.get('semantic_weight', .1)
         pairwise = build_model(profile, {
             'family': 'pairwise_overlap', 'C': candidate.get('C', 1.),
-            'fit_intercept': True,
+            'fit_intercept': True, 'rich_features': candidate.get('rich_features', False),
             'vectorizer_options': candidate.get('vectorizer_options') or {'ngram_range': [3, 6]},
         }, config)
         semantic = build_model(profile, {

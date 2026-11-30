@@ -1,0 +1,18 @@
+{
+  "call_id": "b95c5f79faea496390b6ee0d22a18140",
+  "body": {
+    "model": "DeepSeek-V4.1-Flash",
+    "stream": false,
+    "max_tokens": 4096,
+    "messages": [
+      {
+        "role": "system",
+        "content": "Return concise JSON only: choice (menu index), proposal (object), diagnosis, next_action, hypothesis, success_criterion. Use validation means/std and rejection feedback. Change ONLY feature settings OR hyperparameters of a menu seed; switching family uses another seed with empty proposal. Stay inside parameter_proposal_rules. No task identity, test data, paths, code, external tools or metric changes. Follow the supplied JSON examples; never invent results."
+      },
+      {
+        "role": "user",
+        "content": "{\"menu\": [{\"choice\": 0, \"candidate\": {\"family\": \"cross_boost_blend\", \"gpu_weight\": 0.75}, \"reason\": \"Compare a general cross_boost_blend method for tabular data\"}, {\"choice\": 1, \"candidate\": {\"family\": \"cross_boost_blend\", \"gpu_seeds\": 3, \"gpu_weight\": 0.5, \"leaf_weight\": 0.0}, \"reason\": \"Compare a general cross_boost_blend method for tabular data\"}, {\"choice\": 2, \"candidate\": {\"family\": \"cross_boost_blend\", \"gpu_seeds\": 3, \"gpu_weight\": 0.25, \"leaf_weight\": 0.15}, \"reason\": \"Compare a general cross_boost_blend method for tabular data\"}, {\"choice\": 3, \"candidate\": {\"family\": \"cross_boost_blend\", \"gpu_seeds\": 4, \"gpu_weight\": 0.3, \"leaf_weight\": 0.0}, \"reason\": \"Compare a general cross_boost_blend method for tabular data\"}, {\"choice\": 4, \"candidate\": {\"family\": \"catboost\", \"iterations\": 600, \"depth\": 6, \"learning_rate\": 0.05, \"l2_leaf_reg\": 3}, \"reason\": \"Compare a general catboost method for tabular data\"}, {\"choice\": 5, \"candidate\": {\"family\": \"catboost\", \"iterations\": 900, \"depth\": 8, \"learning_rate\": 0.05, \"l2_leaf_reg\": 5}, \"reason\": \"Compare a general catboost method for tabular data\"}], \"last_rejected_proposal\": \"Duplicate family and parameter combination\", \"instruction\": \"Choose a listed seed with empty proposal. Return choice, proposal={}, diagnosis and next_action only.\"}"
+      }
+    ]
+  }
+}

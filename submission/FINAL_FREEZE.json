@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-30T12:55:01.711599+00:00",
+  "status": "updated_source_frozen_verified_reruns_required",
+  "package_root": "D:\\Python Project\\submission",
+  "runtime_sha256": "57487ede3e8d83583a060615499cff36d5483106dff3236e80201759cd560d0e",
+  "same_source_for_both_tasks": true,
+  "freeze": {
+    "manifest": "releases/generalization_v2/frozen_manifest.json",
+    "manifest_sha256": "b5daa698ae197bfc2224de020164471370ea53fd3af07d6195f36cdece3201b1",
+    "created_at_utc": "2026-11-30T12:54:18.876867+00:00",
+    "policy": "configs/final_policy.json",
+    "model_policy": "releases/generalization_v2/model_policy/registry.json",
+    "verification": "main.py verify-freeze returned verified",
+    "frozen_manifest_file_count": 152
+  },
+  "tasks": {
+    "coupon": {
+      "selected_trial": 2,
+      "selected_candidate": {
+        "family": "cross_boost_blend",
+        "gpu_seeds": 3,
+        "gpu_weight": 0.275,
+        "leaf_weight": 0.0
+      },
+      "validation_accuracy": 0.7587848932676519,
+      "test_accuracy": 0.7914860070949941,
+      "test_correct": 2008,
+      "test_rows": 2537,
+      "model_sha256": "02efbacfadfae5ee72f6daa2e48933eb91910a97c78cc7e4818d72ba377b6a61",
+      "prediction_sha256": "74915e48829e354903c200ffa9655ec0eaafdedba46e84635ca1e211b5e59df9",
+      "ledger_sha256": "33987a3f3f22a75408dc08138b5939976d6e7083e9eb95d6503bf14d591784e0",
+      "status": "completed",
+      "trials": 24,
+      "successful_trials": 24
+    },
+    "headlines": {
+      "selected_trial": 5,
+      "selected_candidate": {
+        "family": "pairwise_semantic_mlp_seed_blend",
+        "semantic_weight": 0.15,
+        "mlp_weight": 0.35,
+        "C": 1.0,
+        "encoder_semantic": "mpnet",
+        "encoder_mlp": "bge",
+        "hidden": 384,
+        "epochs": 40,
+        "learning_rate": 0.0007,
+        "weight_decay": 0.02,
+        "dropout": 0.25,
+        "batch_size": 64,
+        "max_length": 256,
+        "mlp_seeds": 3,
+        "swap_tta": true,
+        "decision_threshold": 0.49
+      },
+      "validation_accuracy": 0.7507092198581561,
+      "test_accuracy": 0.7527846534653465,
+      "test_correct": 2433,
+      "test_rows": 3232,
+      "model_sha256": "bd4b3f4f99e2f822398b52c8bb9345235a30f9db5866584707cec7adfed266a2",
+      "prediction_sha256": "f7e6bfdb5d06ecb7706fd2e491c1365383a11a1c946d113d1551006cbce2af72",
+      "ledger_sha256": "36cb676a7dd4bb447454206a31924b4e086064f6323b7de305a9b2d9b64d413c",
+      "status": "completed",
+      "trials": 24,
+      "successful_trials": 24
+    }
+  },
+  "eligibility": {
+    "technical_qualification_passed": false,
+    "formal_runtime_checks_passed": false,
+    "eligible_for_formal_submission": false,
+    "submission_review_required": true,
+    "interpretation": "Current frozen source verified; retained experiment artifacts belong to the previous runtime. Matching reruns and review required."
+  },
+  "pricing": {
+    "platform_recorded_cost_rmb": 0.374683,
+    "official_standard_cost_rmb": 0.749366,
+    "all_standard_rate_costs_within_rmb20": true,
+    "confirmation": "final_artifacts/billing/pricing_confirmation.json"
+  },
+  "excluded_partial_runs": [
+    {
+      "run": "latest24_both_20261130_162740-headlines",
+      "reason": "20/24 trials, [Errno 28] No space left on device",
+      "ledger_retained": false
+    }
+  ],
+  "artifact_hashes": {
+    "coupon_model": {
+      "path": "final_artifacts/coupon/agent/model.joblib",
+      "bytes": 37836628,
+      "sha256": "02efbacfadfae5ee72f6daa2e48933eb91910a97c78cc7e4818d72ba377b6a61"
+    },
+    "coupon_predictions": {
+      "path": "final_artifacts/coupon/agent/predictions.csv",
+      "bytes": 129733,
+      "sha256": "74915e48829e354903c200ffa9655ec0eaafdedba46e84635ca1e211b5e59df9"
+    },
+    "coupon_test_evaluation": {
+      "path": "final_artifacts/coupon/test_evaluation.json",
+      "bytes": 2461,
+      "sha256": "d248bb5dd3b62b5a32e84826a7822d8f43993d75af618b48e7b024d2d05cee0b"
+    },
+    "coupon_ledger": {
+      "path": "final_artifacts/billing/coupon_24trial_ledger.json",
+      "bytes": 36401,
+      "sha256": "33987a3f3f22a75408dc08138b5939976d6e7083e9eb95d6503bf14d591784e0"
+    },
+    "headlines_model": {
+      "path": "final_artifacts/headlines/agent/model.joblib",
+      "bytes": 893518262,
+      "sha256": "bd4b3f4f99e2f822398b52c8bb9345235a30f9db5866584707cec7adfed266a2"
+    },
+    "headlines_predictions": {
+      "path": "final_artifacts/headlines/agent/predictions.csv",
+      "bytes": 133878,
+      "sha256": "f7e6bfdb5d06ecb7706fd2e491c1365383a11a1c946d113d1551006cbce2af72"
+    },
+    "headlines_test_evaluation": {
+      "path": "final_artifacts/headlines/test_evaluation.json",
+      "bytes": 2481,
+      "sha256": "9f8932c857b682355ca4eae6be1220b88c0d6dd52e44a8e39b10ee18caec2738"
+    },
+    "headlines_ledger": {
+      "path": "final_artifacts/billing/headlines_24trial_ledger.json",
+      "bytes": 36915,
+      "sha256": "36cb676a7dd4bb447454206a31924b4e086064f6323b7de305a9b2d9b64d413c"
+    },
+    "final_results": {
+      "path": "final_artifacts/FINAL_RESULTS.json",
+      "bytes": 8082,
+      "sha256": "1670e9c60ce44c227d08730b0bdb1fa94ac05ff1d01c8b6297406694dab85872"
+    },
+    "model_eligibility": {
+      "path": "final_artifacts/MODEL_ELIGIBILITY.json",
+      "bytes": 2558,
+      "sha256": "560fe25c8407d8bc2b2d5e30613dd370f4b2956f4aa6871945950caa74473016"
+    },
+    "ledger_inventory": {
+      "path": "final_artifacts/billing/ledger_inventory.json",
+      "bytes": 1602,
+      "sha256": "bf2d9c526d82a4a2052d8933f085fa1047dab01b2b3319700e754e1f69e75ec1"
+    },
+    "pricing_confirmation": {
+      "path": "final_artifacts/billing/pricing_confirmation.json",
+      "bytes": 2153,
+      "sha256": "46a2b7cf39d0cf9ce5c1f118366c0f9b51fac41ead428e36e11f0530754ed664"
+    },
+    "report_pdf": {
+      "path": "report.pdf",
+      "bytes": 187699,
+      "sha256": "42830bfbad449902bf0afcb802ecf5b491b7eb1285351c02d3a3059e60cc9932"
+    },
+    "report_tex": {
+      "path": "report_latex/report.tex",
+      "bytes": 29765,
+      "sha256": "fd69fdd04fe73459eb7b31bb1ba93c99395e915c7805ae04d2e151d1e27eed3e"
+    },
+    "docs_report_pdf": {
+      "path": "docs/report/latex/report.pdf",
+      "bytes": 187699,
+      "sha256": "42830bfbad449902bf0afcb802ecf5b491b7eb1285351c02d3a3059e60cc9932"
+    }
+  },
+  "artifact_runtime_sha256": "419067ab544c5c9467985ca9bd531dcfc33f00bd5e264af15bdb2d903dc5bb24",
+  "artifacts_match_current_runtime": false,
+  "required_next_step": "Complete autonomous runs of both tasks with the updated source before claiming matching final results."
+}

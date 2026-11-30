@@ -1,0 +1,705 @@
+{
+  "trial_memory": {
+    "116e58d442f7665f40c8b948257af77ecfe25025cdd431dfdff4ae5185f0211a": {
+      "family": "dummy"
+    },
+    "87ee7086b0249a2b58c525db1d74c5a2da149d9a01cd7dd123218ee1a5a13b06": {
+      "family": "pairwise_overlap",
+      "C": 1.0,
+      "fit_intercept": true,
+      "vectorizer_options": {
+        "ngram_range": [
+          3,
+          6
+        ]
+      }
+    },
+    "015f8fb67b5df71d7f4ecbbdbd8432db825b41f80357cb4bd40a7fc14a5f6db6": {
+      "family": "pairwise_overlap_xgb",
+      "iterations": 1200,
+      "depth": 3,
+      "learning_rate": 0.03,
+      "reg_lambda": 20.0
+    },
+    "6bd95d0f9623e93b58ad4339dd39cc4c5b101156c9e596286578fbfeef80b91e": {
+      "family": "logistic",
+      "C": 0.5,
+      "analyzer": "char_wb",
+      "representation": "difference",
+      "fit_intercept": false,
+      "vectorizer_options": {
+        "ngram_range": [
+          3,
+          6
+        ]
+      }
+    },
+    "56368c1f1a1d4514fe62c91fe545cd4c97a6ae8da7d9967c52ed78c4dc331d41": {
+      "family": "pairwise_semantic_mlp_seed_blend",
+      "semantic_weight": 0.15,
+      "mlp_weight": 0.35,
+      "C": 1.0,
+      "encoder_semantic": "mpnet",
+      "encoder_mlp": "bge",
+      "hidden": 384,
+      "epochs": 40,
+      "learning_rate": 0.0007,
+      "weight_decay": 0.02,
+      "dropout": 0.25,
+      "batch_size": 64,
+      "max_length": 256,
+      "mlp_seeds": 3,
+      "swap_tta": true,
+      "decision_threshold": 0.49
+    },
+    "195bf9922fb0100b83a60461857cfc2692f7873cd8f4f6d2f21cb7413a79061f": {
+      "family": "pairwise_semantic_mlp_blend",
+      "semantic_weight": 0.15,
+      "mlp_weight": 0.35,
+      "C": 1.0,
+      "encoder_semantic": "mpnet",
+      "encoder_mlp": "bge",
+      "hidden": 384,
+      "epochs": 40,
+      "learning_rate": 0.0007,
+      "weight_decay": 0.02,
+      "dropout": 0.25,
+      "batch_size": 64,
+      "max_length": 256
+    },
+    "e13f9f2a886474e40be6e8afbf8950f4b288547d190b3b2a37bf04f790bd3356": {
+      "family": "pairwise_semantic_blend",
+      "semantic_weight": 0.1,
+      "C": 1.0,
+      "encoder": "mpnet",
+      "batch_size": 64,
+      "max_length": 256
+    },
+    "40c9b2eb701c8968740ab8247e8320f0fb7cd2cb1a82a8a85972d86acd9bfc5a": {
+      "family": "embedding_mlp",
+      "encoder": "mpnet",
+      "hidden": 384,
+      "epochs": 40,
+      "learning_rate": 0.0007,
+      "weight_decay": 0.02,
+      "dropout": 0.25,
+      "batch_size": 64,
+      "max_length": 256
+    },
+    "62e4f7066d5a70cd0b33b3ad91f80ea6c21139cdbefdbcd2bcae92ddeb1e04b2": {
+      "family": "pairwise_semantic_mlp_blend",
+      "semantic_weight": 0.15,
+      "mlp_weight": 0.35,
+      "C": 1.0,
+      "encoder_semantic": "mpnet",
+      "encoder_mlp": "bge",
+      "hidden": 384,
+      "epochs": 40,
+      "learning_rate": 0.0007,
+      "weight_decay": 0.02,
+      "dropout": 0.25,
+      "batch_size": 64,
+      "max_length": 256,
+      "decision_threshold": 0.475
+    },
+    "6c74598e08744aa38d45f87892505695dbb0c765ebdffe717d8ea18bccc267e6": {
+      "family": "pairwise_semantic_mlp_blend",
+      "semantic_weight": 0.055,
+      "mlp_weight": 0.35,
+      "C": 1.0,
+      "encoder_semantic": "mpnet",
+      "encoder_mlp": "bge",
+      "hidden": 384,
+      "epochs": 40,
+      "learning_rate": 0.0007,
+      "weight_decay": 0.03,
+      "dropout": 0.3,
+      "batch_size": 64,
+      "max_length": 256
+    },
+    "4c8c03ff6c9da222a02b7e13463ab6fa841d26ddebe5d179af28b529c44ae11f": {
+      "family": "pairwise_semantic_mlp_blend",
+      "semantic_weight": 0.055,
+      "mlp_weight": 0.35,
+      "C": 1.0,
+      "encoder_semantic": "mpnet",
+      "encoder_mlp": "bge",
+      "hidden": 384,
+      "epochs": 40,
+      "learning_rate": 0.0007,
+      "weight_decay": 0.03,
+      "dropout": 0.3,
+      "batch_size": 64,
+      "max_length": 256,
+      "decision_threshold": 0.475
+    },
+    "09ff2ea461f738725f343f2a8058ffabc8259e984ef9ab078d07fb8bb668e7c0": {
+      "family": "pairwise_semantic_mlp_blend",
+      "semantic_weight": 0.055,
+      "mlp_weight": 0.3,
+      "C": 1.0,
+      "encoder_semantic": "mpnet",
+      "encoder_mlp": "bge",
+      "hidden": 384,
+      "epochs": 40,
+      "learning_rate": 0.0007,
+      "weight_decay": 0.03,
+      "dropout": 0.3,
+      "batch_size": 64,
+      "max_length": 256
+    },
+    "7a32148c5b30051c64001e25c7b7e4ceeaa6e9f6da396f80cc3d53e1df8c8a61": {
+      "family": "text_cnn",
+      "embedding_dim": 128,
+      "hidden": 128,
+      "epochs": 24,
+      "learning_rate": 0.0015,
+      "weight_decay": 0.01,
+      "batch_size": 64,
+      "max_length": 256,
+      "dropout": 0.2
+    },
+    "7bdff92147680f15a03490a76190ff6a6116870d88fe44c2889ce9c68ea17ddf": {
+      "family": "logistic",
+      "C": 1.0,
+      "analyzer": "char_wb",
+      "representation": "difference",
+      "fit_intercept": false,
+      "vectorizer_options": {
+        "ngram_range": [
+          3,
+          6
+        ]
+      }
+    },
+    "f204a1800f33b69b93297ec4ad6941f3cf6fbd725ff9e0c4b7ecf3b2f76300c7": {
+      "family": "embedding_logistic",
+      "encoder": "mpnet",
+      "C": 1.0,
+      "batch_size": 64,
+      "max_length": 256
+    },
+    "5e3d7fce1ee2a4faadf9447e8e5e5c48d9a4f9b60ff1ec71d4156a03ea4f1d40": {
+      "family": "text_xgboost",
+      "iterations": 1600,
+      "depth": 4,
+      "learning_rate": 0.025,
+      "reg_lambda": 20,
+      "analyzer": "combined",
+      "representation": "separate",
+      "svd_components": 256
+    },
+    "216253ba0902d1ef6e3222fc94795573baa1e37e0ec6633fa998f59f495a513f": {
+      "family": "embedding_logistic",
+      "encoder": "mpnet",
+      "C": 0.3,
+      "batch_size": 64,
+      "max_length": 256
+    },
+    "3b985a33934881549f213df82881ee6d655f87900540d77e1e6b9ff3aa956c35": {
+      "family": "embedding_logistic",
+      "encoder": "bge",
+      "C": 1.0,
+      "batch_size": 64,
+      "max_length": 256
+    },
+    "21ce68a6efda8e833ee90b2b5b225d9135bfc7a166e8eed3728cf751a371d65b": {
+      "family": "embedding_mlp",
+      "encoder": "bge",
+      "hidden": 384,
+      "epochs": 40,
+      "learning_rate": 0.0007,
+      "weight_decay": 0.02,
+      "dropout": 0.25,
+      "batch_size": 64,
+      "max_length": 256
+    },
+    "0adefec9610c1f9e8cc702243e7038a69a1425502d780d3513916830ea20d173": {
+      "family": "embedding_mlp",
+      "encoder": "mpnet",
+      "hidden": 256,
+      "epochs": 30,
+      "learning_rate": 0.001,
+      "weight_decay": 0.01,
+      "dropout": 0.2,
+      "batch_size": 64,
+      "max_length": 256
+    },
+    "7315b8f937200598b7f94b3069996c9e2bb1817d79e333898e1e1ac959fddca3": {
+      "family": "logistic",
+      "C": 0.3,
+      "analyzer": "char_wb",
+      "representation": "difference",
+      "fit_intercept": false,
+      "vectorizer_options": {
+        "ngram_range": [
+          3,
+          6
+        ]
+      },
+      "pairwise_word_features": true
+    },
+    "c3d33575551805a2707d16483728689852989699daed3c409f08a7e2f7b7f453": {
+      "family": "pairwise_overlap_xgb",
+      "iterations": 800,
+      "depth": 3,
+      "learning_rate": 0.05,
+      "reg_lambda": 10
+    },
+    "38fa775e7e821f761d8126e6a3ed2d6be83e2efaa889dc3fd20aa817c800b828": {
+      "family": "text_blend",
+      "linear_weight": 0.5,
+      "C": 0.1
+    }
+  },
+  "families": {
+    "dummy": {
+      "failures": 0,
+      "seconds": 6.437000000005355,
+      "successes": 1,
+      "best_utility": 0.5117021276595745,
+      "mean_utility": 0.5117021276595745,
+      "std": 0.0,
+      "retired": false
+    },
+    "pairwise_overlap": {
+      "failures": 0,
+      "seconds": 15.639999999999418,
+      "successes": 1,
+      "best_utility": 0.7031914893617022,
+      "mean_utility": 0.7031914893617022,
+      "std": 0.0,
+      "retired": false
+    },
+    "pairwise_overlap_xgb": {
+      "failures": 0,
+      "seconds": 88.46899999999732,
+      "successes": 2,
+      "best_utility": 0.6712765957446809,
+      "mean_utility": 0.6686170212765958,
+      "std": 0.002659574468085124,
+      "retired": false
+    },
+    "logistic": {
+      "failures": 0,
+      "seconds": 32.01599999998871,
+      "successes": 3,
+      "best_utility": 0.6999999999999998,
+      "mean_utility": 0.6932624113475176,
+      "std": 0.0047839494905077395,
+      "retired": true
+    },
+    "pairwise_semantic_mlp_seed_blend": {
+      "failures": 0,
+      "seconds": 313.3899999999994,
+      "successes": 1,
+      "best_utility": 0.7507092198581561,
+      "mean_utility": 0.7507092198581561,
+      "std": 0.0,
+      "retired": false
+    },
+    "pairwise_semantic_mlp_blend": {
+      "failures": 0,
+      "seconds": 474.73300000000745,
+      "successes": 5,
+      "best_utility": 0.7492907801418439,
+      "mean_utility": 0.7435460992907801,
+      "std": 0.0038087153424390297,
+      "retired": false
+    },
+    "pairwise_semantic_blend": {
+      "failures": 0,
+      "seconds": 23.078000000008615,
+      "successes": 1,
+      "best_utility": 0.7127659574468085,
+      "mean_utility": 0.7127659574468085,
+      "std": 0.0,
+      "retired": false
+    },
+    "embedding_mlp": {
+      "failures": 0,
+      "seconds": 157.0789999999979,
+      "successes": 3,
+      "best_utility": 0.7159574468085106,
+      "mean_utility": 0.7034278959810875,
+      "std": 0.00941480271949877,
+      "retired": true
+    },
+    "text_cnn": {
+      "failures": 0,
+      "seconds": 101.375,
+      "successes": 1,
+      "best_utility": 0.5063829787234043,
+      "mean_utility": 0.5063829787234043,
+      "std": 0.0,
+      "retired": false
+    },
+    "embedding_logistic": {
+      "failures": 0,
+      "seconds": 228.20500000000175,
+      "successes": 3,
+      "best_utility": 0.6840425531914893,
+      "mean_utility": 0.675531914893617,
+      "std": 0.006080293687759674,
+      "retired": true
+    },
+    "text_xgboost": {
+      "failures": 0,
+      "seconds": 40.34299999999348,
+      "successes": 1,
+      "best_utility": 0.6287234042553191,
+      "mean_utility": 0.6287234042553191,
+      "std": 0.0,
+      "retired": false
+    },
+    "text_blend": {
+      "failures": 0,
+      "seconds": 212.0,
+      "successes": 1,
+      "best_utility": 0.6840425531914893,
+      "mean_utility": 0.6840425531914893,
+      "std": 0.0,
+      "retired": false
+    }
+  },
+  "completed_trials": 23,
+  "recent_history": [
+    {
+      "trial": 19,
+      "candidate": {
+        "family": "embedding_mlp",
+        "encoder": "bge",
+        "hidden": 384,
+        "epochs": 40,
+        "learning_rate": 0.0007,
+        "weight_decay": 0.02,
+        "dropout": 0.25,
+        "batch_size": 64,
+        "max_length": 256
+      },
+      "reason": "LLM menu selection (4785a184b4b647f398f846e8ebb5954b): Embedding_logistic is retired; text_xgboost and pairwise_overlap_xgb trail the best non-menu families. The prior best blend used a bge MLP component, while the menu embedding_mlp bge seed is still at default-like hyperparameters.",
+      "status": "success",
+      "score": 0.7159574468085106,
+      "validation_std": 0.006948907071725293,
+      "seed_scores": [
+        0.7244680851063829,
+        0.7159574468085106,
+        0.7074468085106383
+      ],
+      "seeds": [
+        42,
+        143,
+        244
+      ],
+      "uncertainty_scope": "training seeds on the same official validation split; not unseen generalization",
+      "checkpoint_path": "C:\\DoubaoRuns\\headlines24_clean_20261130_183148\\headlines\\agent\\experiments\\trial_019\\validated_model.joblib",
+      "checkpoint_sha256": "8f7e0f4ad02d304053b0a7e56f191b1b2656485576be95005f2184b2bf666015",
+      "hardware_recoveries": [],
+      "feature_resources": {
+        "preprocess": {
+          "backend": "sentence_transformers",
+          "frozen": true,
+          "encoder": "bge",
+          "model_id": "BAAI/bge-base-en-v1.5",
+          "revision": "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a",
+          "output_features": 768
+        }
+      },
+      "training_resources": {
+        "device": "cuda",
+        "epochs": 40,
+        "best_epoch": 40,
+        "training_loss": [
+          0.5994071960449219,
+          0.459795743227005,
+          0.35329145193099976,
+          0.2530103623867035,
+          0.18054406344890594,
+          0.13611195981502533,
+          0.10689965635538101,
+          0.08899379521608353,
+          0.0817548930644989,
+          0.07355940341949463,
+          0.06290126591920853,
+          0.053643133491277695,
+          0.04202379286289215,
+          0.05002123489975929,
+          0.040446795523166656,
+          0.0437198206782341,
+          0.038141362369060516,
+          0.0348113514482975,
+          0.03372048959136009,
+          0.0297242384403944,
+          0.02151307463645935,
+          0.02432769536972046,
+          0.0318070687353611,
+          0.027681857347488403,
+          0.025186358019709587,
+          0.02545897476375103,
+          0.019778503105044365,
+          0.02191729098558426,
+          0.025141580030322075,
+          0.025791022926568985,
+          0.021942581981420517,
+          0.024053631350398064,
+          0.03052711859345436,
+          0.02644757553935051,
+          0.02461334690451622,
+          0.0229080431163311,
+          0.0202798992395401,
+          0.01676924340426922,
+          0.013369711115956306,
+          0.013855707831680775
+        ],
+        "internal_monitor_loss": [],
+        "internal_monitor_rows": 0,
+        "training_rows": 8301,
+        "precision": "torch.bfloat16",
+        "data_placement": "gpu_cached",
+        "parameter_count": 1254338,
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "peak_cuda_allocated_bytes": 198175232,
+        "pretrained_backbone": false,
+        "pretrained_weight_fallback": null,
+        "pretrained_weights": null
+      },
+      "warnings": [],
+      "elapsed_seconds": 51.36000000000058,
+      "wall_seconds_including_startup": 53.546999999991385,
+      "environment_ref": "environment.json",
+      "source_sha256": "419067ab544c5c9467985ca9bd531dcfc33f00bd5e264af15bdb2d903dc5bb24"
+    },
+    {
+      "trial": 20,
+      "candidate": {
+        "family": "embedding_mlp",
+        "encoder": "mpnet",
+        "hidden": 256,
+        "epochs": 30,
+        "learning_rate": 0.001,
+        "weight_decay": 0.01,
+        "dropout": 0.2,
+        "batch_size": 64,
+        "max_length": 256
+      },
+      "reason": "Compare a general embedding_mlp method for text data",
+      "status": "success",
+      "score": 0.6932624113475176,
+      "validation_std": 0.004939144779143289,
+      "seed_scores": [
+        0.7,
+        0.6882978723404255,
+        0.6914893617021277
+      ],
+      "seeds": [
+        42,
+        143,
+        244
+      ],
+      "uncertainty_scope": "training seeds on the same official validation split; not unseen generalization",
+      "checkpoint_path": "C:\\DoubaoRuns\\headlines24_clean_20261130_183148\\headlines\\agent\\experiments\\trial_020\\validated_model.joblib",
+      "checkpoint_sha256": "6b2be04dac331d3f71f9a92f87f39294d3ef135a9c5aa3c8b261101a07a1a84c",
+      "hardware_recoveries": [],
+      "feature_resources": {
+        "preprocess": {
+          "backend": "sentence_transformers",
+          "frozen": true,
+          "encoder": "mpnet",
+          "model_id": "sentence-transformers/all-mpnet-base-v2",
+          "revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+          "output_features": 768
+        }
+      },
+      "training_resources": {
+        "device": "cuda",
+        "epochs": 30,
+        "best_epoch": 30,
+        "training_loss": [
+          0.5990937948226929,
+          0.45965611934661865,
+          0.3486180603504181,
+          0.24478726089000702,
+          0.16670382022857666,
+          0.1258019208908081,
+          0.10152319818735123,
+          0.07660724967718124,
+          0.0689142495393753,
+          0.06535747647285461,
+          0.05376824736595154,
+          0.0508757159113884,
+          0.04754240810871124,
+          0.03671380504965782,
+          0.030717233195900917,
+          0.026807047426700592,
+          0.029067007824778557,
+          0.03599894419312477,
+          0.03838573023676872,
+          0.0360674187541008,
+          0.03189113363623619,
+          0.03243803232908249,
+          0.0381736122071743,
+          0.027317212894558907,
+          0.023490283638238907,
+          0.02096317522227764,
+          0.02019328437745571,
+          0.02382766269147396,
+          0.02021118439733982,
+          0.018566856160759926
+        ],
+        "internal_monitor_loss": [],
+        "internal_monitor_rows": 0,
+        "training_rows": 8301,
+        "precision": "torch.bfloat16",
+        "data_placement": "gpu_cached",
+        "parameter_count": 819842,
+        "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+        "peak_cuda_allocated_bytes": 190008320,
+        "pretrained_backbone": false,
+        "pretrained_weight_fallback": null,
+        "pretrained_weights": null
+      },
+      "warnings": [],
+      "elapsed_seconds": 63.46899999999732,
+      "wall_seconds_including_startup": 65.98399999999674,
+      "environment_ref": "environment.json",
+      "source_sha256": "419067ab544c5c9467985ca9bd531dcfc33f00bd5e264af15bdb2d903dc5bb24"
+    },
+    {
+      "trial": 21,
+      "candidate": {
+        "family": "logistic",
+        "C": 0.3,
+        "analyzer": "char_wb",
+        "representation": "difference",
+        "fit_intercept": false,
+        "vectorizer_options": {
+          "ngram_range": [
+            3,
+            6
+          ]
+        },
+        "pairwise_word_features": true
+      },
+      "reason": "LLM menu selection (9fffe32ffd144bf68c875c297dbf357c): Best prior family score is 0.7507, while the logistic family mean is about 0.695 with std 0.0048. The selected logistic seed uses high-capacity char_wb n-grams and pairwise word features; the last rejection was a duplicate family/parameter combination, so a distinct regularization setting is needed.",
+      "status": "success",
+      "score": 0.6893617021276596,
+      "validation_std": 0.0,
+      "seed_scores": [
+        0.6893617021276596,
+        0.6893617021276596,
+        0.6893617021276596
+      ],
+      "seeds": [
+        42,
+        143,
+        244
+      ],
+      "uncertainty_scope": "training seeds on the same official validation split; not unseen generalization",
+      "checkpoint_path": "C:\\DoubaoRuns\\headlines24_clean_20261130_183148\\headlines\\agent\\experiments\\trial_021\\validated_model.joblib",
+      "checkpoint_sha256": "ca977ec7b24044e77f7d514b1a487d428c694b8ea1d71b9b93c61063989b344f",
+      "hardware_recoveries": [],
+      "feature_resources": {},
+      "warnings": [],
+      "elapsed_seconds": 15.702999999994063,
+      "wall_seconds_including_startup": 16.218999999997322,
+      "environment_ref": "environment.json",
+      "source_sha256": "419067ab544c5c9467985ca9bd531dcfc33f00bd5e264af15bdb2d903dc5bb24"
+    },
+    {
+      "trial": 22,
+      "candidate": {
+        "family": "pairwise_overlap_xgb",
+        "iterations": 800,
+        "depth": 3,
+        "learning_rate": 0.05,
+        "reg_lambda": 10
+      },
+      "reason": "Compare a general pairwise_overlap_xgb method for text data",
+      "status": "success",
+      "score": 0.6712765957446809,
+      "validation_std": 0.0031318300944424846,
+      "seed_scores": [
+        0.675531914893617,
+        0.6680851063829787,
+        0.6702127659574468
+      ],
+      "seeds": [
+        42,
+        143,
+        244
+      ],
+      "uncertainty_scope": "training seeds on the same official validation split; not unseen generalization",
+      "checkpoint_path": "C:\\DoubaoRuns\\headlines24_clean_20261130_183148\\headlines\\agent\\experiments\\trial_022\\validated_model.joblib",
+      "checkpoint_sha256": "3b541b16d90fb530683a5b2cd95b4f1af9e5956caf950f0d7add3e2545ac0bf5",
+      "hardware_recoveries": [],
+      "feature_resources": {
+        "classifier": {
+          "device": "cuda",
+          "backend": "xgboost",
+          "training_rows": 8301
+        }
+      },
+      "training_resources": {
+        "device": "cuda",
+        "backend": "xgboost",
+        "training_rows": 8301
+      },
+      "warnings": [],
+      "elapsed_seconds": 38.3119999999908,
+      "wall_seconds_including_startup": 39.01600000000326,
+      "environment_ref": "environment.json",
+      "source_sha256": "419067ab544c5c9467985ca9bd531dcfc33f00bd5e264af15bdb2d903dc5bb24"
+    },
+    {
+      "trial": 23,
+      "candidate": {
+        "family": "text_blend",
+        "linear_weight": 0.5,
+        "C": 0.1
+      },
+      "reason": "LLM menu selection (6a14abd159144c549f043b6deb2f2851): Best prior is a blend-family model (0.7507), but it is not in the executable menu; text_blend is the closest listed blend seed. The last proposal was rejected due to truncation, so keep this step concise.",
+      "status": "success",
+      "score": 0.6840425531914893,
+      "validation_std": 0.0,
+      "seed_scores": [
+        0.6840425531914893,
+        0.6840425531914893,
+        0.6840425531914893
+      ],
+      "seeds": [
+        42,
+        143,
+        244
+      ],
+      "uncertainty_scope": "training seeds on the same official validation split; not unseen generalization",
+      "checkpoint_path": "C:\\DoubaoRuns\\headlines24_clean_20261130_183148\\headlines\\agent\\experiments\\trial_023\\validated_model.joblib",
+      "checkpoint_sha256": "e3317a4475f567b990fdb166a54e880129c4edd4e0675b52840c2e5711d58e77",
+      "hardware_recoveries": [],
+      "feature_resources": {
+        "classifier": {
+          "device": "cpu",
+          "members": [
+            {},
+            {}
+          ]
+        }
+      },
+      "training_resources": {
+        "device": "cpu",
+        "members": [
+          {},
+          {}
+        ]
+      },
+      "warnings": [],
+      "elapsed_seconds": 212.0,
+      "wall_seconds_including_startup": 212.39100000000326,
+      "environment_ref": "environment.json",
+      "source_sha256": "419067ab544c5c9467985ca9bd531dcfc33f00bd5e264af15bdb2d903dc5bb24"
+    }
+  ],
+  "last_rejection": null,
+  "restored_reflections": [],
+  "repair_used": true,
+  "consecutive_invalid_plans": 0
+}

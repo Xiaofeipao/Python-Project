@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-11-30T19:56:10.743500+08:00",
+  "package_version": "final_24trial_both_20261130",
+  "source_sha256": "419067ab544c5c9467985ca9bd531dcfc33f00bd5e264af15bdb2d903dc5bb24",
+  "same_source_for_both_tasks": true,
+  "tasks": {
+    "coupon": {
+      "selected_trial": 2,
+      "selected_candidate": {
+        "family": "cross_boost_blend",
+        "gpu_seeds": 3,
+        "gpu_weight": 0.275,
+        "leaf_weight": 0.0
+      },
+      "validation_accuracy": 0.7587848932676519,
+      "test_accuracy": 0.7914860070949941,
+      "test_rows": 2537,
+      "test_correct": 2008,
+      "trials": 24,
+      "successful_trials": 24
+    },
+    "headlines": {
+      "selected_trial": 5,
+      "selected_candidate": {
+        "family": "pairwise_semantic_mlp_seed_blend",
+        "semantic_weight": 0.15,
+        "mlp_weight": 0.35,
+        "C": 1.0,
+        "encoder_semantic": "mpnet",
+        "encoder_mlp": "bge",
+        "hidden": 384,
+        "epochs": 40,
+        "learning_rate": 0.0007,
+        "weight_decay": 0.02,
+        "dropout": 0.25,
+        "batch_size": 64,
+        "max_length": 256,
+        "mlp_seeds": 3,
+        "swap_tta": true,
+        "decision_threshold": 0.49
+      },
+      "validation_accuracy": 0.7507092198581561,
+      "test_accuracy": 0.7527846534653465,
+      "test_rows": 3232,
+      "test_correct": 2433,
+      "trials": 24,
+      "successful_trials": 24
+    }
+  },
+  "eligibility": {
+    "technical_qualification_passed": true,
+    "formal_runtime_checks_passed": false,
+    "eligible_for_formal_submission": false,
+    "submission_review_required": true
+  },
+  "billing": {
+    "ledger_count": 2,
+    "all_24_trial_runs": true,
+    "partial_records_retained": false,
+    "total_actual_recorded_cost_rmb": 0.374683,
+    "total_standard_rate_cost_rmb": 0.749366
+  }
+}

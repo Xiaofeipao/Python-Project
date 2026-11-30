@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-30T19:56:10.743500+08:00",
+  "status": "technically_qualified_manual_review_required",
+  "technical_qualification_passed": true,
+  "same_source_for_both_tasks": true,
+  "source_sha256": "419067ab544c5c9467985ca9bd531dcfc33f00bd5e264af15bdb2d903dc5bb24",
+  "tasks": {
+    "coupon": {
+      "technically_qualified": true,
+      "checks": {
+        "status_completed": true,
+        "twenty_four_trials": true,
+        "all_trials_success": true,
+        "final_refit_succeeded": true,
+        "test_not_used_for_selection": true,
+        "source_matches_submission": true,
+        "source_snapshot_matches": true,
+        "model_hash_matches_evaluation": true,
+        "prediction_rows_match_test": true,
+        "accuracy_recomputed_matches": true,
+        "probabilities_normalized": true,
+        "ledger_all_calls_accounted": true,
+        "within_rmb20": true,
+        "standard_rate_within_rmb20": true
+      },
+      "formal_runtime_checks_passed": false,
+      "eligible_for_formal_submission": false,
+      "submission_review_required": true
+    },
+    "headlines": {
+      "technically_qualified": true,
+      "checks": {
+        "status_completed": true,
+        "twenty_four_trials": true,
+        "all_trials_success": true,
+        "final_refit_succeeded": true,
+        "test_not_used_for_selection": true,
+        "source_matches_submission": true,
+        "source_snapshot_matches": true,
+        "model_hash_matches_evaluation": true,
+        "prediction_rows_match_test": true,
+        "accuracy_recomputed_matches": true,
+        "probabilities_normalized": true,
+        "ledger_all_calls_accounted": true,
+        "within_rmb20": true,
+        "standard_rate_within_rmb20": true
+      },
+      "formal_runtime_checks_passed": false,
+      "eligible_for_formal_submission": false,
+      "submission_review_required": true
+    }
+  },
+  "interpretation": "Both final models pass artifact-level checks: 24/24 trials, final refit, validation-only selection, matching source hashes, matching model hashes, matching test row counts, recomputed accuracy, normalized probabilities and complete ledgers within budget. The runtime summary still reports formal_runtime_checks_passed=false and eligible_for_formal_submission=false because these runs used evaluation_stage=development. This package therefore does not claim formal submission eligibility; it records technical qualification and routes the release to manual submission review."
+}

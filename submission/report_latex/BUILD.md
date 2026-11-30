@@ -12,5 +12,5 @@ class, A4 paper, 11-point Times-style text, 25 mm margins and one column.
 Standard packages include fontenc, mathptmx, amsmath, amssymb, graphicx, booktabs,
 array, tabularx, geometry, microtype, fancyhdr, enumitem, titlesec and hyperref.
 The diagram and bibliography are embedded; no external figure or BibTeX run is
-needed. Accuracy remains blank pending matching final evaluation evidence.
-The report describes only the source and setup tools included in this package.
+needed. Results come from the packaged Coupon and Headlines 24-trial runs; the
+report does not claim formal eligibility or untouched unseen-task performance.

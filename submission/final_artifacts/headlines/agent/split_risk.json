@@ -1,0 +1,7 @@
+{
+  "exact_feature_rows_in_both_splits": 0,
+  "validation_rows": 940,
+  "interpretation": "Descriptive overlap only; repeated entities can be valid task structure. No inferred timestamps or proof of leakage.",
+  "shared_text_values": 0,
+  "unique_validation_text_values": 1844
+}

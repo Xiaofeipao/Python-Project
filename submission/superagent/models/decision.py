@@ -5,6 +5,46 @@ from sklearn.calibration import CalibratedClassifierCV
 from sklearn.utils.validation import check_is_fitted
 
 
+class PairwiseSwapTTA(ClassifierMixin, BaseEstimator):
+    """Average A>B and the reverse query for an ordered two-text pair.
+
+    The averaged probability is symmetric under swapping the two columns,
+    which removes the model's first-column preference without retraining.
+    """
+
+    def __init__(self, estimator, columns):
+        self.estimator = estimator
+        self.columns = columns
+
+    def fit(self, X, y):
+        from sklearn.base import clone
+        if len(self.columns) != 2:
+            raise ValueError('Pairwise TTA requires exactly two text columns')
+        self.model_ = clone(self.estimator).fit(X, y)
+        self.classes_ = self.model_.classes_
+        self.n_features_in_ = X.shape[1]
+        return self
+
+    def _swapped(self, X):
+        swapped = X.copy()
+        first, second = self.columns
+        swapped[first] = X[second].values
+        swapped[second] = X[first].values
+        return swapped
+
+    def predict_proba(self, X):
+        check_is_fitted(self, 'model_')
+        forward = self.model_.predict_proba(X)
+        reverse = self.model_.predict_proba(self._swapped(X))
+        if forward.shape[1] != 2:
+            raise ValueError('Pairwise TTA currently supports binary targets only')
+        # classes_ is [0, 1]; reverse[:, ::-1] converts P(B>A) to P(A>B).
+        return (forward + reverse[:, ::-1]) / 2.
+
+    def predict(self, X):
+        return self.classes_[self.predict_proba(X).argmax(axis=1)]
+
+
 class DecisionClassifier(ClassifierMixin, BaseEstimator):
     def __init__(self, estimator, threshold=None, calibration=None, positive_label=None):
         self.estimator = estimator

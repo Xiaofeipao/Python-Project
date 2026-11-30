@@ -1,0 +1,67 @@
+{
+  "metric": "accuracy",
+  "score": 0.7527846534653465,
+  "rows": 3232,
+  "model_sha256": "bd4b3f4f99e2f822398b52c8bb9345235a30f9db5866584707cec7adfed266a2",
+  "input_sha256": "d3a4e3977803861d60127b919babc77e07aa6fe3ffb06020c57f7ab1828ac300",
+  "classification_report": {
+    "0": {
+      "precision": 0.7719072164948454,
+      "recall": 0.72915398660986,
+      "f1-score": 0.7499217527386541,
+      "support": 1643.0
+    },
+    "1": {
+      "precision": 0.7351190476190477,
+      "recall": 0.777218376337319,
+      "f1-score": 0.7555827470174366,
+      "support": 1589.0
+    },
+    "accuracy": 0.7527846534653465,
+    "macro avg": {
+      "precision": 0.7535131320569466,
+      "recall": 0.7531861814735895,
+      "f1-score": 0.7527522498780453,
+      "support": 3232.0
+    },
+    "weighted avg": {
+      "precision": 0.7538204589627777,
+      "recall": 0.7527846534653465,
+      "f1-score": 0.7527049581560381,
+      "support": 3232.0
+    }
+  },
+  "source_sha256": "419067ab544c5c9467985ca9bd531dcfc33f00bd5e264af15bdb2d903dc5bb24",
+  "submission": {
+    "evaluation_stage": "development",
+    "evaluation_id": "headlines24clean_20261130_183148-headlines"
+  },
+  "model_usage": {
+    "evaluation_id": "headlines24clean_20261130_183148-headlines",
+    "budget_rmb": "20",
+    "budget_scope": "development",
+    "accounting_policy": "course_clarification_2026_11_26",
+    "actual_recorded_cost_rmb": "0.227765",
+    "conservative_reconciled_cost_rmb": "0",
+    "charged_total_cost_rmb": "0.227765",
+    "course_budget_cost_rmb": "0",
+    "reconciled_call_count": 0,
+    "unreconciled_reserved_rmb": "0",
+    "actual_total_cost_rmb": "0.227765",
+    "call_count": 22,
+    "excluded_failed_call_count": 0,
+    "recorded_input_tokens": 64309,
+    "recorded_output_tokens": 40864,
+    "input_tokens": 64309,
+    "output_tokens": 40864,
+    "token_usage_complete": true,
+    "accounting_complete": true,
+    "within_budget": true,
+    "ledger_path": "C:\\DoubaoRuns\\model_usage\\b5a7e78febc134405ad0f35166d2ba73025ee420d3162e75a792df38fba0b8ee\\ledger.json",
+    "requires_all_agents_to_share_ledger": true,
+    "llm_mode": "required",
+    "run_id": "c7b2cb41d25b491089506e97dd3c9e9d",
+    "pricing_rule": "2026-10-21 official off-peak input/output CNY prices; all input at cache-miss rate; no cache discounts or free credits"
+  },
+  "usage": "Final evaluation only; this score is not passed to search or selection"
+}

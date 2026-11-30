@@ -9,10 +9,17 @@ removed rather than left as dormant branches.
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import FeatureUnion, Pipeline
 
-from superagent.preprocessing.components.text import MultiTextFeatures, PairwiseOverlapFeatures
+from superagent.preprocessing.components.text import (
+    MultiTextFeatures, PairwiseOverlapFeatures, PairwiseRichFeatures,
+)
 
 DEFAULT_VECTORIZER = {'ngram_range': [3, 6]}
 DEFAULT_MAX_FEATURES = 30000
+
+
+def _overlap_features(columns, candidate):
+    cls = PairwiseRichFeatures if candidate.get('rich_features') else PairwiseOverlapFeatures
+    return cls(columns)
 
 
 def overlap_classifier(columns, candidate, seed):
@@ -20,7 +27,7 @@ def overlap_classifier(columns, candidate, seed):
     features = FeatureUnion([
         ('tfidf', MultiTextFeatures(columns, 'char_wb', 'difference', DEFAULT_MAX_FEATURES,
                                     candidate.get('vectorizer_options') or DEFAULT_VECTORIZER)),
-        ('overlap', PairwiseOverlapFeatures(columns)),
+        ('overlap', _overlap_features(columns, candidate)),
     ])
     return Pipeline([
         ('preprocess', features),
@@ -42,7 +49,7 @@ def overlap_xgb_classifier(columns, candidate, config):
     features = FeatureUnion([
         ('tfidf', MultiTextFeatures(columns, 'char_wb', 'difference', DEFAULT_MAX_FEATURES,
                                     candidate.get('vectorizer_options') or DEFAULT_VECTORIZER)),
-        ('overlap', PairwiseOverlapFeatures(columns)),
+        ('overlap', _overlap_features(columns, candidate)),
     ])
     return Pipeline([
         ('preprocess', features),

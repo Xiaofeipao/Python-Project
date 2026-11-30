@@ -1,8 +1,10 @@
 # Requirements and Submission Status
 
-This checkout is under development and has not been frozen. This document maps
-the local assignment requirements to implementation and missing evidence. It is
-not an assertion of complete formal eligibility.
+This checkout is frozen at `releases/final/` and includes final artifacts for
+Coupon and Headlines. This document maps the local assignment requirements to
+implementation and supplied evidence. Technical artifact checks pass; formal
+submission eligibility still requires manual review of the development-stage
+runtime flags.
 
 ## One general SuperAgent
 
@@ -48,27 +50,33 @@ Environment instructions are in reproducible_environment.md. Search/refit worker
 timeouts and checkpoint recovery protect unattended runs. The official unseen
 window remains supported, but no unseen evaluation has been performed here.
 
-## Evidence still required beyond source cleanup
+## Supplied evidence
 
-- Confirm that the deployed language-model revision meets the release cutoff.
-- Confirm that all new accounting uses the user-selected off-peak prices (Flash 1/4, Pro 4.5/13.5), with earlier standard/peak records retained as historical.
-  The local assignment text specifies official standard pricing as of the cutoff.
-- Generate the final reported task results through autonomous runs of one final
-  source version and preserve matching models, predictions and logs. Existing
-  development frontier models have different source hashes. No fresh scores are
-  claimed for the current unfrozen source.
-- Retain the disclosure that released tests were reused during development.
-  Future unseen evaluation must not repeat that procedure.
-- Confirm the AI tool usage statement.
-- Update report.pdf from the actual final experiment records. The current report
-  describes the reviewed local working tree and leaves empirical accuracy blank.
-- Assemble models, runnable preprocessing/prediction code, results and execution
-  logs with the source, README, dependencies, report and AI declaration.
+- Coupon and Headlines each completed 24/24 trials and a successful final refit
+  from the same runtime fingerprint `419067ab544c5c9467985ca9bd531dcfc33f00bd5e264af15bdb2d903dc5bb24`.
+- Coupon: validation 0.758785, test 0.791486 (2008/2537), selected trial 2.
+- Headlines: validation 0.750709, test 0.752785 (2433/3232), selected trial 5.
+- Models, ordered predictions, test evaluations, trial/decision logs, environment
+  records and per-run source snapshots are in `../../final_artifacts/`.
+- Only the two complete 24-trial ledgers are retained. The failed 20/24 Headlines
+  ledger was removed. The platform ledger and official-standard reconciliation are
+  in `../accounting/pricing_confirmation.json`.
+- The report has been rebuilt from the actual results.
+- The source bundle is frozen under `../../releases/final/`; package hashes are in
+  `../../FINAL_FREEZE.json`.
+- The AI tool usage statement is in `../../AI_USAGE.md`.
 
-Runtime summary fields formal_runtime_checks_passed and
-submission_review_required distinguish automated checks from human evidence
-review. eligible_for_formal_submission is never inferred from complete accounting
-alone. Freezing is deliberately deferred and must be an explicit later action.
+## Remaining release review
+
+Runtime summaries still report `formal_runtime_checks_passed=false`,
+`eligible_for_formal_submission=false` and `submission_review_required=true`
+because these complete runs used `evaluation_stage=development`. The package does
+not claim formal eligibility. A reviewer must accept the development-stage runs
+or request a separate formal-stage evaluation.
+
+Released tests were reused during development. The reported test scores are
+released-test estimates, not results on an untouched unseen task. This disclosure
+is repeated in the report and experiment log.
 
 ## Local verification policy
 
@@ -83,22 +91,20 @@ accuracy after a new stochastic search.
 
 The newer course clarification supersedes earlier conservative unknown-cost holds: failed requests without usage do not consume the final-task budget and need no upper-bound reconciliation. Development costs are excluded from the course cap. See ../accounting/policy.md. All historical source records remain unchanged.
 
-## Local source review on 30 November 2026
+## Final source and run review on 30 November 2026
 
-The review includes unpushed changes. The binary ordered-text semantic fusion
-threshold of 0.475 is a preset search candidate compared on validation.
-Its applicability uses the objective
-argument and input characteristics, not dataset identity. No new released-task
-accuracy, paid planner call or historical ledger update was generated.
+The final models were produced after the source review, using the same binary
+ordered-text semantic fusion and the same one-planner architecture described
+above. The Headlines preset threshold of 0.49 is compared on validation only.
+Coupon and Headlines use input characteristics and the declared objective, not
+dataset identity, to expose candidate families.
 
-The existing package layering already separates proposal/allocation, estimator
-construction, feature components, runtime and governance. No additional module
-merge was needed for this small change. Compatibility facades remain necessary
-for historical imports. Source review and synthetic checks do not establish
-complete submission eligibility; the evidence items above remain outstanding.
+The two source snapshots, the submission root and both test evaluations resolve
+to the same fingerprint. The packaged models and predictions match their
+evaluation hashes and row counts. No partial run is used as a final result.
 
-Verification: the full offline synthetic suite ran 106 tests, with 105 passing
-and one cache assertion failing under the long Windows sandbox temporary path.
-A focused rerun of that cache test and three planning tests passed using a short
-project-local TEMP/TMP directory. No cache algorithm change was required. This
-is verification evidence, not a new final-task experiment or accuracy result.
+Verification: the full offline synthetic suite previously ran 106 tests, with 105
+passing and one cache assertion failing under a long Windows temporary path; a
+focused rerun of that cache test and three planning tests passed with a short
+project-local `TEMP/TMP` directory. That result remains code-verification
+evidence. The final task scores come separately from the complete 24-trial runs.

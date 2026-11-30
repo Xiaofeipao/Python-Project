@@ -1,0 +1,230 @@
+{
+  "trial_memory": {
+    "116e58d442f7665f40c8b948257af77ecfe25025cdd431dfdff4ae5185f0211a": {
+      "family": "dummy"
+    },
+    "8ce404033d4a19248e0db24f2b014f8cd8be693bc9abbe2413c3670d73681cd6": {
+      "family": "cross_boost_blend",
+      "gpu_seeds": 3,
+      "gpu_weight": 0.275,
+      "leaf_weight": 0.0
+    },
+    "f19711e6bdb6e48773f310e0e05721e4bb16f540055791871c3eabc5c6f6679d": {
+      "family": "catboost_cross",
+      "iterations": 2200,
+      "depth": 7,
+      "learning_rate": 0.035,
+      "l2_leaf_reg": 15,
+      "max_ctr_complexity": 8,
+      "one_hot_max_size": 64,
+      "random_strength": 1.0,
+      "bagging_temperature": 0.5,
+      "grow_policy": "Lossguide",
+      "max_leaves": 96
+    },
+    "0637433ef9b9071ff3b50baae5a7f687bcc4ec70e33adfa96fb7fcd87155e64f": {
+      "family": "xgboost",
+      "iterations": 2000,
+      "depth": 4,
+      "learning_rate": 0.03,
+      "reg_lambda": 10
+    },
+    "96c76f3351ae9b5d4d36abf58828776297f6d212ab2a48a9c17df395ddd9637b": {
+      "family": "catboost",
+      "iterations": 1400,
+      "depth": 7,
+      "learning_rate": 0.035,
+      "l2_leaf_reg": 15
+    },
+    "b0b39103d0719bf12483c353c8e4fe837f9ed904e8c20ca15e749a2be240ea4e": {
+      "family": "lightgbm",
+      "iterations": 1400,
+      "num_leaves": 63,
+      "learning_rate": 0.025,
+      "min_child_samples": 20,
+      "reg_lambda": 10.0
+    },
+    "5564da10da2bf5d587d3b6ea77dce12a9e6bb441b3d4ed0f072a236c4e7ffde2": {
+      "family": "tabular_blend"
+    },
+    "6d29b0bde5415882fc831fde8737d1fc27b2c38774e2f1dd55bc52aef13a8413": {
+      "family": "catboost_ensemble",
+      "iterations": 1200,
+      "depth": 8,
+      "learning_rate": 0.05,
+      "l2_leaf_reg": 5
+    },
+    "5fe8ae090b27e28e5c655a25437596e4992f71bc8d33ea10755da5d8d53dea59": {
+      "family": "cross_boost_blend",
+      "gpu_weight": 0.3,
+      "gpu_seeds": 3,
+      "leaf_weight": 0.0
+    },
+    "149171de0cadf778808673dfb7767066aa0ba580f737a24aacfc56df87ed93b2": {
+      "family": "cross_boost_blend",
+      "gpu_weight": 0.35,
+      "gpu_seeds": 3,
+      "leaf_weight": 0.0
+    },
+    "07f7e1d134a621694210410f794abc5ddc0b56619d81e36f88027ad2f5257372": {
+      "family": "cross_boost_blend",
+      "gpu_weight": 0.2,
+      "gpu_seeds": 3,
+      "leaf_weight": 0.0
+    },
+    "cb7513cf2ae34a1d9ec7be88ad3f0aa25e22e35f4d4bf5a3c60032d0ce8e6079": {
+      "family": "cross_boost_blend",
+      "gpu_weight": 0.275,
+      "gpu_seeds": 3,
+      "leaf_weight": 0.05
+    },
+    "a6002725b9350e59472e404b4a7d8b2ad9fb6243ed9558a70bddc7787a0858ed": {
+      "family": "catboost_cross",
+      "iterations": 1800,
+      "depth": 8,
+      "learning_rate": 0.04,
+      "l2_leaf_reg": 10,
+      "max_ctr_complexity": 6,
+      "one_hot_max_size": 32,
+      "random_strength": 2.0,
+      "bagging_temperature": 1.0,
+      "grow_policy": "Lossguide",
+      "max_leaves": 64
+    },
+    "7b46de8c12161da7ff30165344659ee95755ba0baf898dcfdac19ce1c97ea993": {
+      "family": "cross_boost_blend",
+      "gpu_weight": 0.25,
+      "gpu_seeds": 3,
+      "leaf_weight": 0.0
+    },
+    "e8e6764de7fb48b051867337fbe9b6f6b9f1990b1e685b9e7de8d6f51965b40b": {
+      "family": "cross_boost_blend"
+    },
+    "1a0e7797d3390e32a33f7e0ad46f5560203fa380cf9a75fe9feab8b42e1529ca": {
+      "family": "cross_boost_blend",
+      "gpu_seeds": 3,
+      "gpu_weight": 0.28,
+      "leaf_weight": 0.0
+    },
+    "663cd690db207a8c2a95fea94be9336dce0d94da38a8b3ac5bb5b4a7420d8eda": {
+      "family": "cross_boost_blend",
+      "gpu_weight": 0.1
+    },
+    "d61cb7c2696b492a809814dd26cb7700e73eefb0c9c5e2472e5185e033c4a787": {
+      "family": "cross_boost_blend",
+      "gpu_seeds": 3,
+      "gpu_weight": 0.3,
+      "leaf_weight": 0.05
+    },
+    "d913e242880fb4266c14eb67fc79cb45f0cf2740b865207150998625c3afd9a5": {
+      "family": "xgboost",
+      "iterations": 1600,
+      "depth": 6,
+      "learning_rate": 0.03,
+      "reg_lambda": 10
+    },
+    "c28a6467843688b99de3800f04d07294b7b6e51466bc972a38a6a60afaf349be": {
+      "family": "cross_boost_blend",
+      "gpu_seeds": 3,
+      "gpu_weight": 0.26,
+      "leaf_weight": 0.0
+    },
+    "06c3b043219a28b8e14a881e539ee0cb8c351b87cf3e7e0e0356502989057e4a": {
+      "family": "cross_boost_blend",
+      "gpu_weight": 0.5
+    },
+    "7ea6b8cfedb5a621dc8b230a4d248e83ef5f9b1bbecf05054bdc0257fb5b26c3": {
+      "family": "xgboost",
+      "iterations": 1200,
+      "depth": 8,
+      "learning_rate": 0.03,
+      "reg_lambda": 20
+    },
+    "e719d55ee274741e935fe8b092ef8e9c2e2568d8878a7a4e3a3e63ecacba80a8": {
+      "family": "catboost",
+      "iterations": 600,
+      "depth": 6,
+      "learning_rate": 0.05,
+      "l2_leaf_reg": 3
+    },
+    "d62b7fd25a563d3ac61fb968bbc1bbad37f2f29553f44890125d521163c4890e": {
+      "family": "cross_boost_blend",
+      "gpu_weight": 0.75
+    }
+  },
+  "families": {
+    "dummy": {
+      "failures": 0,
+      "seconds": 7.265999999988708,
+      "successes": 1,
+      "best_utility": 0.5684729064039409,
+      "mean_utility": 0.5684729064039409,
+      "std": 0.0,
+      "retired": false
+    },
+    "cross_boost_blend": {
+      "failures": 0,
+      "seconds": 709.2820000000065,
+      "successes": 13,
+      "best_utility": 0.7587848932676519,
+      "mean_utility": 0.7574207401793609,
+      "std": 0.0008839928360198372,
+      "retired": false
+    },
+    "catboost_cross": {
+      "failures": 0,
+      "seconds": 70.79699999999139,
+      "successes": 2,
+      "best_utility": 0.7520525451559935,
+      "mean_utility": 0.7513957307060756,
+      "std": 0.0006568144499179418,
+      "retired": false
+    },
+    "xgboost": {
+      "failures": 0,
+      "seconds": 63.35900000001129,
+      "successes": 3,
+      "best_utility": 0.755008210180624,
+      "mean_utility": 0.7528188286808977,
+      "std": 0.0027552737709148206,
+      "retired": false
+    },
+    "catboost": {
+      "failures": 0,
+      "seconds": 341.1409999999887,
+      "successes": 2,
+      "best_utility": 0.7482758620689655,
+      "mean_utility": 0.7463875205254515,
+      "std": 0.0018883415435139161,
+      "retired": false
+    },
+    "lightgbm": {
+      "failures": 0,
+      "seconds": 9.453000000008615,
+      "successes": 1,
+      "best_utility": 0.7561576354679803,
+      "mean_utility": 0.7561576354679803,
+      "std": 0.0,
+      "retired": false
+    },
+    "tabular_blend": {
+      "failures": 0,
+      "seconds": 8.844000000011874,
+      "successes": 1,
+      "best_utility": 0.7543513957307061,
+      "mean_utility": 0.7543513957307061,
+      "std": 0.0,
+      "retired": false
+    },
+    "catboost_ensemble": {
+      "failures": 0,
+      "seconds": 7.437000000005355,
+      "successes": 1,
+      "best_utility": 0.7559934318555008,
+      "mean_utility": 0.7559934318555008,
+      "std": 0.0,
+      "retired": false
+    }
+  },
+  "completed_trials": 24
+}

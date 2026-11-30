@@ -1,26 +1,29 @@
 # Accounting Records
 
-Current runtime rules follow [the instructor clarification](policy.md). Existing ledger files and historical inventory snapshots remain unchanged. Historical development totals are not the final evaluation budget. The inspection command no longer supports upper-bound write-back.
-
-This directory explains the complete set of ledger files currently present in this workspace. It does not modify, replace or independently reconstruct a ledger.
+This directory describes the two retained billing ledgers for the complete 24-trial Coupon and Headlines runs. It is an index, not a replacement ledger. The call-level JSON files in `../../final_artifacts/billing/` remain the source of truth.
 
 ## Read in this order
 
-1. `ledger_inventory.json`: read-only inventory of every current `.model_usage/*/ledger.json`, with file hashes, evaluation IDs, call/token counts, costs and statuses.
-2. `../development/current_results.json`: informational pointers to the currently reported models and their individual run costs.
-3. `../development/experiment_log.md`: catalog of the current experiments.
-4. `../guides/api_usage.md`: credential setup, actual usage accounting and operational safeguards.
+1. `../../final_artifacts/billing/ledger_inventory.json`: retention rule, two ledger hashes, token totals and costs. The failed 20-trial Headlines ledger is explicitly excluded.
+2. `../../final_artifacts/billing/pricing_confirmation.json`: official-standard and platform-ledger rate reconciliation.
+3. `../development/current_results.json`: final model pointers, scores and qualification flags.
+4. `../development/experiment_log.md`: final experiment narrative and the partial-run exclusion.
+5. `../guides/api_usage.md`: credential setup, usage accounting and operational safeguards.
 
 ## Source of truth
 
-`.model_usage/` is the operational shared ledger. A run's usage snapshots and `model_calls/` retain supporting evidence; they are not additional independent charges. Do not add a run snapshot to the same task ledger again. Selected-model costs are a subset of the inventory total, not another amount to add.
+The retained files are `coupon_24trial_ledger.json` and `headlines_24trial_ledger.json`. Each contains 22 recorded calls and is bound to a completed 24/24 trial run. Run snapshots and `model_calls/` are supporting evidence; they are not additional charges.
 
-All currently present records are included in the inventory. Missing token usage, if encountered in a future snapshot, must remain unknown rather than zero. Accounting completeness describes those included records. Keep the inventory scope and underlying evaluation IDs visible when interpreting totals.
+## Pricing basis
 
-The course budget applies per announced evaluation task. Run-specific IDs and a catalog subtotal are not themselves proof of a complete formal task-budget review. The final run uses user-selected off-peak token costs (Flash 1/4, Pro 4.5/13.5 CNY per million), distinct from provider invoices; earlier standard/peak ledgers are retained as historical records and must not be presented as the final off-peak ledger. Model deployment eligibility remains a separate question.
+The platform ledger uses the user-requested fixed off-peak schedule for DeepSeek-V4.1-Flash: CNY 1 per million input tokens and CNY 4 per million output tokens, all input at the cache-miss rate. No cache discount, promotion or free credit is applied. This recorded cost is CNY 0.146918 for Coupon and CNY 0.227765 for Headlines.
 
-## File lifecycle
+For the assignment's official-standard check, `pricing_confirmation.json` also reconciles the identical token counts at CNY 2 input / CNY 8 output per million: CNY 0.293836 and CNY 0.455530, or CNY 0.749366 combined. Both tasks remain below the RMB 20 per-task cap. The reconciliation does not alter the original ledger bytes.
 
-Do not move, rename or edit live ledgers to reorganize the repository: recovery and request evidence can contain bound paths. Regenerate an inventory by reading source records; never feed it back as a ledger. This snapshot contains no credentials or raw prompts. Detailed raw accounting files remain local and are ignored by Git.
+These are development-scope records. Under the 26 November clarification, development cost does not consume the final-task budget; the course-budget field is zero. Provider invoices and platform quotas remain separate.
 
-Accounting code remains in `superagent/governance/usage_ledger.py`; its narrow review/reconciliation command is `scripts/api/reconcile_usage.py`. Training control and model selection stay in separate layers.
+## Retention rule
+
+Only billing ledgers belonging to complete 24/24 trial runs of the two final tasks are retained. The Headlines attempt that stopped at 20/24 after `[Errno 28] No space left on device` is excluded, and its partial ledger was removed. No partial or failed run is presented as a final-task ledger.
+
+Accounting code remains in `superagent/governance/usage_ledger.py`; inspection is through `scripts/api/reconcile_usage.py`. Ledger files are not edited to reorganize the repository, because recovery records may contain bound paths.

@@ -1,0 +1,52 @@
+{
+  "modality_evidence": {
+    "image_column": null,
+    "text_columns": [
+      "headline_A",
+      "headline_B"
+    ],
+    "rule": "Explicit columns, then image extensions (>90%), then text-likeness (non-numeric >90%, unique ratio >=5%, mean words >=2.5 or median length >=40)"
+  },
+  "rows": 8301,
+  "features": [
+    "headline_A",
+    "headline_B"
+  ],
+  "data_type": "text",
+  "text_columns": [
+    "headline_A",
+    "headline_B"
+  ],
+  "image_column": null,
+  "tabular_columns": [],
+  "numeric_columns": [],
+  "categorical_columns": [],
+  "datetime_columns": [],
+  "categorical_cardinality": {},
+  "text_likeness": {},
+  "class_counts": {
+    "1": 4175,
+    "0": 4126
+  },
+  "missing_fractions": {
+    "headline_A": 0.0,
+    "headline_B": 0.0
+  },
+  "metric": "accuracy",
+  "fitting_class_counts": {
+    "1": 4175,
+    "0": 4126
+  },
+  "split_risk": {
+    "exact_feature_rows_in_both_splits": 0,
+    "validation_rows": 940,
+    "interpretation": "Descriptive overlap only; repeated entities can be valid task structure. No inferred timestamps or proof of leakage.",
+    "shared_text_values": 0,
+    "unique_validation_text_values": 1844
+  },
+  "torch_available": true,
+  "minilm_available": true,
+  "text_encoder_available": true,
+  "feature_search_enabled": false,
+  "compute_profile": "gpu_large"
+}

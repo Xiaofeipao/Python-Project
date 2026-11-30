@@ -1,0 +1,18 @@
+{
+  "call_id": "a298da637a42483080cb85c761877eb1",
+  "body": {
+    "model": "DeepSeek-V4.1-Flash",
+    "stream": false,
+    "max_tokens": 4096,
+    "messages": [
+      {
+        "role": "system",
+        "content": "Return concise JSON only: choice (menu index), proposal (object), diagnosis, next_action, hypothesis, success_criterion. Use validation means/std and rejection feedback. Change ONLY feature settings OR hyperparameters of a menu seed; switching family uses another seed with empty proposal. Stay inside parameter_proposal_rules. No task identity, test data, paths, code, external tools or metric changes. Follow the supplied JSON examples; never invent results."
+      },
+      {
+        "role": "user",
+        "content": "{\"menu\": [{\"choice\": 0, \"candidate\": {\"family\": \"pairwise_semantic_mlp_blend\", \"semantic_weight\": 0.055, \"mlp_weight\": 0.3, \"C\": 1.0, \"encoder_semantic\": \"mpnet\", \"encoder_mlp\": \"bge\", \"hidden\": 384, \"epochs\": 40, \"learning_rate\": 0.0007, \"weight_decay\": 0.03, \"dropout\": 0.3, \"batch_size\": 64, \"max_length\": 256}, \"reason\": \"Compare a general pairwise_semantic_mlp_blend method for text data\"}, {\"choice\": 1, \"candidate\": {\"family\": \"logistic\", \"C\": 1.0, \"analyzer\": \"char_wb\", \"representation\": \"difference\", \"fit_intercept\": false, \"vectorizer_options\": {\"ngram_range\": [3, 6]}}, \"reason\": \"Compare a general logistic method for text data\"}, {\"choice\": 2, \"candidate\": {\"family\": \"pairwise_overlap_xgb\", \"iterations\": 800, \"depth\": 3, \"learning_rate\": 0.05, \"reg_lambda\": 10}, \"reason\": \"Compare a general pairwise_overlap_xgb method for text data\"}, {\"choice\": 3, \"candidate\": {\"family\": \"text_fasttext\", \"embedding_dim\": 128, \"hidden\": 192, \"epochs\": 25, \"learning_rate\": 0.002, \"weight_decay\": 0.01, \"batch_size\": 64, \"ngram_max\": 2, \"dropout\": 0.2, \"max_vocab\": 30000}, \"reason\": \"Compare a general text_fasttext method for text data\"}, {\"choice\": 4, \"candidate\": {\"family\": \"text_cnn\", \"embedding_dim\": 128, \"hidden\": 128, \"epochs\": 24, \"learning_rate\": 0.0015, \"weight_decay\": 0.01, \"batch_size\": 64, \"max_length\": 256, \"dropout\": 0.2}, \"reason\": \"Compare a general text_cnn method for text data\"}, {\"choice\": 5, \"candidate\": {\"family\": \"text_rnn\", \"embedding_dim\": 128, \"hidden\": 128, \"epochs\": 24, \"learning_rate\": 0.0015, \"weight_decay\": 0.01, \"batch_size\": 64, \"max_length\": 256, \"dropout\": 0.2}, \"reason\": \"Compare a general text_rnn method for text data\"}], \"last_rejected_proposal\": \"Threshold tuning is restricted to binary F1/balanced-accuracy objectives\", \"instruction\": \"Choose a listed seed with empty proposal. Return choice, proposal={}, diagnosis and next_action only.\"}"
+      }
+    ]
+  }
+}

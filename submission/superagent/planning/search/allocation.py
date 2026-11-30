@@ -40,7 +40,8 @@ def allocate_candidates(candidates, profile, history):
     costly = {'minilm_logistic', 'torch_pretrained', 'frozen_image_logistic', 'torch_ensemble',
               'image_meta_blend', 'rbf_svm', 'embedding_logistic', 'embedding_mlp',
               'text_fasttext', 'text_cnn', 'text_rnn', 'text_xgboost', 'transformer_finetune',
-              'pairwise_semantic_blend', 'pairwise_semantic_mlp_blend', 'pairwise_overlap_xgb'}
+              'pairwise_semantic_blend', 'pairwise_semantic_mlp_blend',
+              'pairwise_semantic_mlp_seed_blend', 'pairwise_overlap_xgb'}
     eligible = [c for c in candidates if not (c['family'] in costly and remaining < 60)
                 and not (c['family'] == 'rbf_svm' and rows > 20000)]
     # Preserve established general baselines before optional feature/encoder sweeps.
@@ -55,7 +56,8 @@ def allocate_candidates(candidates, profile, history):
         # sparse linear model.
         novel = {'text_fasttext', 'text_cnn', 'text_rnn', 'text_xgboost',
                  'embedding_logistic', 'embedding_mlp', 'pairwise_semantic_blend',
-                 'pairwise_semantic_mlp_blend', 'pairwise_overlap_xgb', 'catboost_cross'}
+                 'pairwise_semantic_mlp_blend', 'pairwise_semantic_mlp_seed_blend',
+                 'pairwise_overlap_xgb', 'catboost_cross'}
         novel_ready = len(history) >= 2 and family in novel
         return (0 if anchor or novel_ready else 1 if family == 'frozen_image_logistic'
                 else 2 if family in costly or c.get('feature_filter') else 1)
@@ -69,7 +71,7 @@ def allocate_candidates(candidates, profile, history):
         for row in relatives:
             elapsed = row.get('wall_seconds_including_startup', row.get('elapsed_seconds', 0))
             factor = max([1.] + [candidate.get(k, 1) / max(1, row['candidate'].get(k, 1))
-                                for k in ('iterations', 'epochs', 'gpu_seeds')])
+                                for k in ('iterations', 'epochs', 'gpu_seeds', 'mlp_seeds')])
             if candidate.get('calibration') and not row['candidate'].get('calibration'):
                 factor *= 3
             estimates.append(elapsed * factor)

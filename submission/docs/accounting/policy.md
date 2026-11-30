@@ -62,3 +62,19 @@ requires an explicit evaluation stage. --apply is rejected.
 
 Local verification uses synthetic responses and temporary ledger directories.
 It must not create calls in the retained .model_usage record set.
+
+## Pricing basis used by the final package
+
+The two complete ledgers record DeepSeek-V4.1-Flash usage under the platform's
+user-requested fixed off-peak schedule: CNY 1 per million input tokens and CNY 4
+per million output tokens, with every input at the cache-miss rate and no cache
+discount, promotion or free credit. The resulting recorded costs are CNY
+0.146918 for Coupon and CNY 0.227765 for Headlines.
+
+For the assignment's official-standard check, the same recorded token counts are
+reconciled at the 2026-10-21 official standard schedule of CNY 2 per million
+input and CNY 8 per million output. The reconciled costs are CNY 0.293836 and
+CNY 0.455530, or CNY 0.749366 combined; both per-task values are below the RMB 20
+cap. The original ledger bytes are retained; the reconciliation is a derived
+view, not a replacement charge. See `pricing_confirmation.json` and
+`../final_artifacts/billing/pricing_confirmation.json`.

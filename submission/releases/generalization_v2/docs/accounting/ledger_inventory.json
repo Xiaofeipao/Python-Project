@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-30T19:56:10.743500+08:00",
+  "retention_rule": "Retain only billing ledgers belonging to complete 24/24 trial runs of the two final tasks.",
+  "partial_records_removed": [
+    {
+      "evaluation_id": "latest24_20261130_162740-headlines",
+      "status": "failed",
+      "partial": true,
+      "completed_trials": 20,
+      "reason": "[Errno 28] No space left on device",
+      "ledger_retained": false
+    }
+  ],
+  "ledgers": [
+    {
+      "task": "Coupon",
+      "evaluation_id": "latest24_20261130_162740-coupon",
+      "scope": "development",
+      "trials": 24,
+      "complete_24_trial_run": true,
+      "call_count": 22,
+      "actual_recorded_cost_rmb": 0.146918,
+      "within_budget": true,
+      "sha256": "33987a3f3f22a75408dc08138b5939976d6e7083e9eb95d6503bf14d591784e0",
+      "package_path": "final_artifacts/billing/coupon_24trial_ledger.json"
+    },
+    {
+      "task": "Headlines",
+      "evaluation_id": "headlines24clean_20261130_183148-headlines",
+      "scope": "development",
+      "trials": 24,
+      "complete_24_trial_run": true,
+      "call_count": 22,
+      "actual_recorded_cost_rmb": 0.227765,
+      "within_budget": true,
+      "sha256": "36cb676a7dd4bb447454206a31924b4e086064f6323b7de305a9b2d9b64d413c",
+      "package_path": "final_artifacts/billing/headlines_24trial_ledger.json"
+    }
+  ],
+  "totals": {
+    "ledger_count": 2,
+    "all_complete_24_trial_runs": true,
+    "call_count": 44,
+    "actual_recorded_cost_rmb": 0.374683,
+    "all_within_rmb20": true
+  }
+}

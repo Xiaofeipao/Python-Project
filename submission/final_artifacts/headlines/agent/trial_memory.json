@@ -1,0 +1,387 @@
+{
+  "trial_memory": {
+    "116e58d442f7665f40c8b948257af77ecfe25025cdd431dfdff4ae5185f0211a": {
+      "family": "dummy"
+    },
+    "87ee7086b0249a2b58c525db1d74c5a2da149d9a01cd7dd123218ee1a5a13b06": {
+      "family": "pairwise_overlap",
+      "C": 1.0,
+      "fit_intercept": true,
+      "vectorizer_options": {
+        "ngram_range": [
+          3,
+          6
+        ]
+      }
+    },
+    "015f8fb67b5df71d7f4ecbbdbd8432db825b41f80357cb4bd40a7fc14a5f6db6": {
+      "family": "pairwise_overlap_xgb",
+      "iterations": 1200,
+      "depth": 3,
+      "learning_rate": 0.03,
+      "reg_lambda": 20.0
+    },
+    "6bd95d0f9623e93b58ad4339dd39cc4c5b101156c9e596286578fbfeef80b91e": {
+      "family": "logistic",
+      "C": 0.5,
+      "analyzer": "char_wb",
+      "representation": "difference",
+      "fit_intercept": false,
+      "vectorizer_options": {
+        "ngram_range": [
+          3,
+          6
+        ]
+      }
+    },
+    "56368c1f1a1d4514fe62c91fe545cd4c97a6ae8da7d9967c52ed78c4dc331d41": {
+      "family": "pairwise_semantic_mlp_seed_blend",
+      "semantic_weight": 0.15,
+      "mlp_weight": 0.35,
+      "C": 1.0,
+      "encoder_semantic": "mpnet",
+      "encoder_mlp": "bge",
+      "hidden": 384,
+      "epochs": 40,
+      "learning_rate": 0.0007,
+      "weight_decay": 0.02,
+      "dropout": 0.25,
+      "batch_size": 64,
+      "max_length": 256,
+      "mlp_seeds": 3,
+      "swap_tta": true,
+      "decision_threshold": 0.49
+    },
+    "195bf9922fb0100b83a60461857cfc2692f7873cd8f4f6d2f21cb7413a79061f": {
+      "family": "pairwise_semantic_mlp_blend",
+      "semantic_weight": 0.15,
+      "mlp_weight": 0.35,
+      "C": 1.0,
+      "encoder_semantic": "mpnet",
+      "encoder_mlp": "bge",
+      "hidden": 384,
+      "epochs": 40,
+      "learning_rate": 0.0007,
+      "weight_decay": 0.02,
+      "dropout": 0.25,
+      "batch_size": 64,
+      "max_length": 256
+    },
+    "e13f9f2a886474e40be6e8afbf8950f4b288547d190b3b2a37bf04f790bd3356": {
+      "family": "pairwise_semantic_blend",
+      "semantic_weight": 0.1,
+      "C": 1.0,
+      "encoder": "mpnet",
+      "batch_size": 64,
+      "max_length": 256
+    },
+    "40c9b2eb701c8968740ab8247e8320f0fb7cd2cb1a82a8a85972d86acd9bfc5a": {
+      "family": "embedding_mlp",
+      "encoder": "mpnet",
+      "hidden": 384,
+      "epochs": 40,
+      "learning_rate": 0.0007,
+      "weight_decay": 0.02,
+      "dropout": 0.25,
+      "batch_size": 64,
+      "max_length": 256
+    },
+    "62e4f7066d5a70cd0b33b3ad91f80ea6c21139cdbefdbcd2bcae92ddeb1e04b2": {
+      "family": "pairwise_semantic_mlp_blend",
+      "semantic_weight": 0.15,
+      "mlp_weight": 0.35,
+      "C": 1.0,
+      "encoder_semantic": "mpnet",
+      "encoder_mlp": "bge",
+      "hidden": 384,
+      "epochs": 40,
+      "learning_rate": 0.0007,
+      "weight_decay": 0.02,
+      "dropout": 0.25,
+      "batch_size": 64,
+      "max_length": 256,
+      "decision_threshold": 0.475
+    },
+    "6c74598e08744aa38d45f87892505695dbb0c765ebdffe717d8ea18bccc267e6": {
+      "family": "pairwise_semantic_mlp_blend",
+      "semantic_weight": 0.055,
+      "mlp_weight": 0.35,
+      "C": 1.0,
+      "encoder_semantic": "mpnet",
+      "encoder_mlp": "bge",
+      "hidden": 384,
+      "epochs": 40,
+      "learning_rate": 0.0007,
+      "weight_decay": 0.03,
+      "dropout": 0.3,
+      "batch_size": 64,
+      "max_length": 256
+    },
+    "4c8c03ff6c9da222a02b7e13463ab6fa841d26ddebe5d179af28b529c44ae11f": {
+      "family": "pairwise_semantic_mlp_blend",
+      "semantic_weight": 0.055,
+      "mlp_weight": 0.35,
+      "C": 1.0,
+      "encoder_semantic": "mpnet",
+      "encoder_mlp": "bge",
+      "hidden": 384,
+      "epochs": 40,
+      "learning_rate": 0.0007,
+      "weight_decay": 0.03,
+      "dropout": 0.3,
+      "batch_size": 64,
+      "max_length": 256,
+      "decision_threshold": 0.475
+    },
+    "09ff2ea461f738725f343f2a8058ffabc8259e984ef9ab078d07fb8bb668e7c0": {
+      "family": "pairwise_semantic_mlp_blend",
+      "semantic_weight": 0.055,
+      "mlp_weight": 0.3,
+      "C": 1.0,
+      "encoder_semantic": "mpnet",
+      "encoder_mlp": "bge",
+      "hidden": 384,
+      "epochs": 40,
+      "learning_rate": 0.0007,
+      "weight_decay": 0.03,
+      "dropout": 0.3,
+      "batch_size": 64,
+      "max_length": 256
+    },
+    "7a32148c5b30051c64001e25c7b7e4ceeaa6e9f6da396f80cc3d53e1df8c8a61": {
+      "family": "text_cnn",
+      "embedding_dim": 128,
+      "hidden": 128,
+      "epochs": 24,
+      "learning_rate": 0.0015,
+      "weight_decay": 0.01,
+      "batch_size": 64,
+      "max_length": 256,
+      "dropout": 0.2
+    },
+    "7bdff92147680f15a03490a76190ff6a6116870d88fe44c2889ce9c68ea17ddf": {
+      "family": "logistic",
+      "C": 1.0,
+      "analyzer": "char_wb",
+      "representation": "difference",
+      "fit_intercept": false,
+      "vectorizer_options": {
+        "ngram_range": [
+          3,
+          6
+        ]
+      }
+    },
+    "f204a1800f33b69b93297ec4ad6941f3cf6fbd725ff9e0c4b7ecf3b2f76300c7": {
+      "family": "embedding_logistic",
+      "encoder": "mpnet",
+      "C": 1.0,
+      "batch_size": 64,
+      "max_length": 256
+    },
+    "5e3d7fce1ee2a4faadf9447e8e5e5c48d9a4f9b60ff1ec71d4156a03ea4f1d40": {
+      "family": "text_xgboost",
+      "iterations": 1600,
+      "depth": 4,
+      "learning_rate": 0.025,
+      "reg_lambda": 20,
+      "analyzer": "combined",
+      "representation": "separate",
+      "svd_components": 256
+    },
+    "216253ba0902d1ef6e3222fc94795573baa1e37e0ec6633fa998f59f495a513f": {
+      "family": "embedding_logistic",
+      "encoder": "mpnet",
+      "C": 0.3,
+      "batch_size": 64,
+      "max_length": 256
+    },
+    "3b985a33934881549f213df82881ee6d655f87900540d77e1e6b9ff3aa956c35": {
+      "family": "embedding_logistic",
+      "encoder": "bge",
+      "C": 1.0,
+      "batch_size": 64,
+      "max_length": 256
+    },
+    "21ce68a6efda8e833ee90b2b5b225d9135bfc7a166e8eed3728cf751a371d65b": {
+      "family": "embedding_mlp",
+      "encoder": "bge",
+      "hidden": 384,
+      "epochs": 40,
+      "learning_rate": 0.0007,
+      "weight_decay": 0.02,
+      "dropout": 0.25,
+      "batch_size": 64,
+      "max_length": 256
+    },
+    "0adefec9610c1f9e8cc702243e7038a69a1425502d780d3513916830ea20d173": {
+      "family": "embedding_mlp",
+      "encoder": "mpnet",
+      "hidden": 256,
+      "epochs": 30,
+      "learning_rate": 0.001,
+      "weight_decay": 0.01,
+      "dropout": 0.2,
+      "batch_size": 64,
+      "max_length": 256
+    },
+    "7315b8f937200598b7f94b3069996c9e2bb1817d79e333898e1e1ac959fddca3": {
+      "family": "logistic",
+      "C": 0.3,
+      "analyzer": "char_wb",
+      "representation": "difference",
+      "fit_intercept": false,
+      "vectorizer_options": {
+        "ngram_range": [
+          3,
+          6
+        ]
+      },
+      "pairwise_word_features": true
+    },
+    "c3d33575551805a2707d16483728689852989699daed3c409f08a7e2f7b7f453": {
+      "family": "pairwise_overlap_xgb",
+      "iterations": 800,
+      "depth": 3,
+      "learning_rate": 0.05,
+      "reg_lambda": 10
+    },
+    "38fa775e7e821f761d8126e6a3ed2d6be83e2efaa889dc3fd20aa817c800b828": {
+      "family": "text_blend",
+      "linear_weight": 0.5,
+      "C": 0.1
+    },
+    "4f3abff119f1559f99ea9bffcdccac2113f00034e55c10ae8be54ae0fdfdfea0": {
+      "family": "text_fasttext",
+      "embedding_dim": 128,
+      "hidden": 192,
+      "epochs": 25,
+      "learning_rate": 0.002,
+      "weight_decay": 0.01,
+      "batch_size": 64,
+      "ngram_max": 2,
+      "dropout": 0.2,
+      "max_vocab": 30000
+    }
+  },
+  "families": {
+    "dummy": {
+      "failures": 0,
+      "seconds": 6.437000000005355,
+      "successes": 1,
+      "best_utility": 0.5117021276595745,
+      "mean_utility": 0.5117021276595745,
+      "std": 0.0,
+      "retired": false
+    },
+    "pairwise_overlap": {
+      "failures": 0,
+      "seconds": 15.639999999999418,
+      "successes": 1,
+      "best_utility": 0.7031914893617022,
+      "mean_utility": 0.7031914893617022,
+      "std": 0.0,
+      "retired": false
+    },
+    "pairwise_overlap_xgb": {
+      "failures": 0,
+      "seconds": 88.46899999999732,
+      "successes": 2,
+      "best_utility": 0.6712765957446809,
+      "mean_utility": 0.6686170212765958,
+      "std": 0.002659574468085124,
+      "retired": false
+    },
+    "logistic": {
+      "failures": 0,
+      "seconds": 32.01599999998871,
+      "successes": 3,
+      "best_utility": 0.6999999999999998,
+      "mean_utility": 0.6932624113475176,
+      "std": 0.0047839494905077395,
+      "retired": true
+    },
+    "pairwise_semantic_mlp_seed_blend": {
+      "failures": 0,
+      "seconds": 313.3899999999994,
+      "successes": 1,
+      "best_utility": 0.7507092198581561,
+      "mean_utility": 0.7507092198581561,
+      "std": 0.0,
+      "retired": false
+    },
+    "pairwise_semantic_mlp_blend": {
+      "failures": 0,
+      "seconds": 474.73300000000745,
+      "successes": 5,
+      "best_utility": 0.7492907801418439,
+      "mean_utility": 0.7435460992907801,
+      "std": 0.0038087153424390297,
+      "retired": false
+    },
+    "pairwise_semantic_blend": {
+      "failures": 0,
+      "seconds": 23.078000000008615,
+      "successes": 1,
+      "best_utility": 0.7127659574468085,
+      "mean_utility": 0.7127659574468085,
+      "std": 0.0,
+      "retired": false
+    },
+    "embedding_mlp": {
+      "failures": 0,
+      "seconds": 157.0789999999979,
+      "successes": 3,
+      "best_utility": 0.7159574468085106,
+      "mean_utility": 0.7034278959810875,
+      "std": 0.00941480271949877,
+      "retired": true
+    },
+    "text_cnn": {
+      "failures": 0,
+      "seconds": 101.375,
+      "successes": 1,
+      "best_utility": 0.5063829787234043,
+      "mean_utility": 0.5063829787234043,
+      "std": 0.0,
+      "retired": false
+    },
+    "embedding_logistic": {
+      "failures": 0,
+      "seconds": 228.20500000000175,
+      "successes": 3,
+      "best_utility": 0.6840425531914893,
+      "mean_utility": 0.675531914893617,
+      "std": 0.006080293687759674,
+      "retired": true
+    },
+    "text_xgboost": {
+      "failures": 0,
+      "seconds": 40.34299999999348,
+      "successes": 1,
+      "best_utility": 0.6287234042553191,
+      "mean_utility": 0.6287234042553191,
+      "std": 0.0,
+      "retired": false
+    },
+    "text_blend": {
+      "failures": 0,
+      "seconds": 212.0,
+      "successes": 1,
+      "best_utility": 0.6840425531914893,
+      "mean_utility": 0.6840425531914893,
+      "std": 0.0,
+      "retired": false
+    },
+    "text_fasttext": {
+      "failures": 0,
+      "seconds": 54.5,
+      "successes": 1,
+      "best_utility": 0.5095744680851064,
+      "mean_utility": 0.5095744680851064,
+      "std": 0.0,
+      "retired": false
+    }
+  },
+  "completed_trials": 24
+}
