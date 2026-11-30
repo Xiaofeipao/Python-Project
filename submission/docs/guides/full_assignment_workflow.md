@@ -1,3 +1,9 @@
+# Formal Workflow
+
+The active bundle is `releases/generalization_v2/`. Keep existing bundles immutable;
+use a new output directory for any subsequent freeze. Rerun both released tasks
+under the active frozen source before claiming a single-version final submission.
+
 # Formal Evaluation Workflow
 
 ## 1. Prepare inputs
@@ -7,8 +13,8 @@ Use the announced train/validation/test partitions, target, modality columns, me
 ## 2. Freeze source and policy
 
 ```bash
-python main.py freeze --policy configs/final_policy.json --output releases/final
-python releases/final/main.py verify-freeze --manifest releases/final/frozen_manifest.json
+python main.py freeze --policy configs/final_policy.json --output releases/new_final_version
+python releases/generalization_v2/main.py verify-freeze --manifest releases/generalization_v2/frozen_manifest.json
 ```
 
 The output must be new. Formal execution uses this frozen entry point. Do not modify frozen source, policy or examples. Keep task inputs outside the bundle.
@@ -19,7 +25,7 @@ Complete configs/released.example.json with real paths, metric, unique evaluatio
 
 ```powershell
 $env:SUPERAGENT_USAGE_ROOT = Join-Path (Get-Location) '.model_usage'
-python releases/final/main.py train --config configs/released.example.json --output runs/released_task_new
+python releases/generalization_v2/main.py train --config configs/released.example.json --output runs/released_task_new
 ```
 
 Replace placeholders first. The agent compares candidates and refits automatically. Configured test_csv is predicted only after selection. Evaluate separately when test labels are officially available; never feed final scores back into search.
@@ -29,7 +35,7 @@ Replace placeholders first. The agent compares candidates and refits automatical
 After the official release, configure configs/unseen.example.json with the timezone-aware unseen_released_at timestamp:
 
 ```bash
-python releases/final/main.py train --config configs/unseen.example.json --output runs/unseen_task_new
+python releases/generalization_v2/main.py train --config configs/unseen.example.json --output runs/unseen_task_new
 ```
 
 The 24-hour window starts at official release, not process launch or restart. Use the submitted frozen system without manual tuning, trial scheduling or final-model selection. Submit predictions and logs before the deadline; no additional unseen report is required under the supplied assignment.

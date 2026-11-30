@@ -31,7 +31,7 @@ This package reports two complete runs from the same source revision: Coupon rea
 \section{Introduction}
 A general algorithm-development system must adapt its approach to unfamiliar data rather than execute a manually chosen classifier. Categorical records, ordered text pairs and images have different useful representations, while class imbalance, dataset size and available hardware affect which experiments are practical. The course project asks for autonomous task analysis, experimentation, feedback-driven refinement and final model selection.
 
-Our system organizes these steps in a shared execution loop. It combines a reusable multimodal candidate interface, bounded language-model planning grounded in observed validation feedback, and an auditable runtime that separates search from final evaluation. This report documents the implementation and the two completed empirical runs that produced the submitted models.
+Our system organizes these steps in a shared execution loop. It combines a reusable multimodal candidate interface, bounded language-model planning grounded in observed validation feedback, and an auditable runtime that separates search from final evaluation. This report distinguishes the updated implementation from the two retained empirical runs of the preceding version.
 
 \section{System Scope and Final Artifact Status}
 \paragraph{Updated search and evidence boundary.}
@@ -102,6 +102,9 @@ Binary F1/balanced-accuracy tasks can compare fixed thresholds on validation. Fo
 \begin{equation}\widehat y(x)=\begin{cases}y_+,&p(x)\geq t,\\ y_-,&p(x)<t.\end{cases}\end{equation}
 The selected $t$ stays fixed during final refitting and test prediction. Probability objectives can compare sigmoid calibration. The complete pipeline is fitted inside calibration folds, including preprocessing. Insufficient fitting-class counts exclude unsupported calibration procedures.
 
+
+\subsection{Seed refinement in the updated search}
+Ordinary two-text-column binary candidates can average three MLP seeds without assuming that reversing column order reverses the label. If that family reaches feedback-guided refinement, three- and five-seed variants can be compared using internal validation. Runtime estimates scale with seed count and can exclude a larger ensemble when the remaining allocation is insufficient. This changes the search space, not the number of trials guaranteed to finish. Repeated-seed validation measures training variability on the same split; it is not an estimate of uncertainty across unseen datasets. No new task accuracy is claimed for this update.
 \section{Execution and Reliability}
 \subsection{Validation and final selection}
 Each candidate is trained in an isolated worker with bounded threads and timeout. Optional seed repeats produce validation means and descriptive standard deviations on the same split; small-validation heuristics can enable extra repeats. The controller uses the correct objective direction:
@@ -131,11 +134,11 @@ For each task, the runtime ranked successful trials by validation accuracy, sele
 
 This within-run separation does not erase earlier development exposure to the released benchmark. The reported test values are released-test estimates from models whose final choice was made on validation; they are not results on a never-before-seen task.
 
-\section{Results}
+\section{Retained Results from the Preceding Version}
 Both tasks completed all 24 trials, with 24 successful trial records and a successful final refit. Table~\ref{tab:results} reports the selected candidate and the final model's validation and test accuracy. The predictions reproduce the evaluation scores exactly.
 
 \begin{table}[ht]\centering
-\caption{Final results from the two complete 24-trial runs. Test correct counts are recomputed from the packaged predictions and labels.}\label{tab:results}
+\caption{Retained results from two complete runs of the preceding source version. Test correct counts are recomputed from the packaged predictions and labels.}\label{tab:results}
 \begin{tabular}{lcccc}\toprule
 Task & Validation & Test & Test correct/total & Trials\\\midrule
 Coupon & 0.758785 & 0.791486 & 2008/2537 & 24/24\\

@@ -1,5 +1,21 @@
 # Final Experiment Log (30 November 2026)
 
+## Current source and retained results
+
+The active source is frozen at `releases/generalization_v2/`. It adds optional
+3/5-seed refinement, seed-aware cost estimates, and ordinary seed-blend candidates
+with swap TTA disabled. More seeds can reduce training randomness; they do not
+prove better unseen accuracy and do not replace independent validation.
+
+The packaged task models, scores, trials and billing records belong to the
+preceding runtime `419067ab544c5c9467985ca9bd531dcfc33f00bd5e264af15bdb2d903dc5bb24`.
+They remain unmodified evidence for that version. Neither task has been rerun
+with the updated source. Matching autonomous reruns of both tasks are required
+before claiming the results correspond to the active frozen source. The old
+bundle `releases/final/` is retained only for historical reproduction.
+
+
+
 This log records the two completed 24-trial runs used by the submitted final models. Both runs use the same runtime fingerprint `419067ab544c5c9467985ca9bd531dcfc33f00bd5e264af15bdb2d903dc5bb24`. Earlier development records remain in `experiment_log_history.md`; they are not the source of the final scores.
 
 ## Coupon — complete 24/24

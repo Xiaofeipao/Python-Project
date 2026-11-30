@@ -1,6 +1,22 @@
 # Requirements and Submission Status
 
-This checkout is frozen at `releases/final/` and includes final artifacts for
+## Current source and retained results
+
+The active source is frozen at `releases/generalization_v2/`. It adds optional
+3/5-seed refinement, seed-aware cost estimates, and ordinary seed-blend candidates
+with swap TTA disabled. More seeds can reduce training randomness; they do not
+prove better unseen accuracy and do not replace independent validation.
+
+The packaged task models, scores, trials and billing records belong to the
+preceding runtime `419067ab544c5c9467985ca9bd531dcfc33f00bd5e264af15bdb2d903dc5bb24`.
+They remain unmodified evidence for that version. Neither task has been rerun
+with the updated source. Matching autonomous reruns of both tasks are required
+before claiming the results correspond to the active frozen source. The old
+bundle `releases/final/` is retained only for historical reproduction.
+
+
+
+The preceding evaluation checkout was frozen at `releases/final/` and includes final artifacts for
 Coupon and Headlines. This document maps the local assignment requirements to
 implementation and supplied evidence. Technical artifact checks pass; formal
 submission eligibility still requires manual review of the development-stage
@@ -62,7 +78,7 @@ window remains supported, but no unseen evaluation has been performed here.
   ledger was removed. The platform ledger and official-standard reconciliation are
   in `../accounting/pricing_confirmation.json`.
 - The report has been rebuilt from the actual results.
-- The source bundle is frozen under `../../releases/final/`; package hashes are in
+- The preceding evaluation bundle is retained under `../../releases/final/`; package hashes are in
   `../../FINAL_FREEZE.json`.
 - The AI tool usage statement is in `../../AI_USAGE.md`.
 
@@ -99,8 +115,8 @@ above. The Headlines preset threshold of 0.49 is compared on validation only.
 Coupon and Headlines use input characteristics and the declared objective, not
 dataset identity, to expose candidate families.
 
-The two source snapshots, the submission root and both test evaluations resolve
-to the same fingerprint. The packaged models and predictions match their
+The two experiment source snapshots and both test evaluations resolve
+to the preceding evaluation fingerprint. The updated submission root differs. The packaged models and predictions match their
 evaluation hashes and row counts. No partial run is used as a final result.
 
 Verification: the full offline synthetic suite previously ran 106 tests, with 105

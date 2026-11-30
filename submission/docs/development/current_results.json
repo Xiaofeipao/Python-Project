@@ -60,5 +60,9 @@
     "partial_records_retained": false,
     "total_actual_recorded_cost_rmb": 0.374683,
     "total_standard_rate_cost_rmb": 0.749366
-  }
+  },
+  "current_frozen_runtime_sha256": "57487ede3e8d83583a060615499cff36d5483106dff3236e80201759cd560d0e",
+  "artifacts_match_current_runtime": false,
+  "current_frozen_manifest": "releases/generalization_v2/frozen_manifest.json",
+  "evaluation_status": "Retained results from the previous runtime; matching updated-source reruns required"
 }

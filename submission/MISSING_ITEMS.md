@@ -1,53 +1,26 @@
-# Submission Completeness Checklist
+# Remaining Submission Items
 
-## Updated search version
+## Current source and retained results
 
-The current source adds optional 3-versus-5 seed refinement, seed-aware time
-allocation, and ordinary seed-blend candidates with swap TTA disabled. These
-changes have synthetic tests, not new released-task evaluations. The retained
-models and scores come from runtime `419067ab544c5c9467985ca9bd531dcfc33f00bd5e264af15bdb2d903dc5bb24`.
-They must not be attributed to the updated frozen runtime. New complete runs of
-both tasks are needed to claim same-version results for this updated source.
-The previous bundle remains at `releases/final/`; the updated bundle is at
-`releases/generalization_v2/`. No original experiment or billing record is rewritten.
+The active source is frozen at `releases/generalization_v2/`. It adds optional
+3/5-seed refinement, seed-aware cost estimates, and ordinary seed-blend candidates
+with swap TTA disabled. More seeds can reduce training randomness; they do not
+prove better unseen accuracy and do not replace independent validation.
 
+The packaged task models, scores, trials and billing records belong to the
+preceding runtime `419067ab544c5c9467985ca9bd531dcfc33f00bd5e264af15bdb2d903dc5bb24`.
+They remain unmodified evidence for that version. Neither task has been rerun
+with the updated source. Matching autonomous reruns of both tasks are required
+before claiming the results correspond to the active frozen source. The old
+bundle `releases/final/` is retained only for historical reproduction.
 
-The requested final evidence has been supplied. The remaining caveat is the development-stage formal flag, not a missing model or result.
+1. Run both released tasks autonomously using the updated frozen source and one shared policy.
+2. Preserve the resulting fitted preprocessing/models, predictions, evaluation,
+   trials, decisions, environment/source/data records and actual usage ledgers.
+3. Replace the report's retained results only after those matching runs complete.
+4. Review development-stage eligibility flags and model/pricing evidence.
+5. Complete any required student-identification fields separately.
 
-## Supplied
-
-- [x] Two final fitted models from one runtime fingerprint: Coupon and Headlines.
-- [x] Ordered final test predictions and test evaluations matching those models.
-- [x] Complete 24/24-trial logs for both tasks: candidate trials, planner events, trial memory, checkpoints, model calls and usage.
-- [x] Environment, hardware, source snapshot and resource records.
-- [x] Two complete 24-trial billing ledgers; failed 20-trial Headlines ledger excluded.
-- [x] Pricing inventory and official-standard reconciliation.
-- [x] Updated report with actual validation/test accuracy and experiment outcomes.
-- [x] Artifact-level eligibility checks and a verified frozen source bundle.
-- [x] Package-level freeze record in `FINAL_FREEZE.json`; full file hashes in `PACKAGE_MANIFEST.json`.
-
-## Results
-
-| Task | Validation | Test | Correct / total | Trials |
-|---|---:|---:|---:|---:|
-| Coupon | 0.758785 | 0.791486 | 2008 / 2537 | 24/24 |
-| Headlines | 0.750709 | 0.752785 | 2433 / 3232 | 24/24 |
-
-## Remaining manual-review item
-
-The runtime summaries retain `formal_runtime_checks_passed=false`, `eligible_for_formal_submission=false` and `submission_review_required=true` because both runs used `evaluation_stage=development`. This package claims technical qualification, not formal eligibility. A reviewer must accept the development-stage runs or request a separate formal-stage release evaluation.
-
-Historical released-test exposure is disclosed in the report and experiment log. The test scores are released-test estimates; they are not an untouched unseen-task result.
-
-## Where to look
-
-- `final_artifacts/FINAL_RESULTS.json`
-- `final_artifacts/MODEL_ELIGIBILITY.json`
-- `final_artifacts/billing/ledger_inventory.json`
-- `final_artifacts/billing/pricing_confirmation.json`
-- `docs/development/final_results.md`
-- `docs/development/experiment_log.md`
-- `report.pdf`
-- `releases/final/frozen_manifest.json`
-- `FINAL_FREEZE.json`
-- `PACKAGE_MANIFEST.json`
+The existing models and records are present locally; their source version is the
+outstanding issue. The large model binaries are not included in ordinary Git
+pushes. Confirm the actual delivered package contains those files.

@@ -16,7 +16,7 @@ This folder contains the source, final models, predictions, execution records an
 
 `419067ab544c5c9467985ca9bd531dcfc33f00bd5e264af15bdb2d903dc5bb24`
 
-## Final results
+## Retained results from the preceding runtime
 
 | Task | Trials | Validation accuracy | Test accuracy | Correct / total |
 |---|---:|---:|---:|---:|
@@ -34,7 +34,7 @@ Selections were made on validation; final test scores were not passed back to se
 - `docs/development/`: final results, experiment log and current-result pointer.
 - `docs/accounting/`: ledger inventory, pricing confirmation and course-budget policy.
 - `report.pdf` and `report_latex/report.tex`: updated report with actual accuracies and experiment outcomes.
-- `releases/final/`: frozen source bundle with `frozen_manifest.json` and `frozen_policy.json`.
+- `releases/generalization_v2/`: active frozen source bundle with `frozen_manifest.json` and `frozen_policy.json`.
 - `FINAL_FREEZE.json`: package-level freeze record with final model/prediction/ledger/report hashes and qualification flags.
 - `PACKAGE_MANIFEST.json`: full file inventory with byte counts and SHA256 values.
 - `AI_USAGE.md`: AI tool usage statement.
@@ -62,10 +62,10 @@ The runtime summaries still report `formal_runtime_checks_passed=false`, `eligib
 
 ## Frozen source
 
-`releases/final/` was produced from this folder after the source, configuration, tests and documentation were finalized. Verify it with:
+The active source bundle was generated after the seed-search update. Verify it with:
 
 ```powershell
-python main.py verify-freeze --manifest releases/final/frozen_manifest.json
+python main.py verify-freeze --manifest releases/generalization_v2/frozen_manifest.json
 ```
 
 The frozen bundle excludes task data and fitted models; their SHA256 values are in `FINAL_FREEZE.json`.

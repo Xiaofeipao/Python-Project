@@ -1,5 +1,21 @@
 # Final Results Summary
 
+## Current source and retained results
+
+The active source is frozen at `releases/generalization_v2/`. It adds optional
+3/5-seed refinement, seed-aware cost estimates, and ordinary seed-blend candidates
+with swap TTA disabled. More seeds can reduce training randomness; they do not
+prove better unseen accuracy and do not replace independent validation.
+
+The packaged task models, scores, trials and billing records belong to the
+preceding runtime `419067ab544c5c9467985ca9bd531dcfc33f00bd5e264af15bdb2d903dc5bb24`.
+They remain unmodified evidence for that version. Neither task has been rerun
+with the updated source. Matching autonomous reruns of both tasks are required
+before claiming the results correspond to the active frozen source. The old
+bundle `releases/final/` is retained only for historical reproduction.
+
+
+
 Both final models come from the same runtime fingerprint `419067ab544c5c9467985ca9bd531dcfc33f00bd5e264af15bdb2d903dc5bb24`.
 
 | Task | Selected trial | Candidate family | Validation accuracy | Test accuracy | Correct / total | Trials |
