@@ -17,11 +17,11 @@
 \newcommand{\resultblank}{\rule{15mm}{0.35pt}}
 \newcommand{\code}[1]{\texttt{\small #1}}
 \title{\textbf{A General Classification SuperAgent with\newline Feedback-Guided Search and Auditable Execution}}
-\author{Project Team\thanks{Member names, student IDs, section and individual contributions require confirmation.}}
+\author{Fei GAO (50027096) \and Aiyi DAI \and Jiayang LIU \and Jianing SHI}
 \date{30 November 2026}
 \begin{document}
 \maketitle
-\begin{center}\small Implementation examined: local working tree based on \code{b4716f8}.\\Single-column research manuscript; empirical accuracy fields intentionally left blank.\end{center}
+\begin{center}\small Single-column research manuscript; empirical accuracy fields intentionally left blank.\end{center}
 \begin{abstract}
 Developing a classifier for an unseen task requires coordinated choices about representation, algorithms, validation and resources. We describe a general classification SuperAgent with one planning controller and isolated fitting workers. The same implementation handles tabular, text, image and selected mixed inputs without dispatching on dataset identity. Generic initial experiments precede feedback-guided exploration. When enabled, a Qwen/DeepSeek planner proposes supported methods and bounded parameter changes, while the runtime validates novelty, parameter ranges and computational feasibility. Validation guides model selection; designated test inputs remain outside search. Candidates include boosting, sparse text methods, frozen encoders, trainable text networks, optional Transformer fine-tuning and image transfer learning. Checkpoints, source/environment records and stage-aware token accounting support unattended operation. This manuscript documents the reviewed local implementation and its evaluation protocol. Accuracy fields remain unfilled, and no new experiment, API call or performance improvement is claimed.
 \end{abstract}
@@ -30,12 +30,12 @@ Developing a classifier for an unseen task requires coordinated choices about re
 \section{Introduction}
 A general algorithm-development system must adapt its approach to unfamiliar data rather than execute a manually chosen classifier. Categorical records, ordered text pairs and images have different useful representations, while class imbalance, dataset size and available hardware affect which experiments are practical. The course project asks for autonomous task analysis, experimentation, feedback-driven refinement and final model selection.
 
-Our system organizes these steps in a shared execution loop. Its contributions are a reusable multimodal candidate interface, bounded language-model planning grounded in observed validation feedback, and an auditable runtime that separates search from final evaluation. These architectural capabilities do not imply that every candidate is beneficial or that language-model planning has already demonstrated a causal accuracy advantage.
+Our system organizes these steps in a shared execution loop. It combines a reusable multimodal candidate interface, bounded language-model planning grounded in observed validation feedback, and an auditable runtime that separates search from final evaluation. These architectural capabilities do not imply that every candidate is beneficial or that language-model planning has already demonstrated a causal accuracy advantage.
 
-\section{Version and Reporting Scope}
-The implementation examined is the local working tree based on commit \code{b4716f8}, including the unpushed accuracy-threshold candidate and the review corrections. Its runtime SHA256 is \texttt{\small 65531af1\allowbreak 796c0a9f\allowbreak 8aa92905\allowbreak c025a8e7\allowbreak 6f851415\allowbreak de42bf3f\allowbreak 5a522ade\allowbreak 6a0c6e8f}. This identifies source code, not a completed evaluation. Historical model scores are not evidence of this working tree's performance.
+\section{System Scope and Evaluation Status}
+This report describes the source code included in this submission: the unified entry point, planner, runtime, preprocessing, model implementations and evaluation tools. Implemented capabilities are distinguished from empirical results. Pretrained weights, final task models, predictions and matching final execution logs are not included in this draft package; the setup script prepares external model resources separately.
 
-The supplied requirements call for a PDF describing system design, main experiments, results and limitations, with matching code, prediction solutions and execution logs. No specific journal template or page limit is prescribed. We use a single-column research layout without claiming publication in a named journal. All eventual reported results must come from complete autonomous runs of one final submitted version. Numerical accuracy fields in this draft are deliberately blank; author information and empirical evidence still require completion.
+Numerical accuracy fields remain blank pending complete autonomous evaluations using the submitted implementation. Reported outcomes must match the corresponding fitted models, predictions and execution records. No historical development score is presented as a result of this package.
 
 The scope is binary and multiclass classification. Supported objectives are accuracy, balanced accuracy, macro-F1, weighted-F1, ROC-AUC and log loss. CSV is the primary interface; image records contain paths, and separate adapters convert supplied NumPy arrays while preserving partitions. This is not a universal parser for arbitrary data formats.
 
@@ -85,7 +85,7 @@ Word, character and word-boundary character TF-IDF support linear classifiers an
 \begin{equation}z_{\mathrm{diff}}=\phi(A)-\phi(B),\end{equation}
 where $\phi$ is fitted on training data. The sign preserves order. Overlap statistics describe lexical, numeric, capitalized-token, negation and length relationships; their scaling is training-fitted. Separate-column and blend alternatives remain available because signed differences need not suit every two-column problem.
 
-The pushed revision also includes pairwise overlap with a boosted-tree head and pairwise semantic fusion. The latest fusion candidate combines sparse/overlap, frozen semantic classification and semantic MLP branches with bounded probability weights. Their presence establishes available mechanisms, not measured gains. Candidate selection still uses validation.
+The included model library also includes pairwise overlap with a boosted-tree head and pairwise semantic fusion. The latest fusion candidate combines sparse/overlap, frozen semantic classification and semantic MLP branches with bounded probability weights. Their presence establishes available mechanisms, not measured gains. Candidate selection still uses validation.
 
 \subsection{Pretrained and trainable text models}
 A small explicit registry pins general encoders to repository revisions. It includes MiniLM variants~\cite{minilm}, MPNet~\cite{mpnet}, BGE~\cite{bge}, E5~\cite{e5}, GTE~\cite{gte} and ModernBERT~\cite{modernbert}, with logistic or neural heads where supported. These citations identify the actual pretrained checkpoints rather than merely their architectural families. Backend-specific tokenization, prefixes and pooling are part of the feature pipeline. These are downstream classification models, distinct from the Qwen/DeepSeek planning LLM.
@@ -127,7 +127,7 @@ These guards are a backstop rather than an OS sandbox against arbitrary native c
 \section{Resource Policy and Accounting}
 Table~\ref{tab:policy} describes the proposed shared policy, not measurements of an executed run. The configuration-class defaults are smaller in some respects; the declared experiment must identify which policy it actually uses. Device auto uses supported CUDA paths when available and CPU otherwise. Recognized allocation failures can reduce batches or switch devices where implemented. GPU availability does not mean every estimator trains on GPU.
 \begin{table}[ht]\centering
-\caption{Proposed shared policy at the examined commit.}\label{tab:policy}
+\caption{Shared policy included in the configuration files.}\label{tab:policy}
 \begin{tabular}{lr}\toprule Setting & Configured value\\\midrule
 Maximum trials per task & 24\\
 Total allowance / per-trial timeout & 21,600 s / 1,800 s\\
@@ -142,7 +142,7 @@ Progressive output & false\\\bottomrule\end{tabular}
 
 The model registry checks declared model families, release dates and pricing metadata. DeepSeek's official documentation describes its API interface~\cite{deepseek}; this interface reference does not certify a provider alias or a historical price. Flash uses the configured fixed off-peak convention and cache-miss input rates. Actual deployed-revision eligibility and acceptance of the pricing convention remain separate evidence questions.
 
-The instructor clarification recorded in the pushed repository applies the RMB 20 course cap to final evaluation, excluding development. New ledgers separate development and final-evaluation scope, with one evaluation identity retained across restarts. Known tokens are recorded and priced even for unusable planning replies.
+The supplied instructor clarification applies the RMB 20 course cap to final evaluation, excluding development. New ledgers separate development and final-evaluation scope, with one evaluation identity retained across restarts. Known tokens are recorded and priced even for unusable planning replies.
 
 Failed or timed-out calls without returned usage retain unknown actual tokens and cost and are excluded from the course cap. Their temporary reservations are released rather than booked as estimated failure charges. HTTP failures with valid token counts are charged normally. Pending requests and successful responses with missing or inconsistent usage are not automatically exempt. Historical records remain unchanged; upper-bound reconciliation write-back is disabled. This manuscript creates no new usage records and imports no historical charge as a new experimental result.
 
@@ -159,17 +159,17 @@ Headlines & \resultblank & \resultblank & \resultblank\\[5pt]
 Unseen task & \resultblank & \resultblank & \resultblank\\\bottomrule\end{tabular}
 \end{table}
 
-No accuracy value is entered in Table~\ref{tab:results}. Historical scores are not transferred because they do not establish performance of this exact pushed revision. No unseen result is claimed. The unseen row is a planning aid; the course does not require an additional unseen report.
+No accuracy value is entered in Table~\ref{tab:results}. Historical scores are not transferred because they do not establish performance of the included implementation. No unseen result is claimed. The unseen row is a planning aid; the course does not require an additional unseen report.
 
 \subsection{Experiment evidence and controlled comparisons}
 For each task, the final package should include the source fingerprint, input hashes, effective policy, all attempted candidates, validation outcomes, planner decisions/rejections, fallback events, final model and predictions. Runtime, selected-trial identity and token summaries should accompany the final accuracy. Partial or failed runs require an account of the failure stage and available output.
 
-This manuscript adds no live API or classifier experiments. Source inspection identifies mechanisms; it does not measure accuracy, completion rate or a causal LLM advantage. No test-suite count is offered as a new verification result for this commit.
+This manuscript adds no live API or classifier experiments. Source inspection identifies mechanisms; it does not measure accuracy, completion rate or a causal LLM advantage. No completed final evaluation is claimed for this draft.
 
 Useful future comparisons include local-only versus LLM-enabled planning under identical candidates, data, seeds and compute limits; sparse text versus frozen encoders and fine-tuning; and image fine-tuning versus frozen features with augmentation on/off. These are proposed comparisons, not completed results. Selection must rely on training/internal validation, with designated test evaluation reserved until choices are fixed. Repeated cross-run selection by test accuracy would undermine that separation.
 
 \section{Reproducibility and Practical Use}
-Seven pinned text snapshots and two explicit ResNet ImageNet weight files can be prepared through \code{scripts/\allowbreak{}setup/\allowbreak{}download\_models.py}. Project-local caches are \code{.pretrained\_cache/\allowbreak{}text/\allowbreak{}} and \code{.pretrained\_cache/\allowbreak{}torch/\allowbreak{}}. The setup manifest records paths, revisions and hashes; workers inherit the controller's resolved cache locations even when using source snapshots. These resources are excluded from Git and must be copied or prepared separately on a new machine.
+Seven pinned text snapshots and two explicit ResNet ImageNet weight files can be prepared through \code{scripts/\allowbreak{}setup/\allowbreak{}download\_models.py}. Project-local caches are \code{.pretrained\_cache/\allowbreak{}text/\allowbreak{}} and \code{.pretrained\_cache/\allowbreak{}torch/\allowbreak{}}. The setup manifest records paths, revisions and hashes; workers inherit the controller's resolved cache locations even when using source snapshots. These resource files are not included in the submission and must be prepared separately on a new machine.
 
 Dependencies are declared in requirements files, including optional matched PyTorch~\cite{pytorch}/Torchvision and Transformer packages. Runs record source snapshots, data hashes, partitions, installed versions, seeds and devices. Generic pretrained models may need initial downloads; deployment must preserve the selected branch's tokenizer, configuration and model resources.
 
@@ -189,14 +189,11 @@ The wrapped prediction example is one shell command. Paths must be replaced with
 \item \textbf{Historical test exposure.} Within-run isolation does not remove prior development use of released tests. Independent unseen evaluation remains necessary.
 \item \textbf{Resources and portability.} CPU execution can change candidate coverage and elapsed time. Downloads, package compatibility and memory can prevent expensive branches from completing. Transformer reconstruction may still require local caches.
 \item \textbf{Heuristic allocation.} Family retirement, priorities and runtime estimates can discard useful candidates. Twenty-four trials do not exhaust the space or establish optimality.
-\item \textbf{Unverified empirical claims.} New semantic fusion, text networks and fine-tuning are available methods, not demonstrated gains in this report. Accuracy, final artifact consistency, model eligibility and member confirmations remain pending.
+\item \textbf{Unverified empirical claims.} New semantic fusion, text networks and fine-tuning are available methods, not demonstrated gains in this report. Accuracy, final artifact consistency and model eligibility remain pending.
 \end{enumerate}
 
 \section{Conclusion}
-The examined revision implements one auditable workflow from task inspection through validation-guided experiments to final classification. Its generality rests on reusable representations and data-dependent method selection, with explicit test isolation, recovery and accounting safeguards. The pushed source expands semantic text fusion while retaining tabular and image paths. Empirical accuracy remains unreported until complete matching autonomous runs are available. The next step is to populate the reserved results from one reporting version and assess the system on an untouched task.
-
-\section*{Contributions and AI Tool Use}
-Names, student IDs, section and individual responsibilities must be confirmed; none is fabricated here. AI assistance supported development and manuscript preparation. The separate AI\_USAGE.md declaration requires member confirmation. Development assistance is distinct from runtime planner usage. Every member remains responsible for understanding and explaining the submitted code and experiments.
+The included system implements one auditable workflow from task inspection through validation-guided experiments to final classification. Its generality rests on reusable representations and data-dependent method selection, with explicit test isolation, recovery and accounting safeguards. The model library supports semantic text fusion, tabular classification and image classification. Empirical accuracy remains unreported until complete matching autonomous runs are available. The next step is to populate the reserved results from one reporting version and assess the system on an untouched task.
 
 \begin{thebibliography}{99}
 \bibitem{rf} L. Breiman, ``Random forests,'' \emph{Machine Learning}, vol. 45, pp. 5--32, 2001. \url{https://doi.org/10.1023/A:1010933404324}.

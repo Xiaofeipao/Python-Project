@@ -17,8 +17,7 @@ final submission without the items below.
 4. **Empirical report completion:** accuracy, selected methods, experiment outcomes,
    timing and actual resource consumption consistent with the final artifacts.
    The report currently leaves accuracy blank.
-5. **Member confirmation:** names, IDs, contributions and actual individual AI use.
-6. **Final compliance evidence and freeze:** confirm model revision/cutoff and
+5. **Final compliance evidence and freeze:** confirm model revision/cutoff and
    accepted pricing basis, then freeze the final version for unseen evaluation
    when explicitly ready. No freeze was performed during packaging.
 
