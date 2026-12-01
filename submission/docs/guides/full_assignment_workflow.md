@@ -1,6 +1,6 @@
 # Formal Workflow
 
-The active bundle is `releases/generalization_v2/`. Keep existing bundles immutable;
+The active bundle is `releases/final/`. Keep existing bundles immutable;
 use a new output directory for any subsequent freeze. Rerun both released tasks
 under the active frozen source before claiming a single-version final submission.
 
@@ -14,7 +14,7 @@ Use the announced train/validation/test partitions, target, modality columns, me
 
 ```bash
 python main.py freeze --policy configs/final_policy.json --output releases/new_final_version
-python releases/generalization_v2/main.py verify-freeze --manifest releases/generalization_v2/frozen_manifest.json
+python releases/final/main.py verify-freeze --manifest releases/final/frozen_manifest.json
 ```
 
 The output must be new. Formal execution uses this frozen entry point. Do not modify frozen source, policy or examples. Keep task inputs outside the bundle.
@@ -25,7 +25,7 @@ Complete configs/released.example.json with real paths, metric, unique evaluatio
 
 ```powershell
 $env:SUPERAGENT_USAGE_ROOT = Join-Path (Get-Location) '.model_usage'
-python releases/generalization_v2/main.py train --config configs/released.example.json --output runs/released_task_new
+python releases/final/main.py train --config configs/released.example.json --output runs/released_task_new
 ```
 
 Replace placeholders first. The agent compares candidates and refits automatically. Configured test_csv is predicted only after selection. Evaluate separately when test labels are officially available; never feed final scores back into search.
@@ -35,7 +35,7 @@ Replace placeholders first. The agent compares candidates and refits automatical
 After the official release, configure configs/unseen.example.json with the timezone-aware unseen_released_at timestamp:
 
 ```bash
-python releases/generalization_v2/main.py train --config configs/unseen.example.json --output runs/unseen_task_new
+python releases/final/main.py train --config configs/unseen.example.json --output runs/unseen_task_new
 ```
 
 The 24-hour window starts at official release, not process launch or restart. Use the submitted frozen system without manual tuning, trial scheduling or final-model selection. Submit predictions and logs before the deadline; no additional unseen report is required under the supplied assignment.
@@ -44,4 +44,4 @@ The 24-hour window starts at official release, not process launch or restart. Us
 
 Include source, unified entry point, dependencies, README, released-task models/results, execution logs, environment/source evidence, report.pdf and confirmed AI declarations. All reported results must come from the same final version and complete autonomous runs. Explain failures and valid partial results. The stated deadline is 23:59 on the night before the first class in the section's final week; confirm the actual date from the course timetable.
 
-See [API setup](api_usage.md) and the original assignment requirements at the repository root. Recheck course announcements before submission.
+See [API setup](api_usage.md) and the supplied assignment requirements. Recheck course announcements before submission.

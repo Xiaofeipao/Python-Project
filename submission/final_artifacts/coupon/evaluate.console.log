@@ -1,0 +1,67 @@
+{
+  "metric": "accuracy",
+  "score": 0.7914860070949941,
+  "rows": 2537,
+  "model_sha256": "1729ee5869d5cc70ed0bacfa715e9047c899458873a4471e0ffb54ef7efec50b",
+  "input_sha256": "ee6dac76f43d3399b93e03363584380efa03064f8e23ad802975e9bd93978c54",
+  "classification_report": {
+    "0": {
+      "precision": 0.7818725099601593,
+      "recall": 0.7168949771689498,
+      "f1-score": 0.7479752262982372,
+      "support": 1095.0
+    },
+    "1": {
+      "precision": 0.7977821265492498,
+      "recall": 0.848127600554785,
+      "f1-score": 0.8221848739495798,
+      "support": 1442.0
+    },
+    "accuracy": 0.7914860070949941,
+    "macro avg": {
+      "precision": 0.7898273182547046,
+      "recall": 0.7825112888618674,
+      "f1-score": 0.7850800501239086,
+      "support": 2537.0
+    },
+    "weighted avg": {
+      "precision": 0.7909153428815108,
+      "recall": 0.7914860070949941,
+      "f1-score": 0.7901550890941521,
+      "support": 2537.0
+    }
+  },
+  "source_sha256": "07c7154aaba30eec7e331a95336d92162a5b343f288a18d377f7df252d79f45e",
+  "submission": {
+    "evaluation_stage": "development",
+    "evaluation_id": "submission_rerun_20261130_213033_coupon"
+  },
+  "model_usage": {
+    "evaluation_id": "submission_rerun_20261130_213033_coupon",
+    "budget_rmb": "20",
+    "budget_scope": "development",
+    "accounting_policy": "course_clarification_2026_11_26",
+    "actual_recorded_cost_rmb": "0.165705",
+    "conservative_reconciled_cost_rmb": "0",
+    "charged_total_cost_rmb": "0.165705",
+    "course_budget_cost_rmb": "0",
+    "reconciled_call_count": 0,
+    "unreconciled_reserved_rmb": "0",
+    "actual_total_cost_rmb": "0.165705",
+    "call_count": 22,
+    "excluded_failed_call_count": 0,
+    "recorded_input_tokens": 53249,
+    "recorded_output_tokens": 28114,
+    "input_tokens": 53249,
+    "output_tokens": 28114,
+    "token_usage_complete": true,
+    "accounting_complete": true,
+    "within_budget": true,
+    "ledger_path": "C:\\DoubaoRuns\\submission_rerun_20261130_213033\\usage\\4b3dc9286c16370af7cd4c3683bc22756c6c95d5d52955902127231a4dc82482\\ledger.json",
+    "requires_all_agents_to_share_ledger": true,
+    "llm_mode": "required",
+    "run_id": "c4be8ba5c57142c9ac33d8a78e45d7fa",
+    "pricing_rule": "2026-10-21 official off-peak input/output CNY prices; all input at cache-miss rate; no cache discounts or free credits"
+  },
+  "usage": "Final evaluation only; this score is not passed to search or selection"
+}

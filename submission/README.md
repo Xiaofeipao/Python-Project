@@ -1,89 +1,66 @@
-> Active-source update: one current-source package, no retained model exception.
-> Coupon is promoted from its current-source 24/24 run.
-> Headlines refits the recorded selected recipe under the same current source and reproduces 0.752785 test accuracy.
+# General Classification SuperAgent
 
-# SuperAgent Final Submission
+One planning controller analyzes a classification task, proposes experiments,
+compares internal validation results, and refits a selected prediction pipeline.
+Tabular, text, image and selected mixed inputs use the same runtime.
 
-## Current-source single-version package
+## Package map
 
-The current source is frozen at `releases/final_v3/` with runtime fingerprint
-`07c7154aaba30eec7e331a95336d92162a5b343f288a18d377f7df252d79f45e`.
-Both final models are fitted by that source. Coupon comes from a complete
-current-source 24-trial run and scores 79.1486% test accuracy. Headlines refits
-the recorded validation-selected trial 5 recipe on train+validation under the
-same source; the refit uses no planner calls and reproduces 75.2785% test
-accuracy (2433/3232) with the exact packaged predictions. The old
-previous-source Headlines model is not packaged.
+- `main.py`, `superagent/`: unified entry point and final frozen runtime.
+- `configs/`, `requirements*.txt`: task/policy examples and dependencies.
+- `scripts/`, `tests/`: setup, refitting, validation utilities and checks.
+- `releases/final/`: the only immutable release, runtime `07c7154a...`.
+- `final_artifacts/`: the two retained solutions, predictions, original logs and ledgers.
+- `report.pdf`: final report; editable LaTeX is maintained outside this upload folder.
+- `docs/`: architecture and execution guides.
+- `AI_USAGE.md`: concise AI-tool usage statement.
+- `FINAL_FREEZE.json`, `PACKAGE_MANIFEST.json`: source identity and file inventory.
 
-This folder contains the source, final models, predictions, execution records and report for the two released tasks.
+The minimal frozen bundle preserves the original executable fingerprint and policy.
+The root runtime and per-run prediction snapshots match the final frozen implementation; they are copies
+of the same executable version. Coupon has matching 24-trial search evidence.
+Headlines retains its earlier search record and was refitted with the final
+implementation. See `final_artifacts/headlines/SOURCE_LINEAGE.md`. Development
+results are not an untouched final-test estimate; the remaining same-version review is described in `docs/guides/requirements_status.md`.
 
-## Final results
+## Install and run
 
-| Task | Trials | Validation accuracy | Test accuracy | Correct / total | Source |
-|---|---:|---:|---:|---:|---|
-| Coupon | 24/24 | 0.758785 | 0.791486 | 2008 / 2537 | current `07c7154a` |
-| Headlines | 24/24 selected / refit | 0.750709 | 0.752785 | 2433 / 3232 | current `07c7154a` |
+Fitted models are stored with Git LFS. After cloning the repository, install
+Git LFS, run `git lfs install` and `git lfs pull` to download their actual bytes.
+The recorded-recipe scripts below also support reproduction without these weights.
 
-Selections were made on validation; final test scores were not passed back to search. Both final fits use the active source.
+Use Python 3.11 in a fresh environment, then run from this folder:
 
-## Contents
-
-- `main.py`, `superagent/`, `configs/`, `tests/`, `scripts/`: unified entry point, runtime, candidate library, configuration and checks.
-- `final_artifacts/`: final `model.joblib` files, ordered test `predictions.csv`, `test_evaluation.json`, 24-trial logs, decision records, environments, source snapshots and model-call evidence; `DECISION_RECORD.md` indexes the selection and exclusion decisions.
-- `final_artifacts/billing/`: four complete 24-trial ledgers (two packaged-artifact runs and two frozen-version verification runs), inventory and pricing confirmation. The failed 20/24 Headlines ledger is excluded.
-- `final_artifacts/FINAL_RESULTS.json` and `MODEL_ELIGIBILITY.json`: machine-readable metrics, hashes and qualification checks.
-- `docs/development/`: final results, experiment log and current-result pointer.
-- `docs/accounting/`: ledger inventory, pricing confirmation and course-budget policy.
-- `report.pdf` and `report_latex/report.tex`: updated report with actual accuracies and experiment outcomes.
-- `releases/final_v3/`: active frozen source bundle with `frozen_manifest.json` and `frozen_policy.json`; `releases/final/` and `releases/generalization_v2/` are preserved history.
-- `FINAL_FREEZE.json`: package-level freeze record with final model/prediction/ledger/report hashes and qualification flags.
-- `PACKAGE_MANIFEST.json`: full file inventory with byte counts and SHA256 values.
-- `AI_USAGE.md`: AI tool usage statement.
-
-## Runnable prediction solutions without packaged weights
-
-The course clarification permits retraining scripts instead of large fitted
-weights. `scripts/workflows/refit_prediction.py` refits a recorded validation-selected
-recipe on the supplied original train+validation partitions, then generates
-predictions. It reads the selected trial and matching source snapshot, verifies
-its fingerprint, and rebuilds fitted preprocessing as part of the model pipeline.
-It does not load an existing `model.joblib`, rerun search, inspect test scores,
-or call the planner API. The test arrays are converted only after successful refitting.
-Outputs are written to a new directory. Retain each task's recorded source snapshot,
-manifest, profile, summary and trials even when omitting its large model file.
-
-From this submission folder, with compatible Python packages installed:
-
-```powershell
+```text
 python -m pip install -r requirements.txt
-python -m pip install -r requirements-gpu.txt
-python scripts/setup/download_models.py
-
-# Coupon: original supplied NumPy dataset directory.
-python scripts/workflows/refit_prediction.py --run final_artifacts/coupon/agent --numpy-input ../in_vehicle_coupon_recommendation --output runs/refit_coupon
-
-# Headlines: original supplied CSV partitions with the recorded schema and labels.
-python scripts/workflows/refit_prediction.py --run final_artifacts/headlines/agent --train ../Released_Task2-Headlines_CTR/train.csv --validation ../Released_Task2-Headlines_CTR/val.csv --test ../Released_Task2-Headlines_CTR/test.csv --output runs/refit_headlines
-```
-
-Replace dataset paths with the actual announced file locations. Keep supplied
-partitions and columns; do not infer labels from filenames. The record's target,
-ID and feature columns must match the supplied data. Predictions appear at
-`runs/refit_coupon/predictions.csv` and `runs/refit_headlines/predictions.csv`.
-Retraining depends on compatible packages, seeds, resources and public model
-availability; bit-identical weights or identical accuracy are not guaranteed.
-
-This replays an already selected task recipe for reproduction. It is not the
-SuperAgent search entry point for a new task. For autonomous development use:
-
-```powershell
 python main.py doctor
-python main.py train --config configs/your_task.json --output runs/task_new
-python main.py predict --model runs/task_new/model.joblib --input data/test.csv --output runs/task_new/predictions_new.csv
+python scripts/setup/download_models.py
+python main.py train --config configs/my_task.json --output runs/demo
+python main.py predict --model runs/demo/model.joblib --input data/test.csv --output runs/demo/predictions_new.csv
+python main.py verify-freeze --manifest releases/final/frozen_manifest.json
 ```
 
-Create the real task configuration from the examples; `your_task.json` is a
-placeholder. API setup is in `docs/guides/api_usage.md` when planning is enabled.
+Replace example config/data paths with real inputs. Each new training run needs
+a new output directory. Device `auto` uses CUDA when available and CPU otherwise.
+Optional neural dependencies and matched PyTorch/Torchvision setup are described
+in `requirements-gpu.txt` and `docs/guides/reproducible_environment.md`.
+For API planning, see `docs/guides/api_usage.md`; credentials stay outside the package.
+Prediction and recorded-recipe refitting do not require a planner API key.
+
+## Refit retained solutions without packaged weights
+
+The following scripts fit the logged recipe from original train/validation data
+and read test features only after fitting. This is recipe reproduction, not a
+new autonomous search. Original raw data must be supplied by the user.
+
+```text
+python scripts/workflows/refit_prediction.py --run final_artifacts/coupon/agent --numpy-input PATH_TO_ORIGINAL_COUPON_ARRAYS --output runs/coupon_refit
+python scripts/workflows/refit_prediction.py --run final_artifacts/headlines/agent --train PATH_TO_TRAIN_CSV --validation PATH_TO_VAL_CSV --test PATH_TO_TEST_CSV --output runs/headlines_refit
+```
+
+Public encoder files must be available locally or downloaded as described below.
+Refitting can vary across hardware/library versions; recorded scores describe
+the packaged predictions, not a guarantee for every reproduction.
 
 ## Public pretrained models: versions, sources and loading
 
@@ -120,18 +97,3 @@ The setup manifest records absolute paths, revisions, file sizes and SHA256.
 See `docs/guides/model_cache.md` for offline checks and cache relocation.
 The Qwen/DeepSeek planner is accessed remotely and has no local weights here.
 
-## Release status
-
-Artifact-level qualification passes: 24/24 trials, final refit, validation-only selection, matching source/model hashes, matching prediction rows, recomputed accuracy, normalized probabilities and complete ledgers.
-
-The runtime summaries still report `formal_runtime_checks_passed=false`, `eligible_for_formal_submission=false` and `submission_review_required=true` because the runs used `evaluation_stage=development`. The package therefore records technical qualification and manual submission review; it does not claim formal eligibility.
-
-## Frozen source
-
-The active source bundle is `releases/final_v3/`. Verify it with:
-
-```powershell
-python main.py verify-freeze --manifest releases/final_v3/frozen_manifest.json
-```
-
-The frozen bundle excludes task data and fitted models; their SHA256 values are in `FINAL_FREEZE.json`.

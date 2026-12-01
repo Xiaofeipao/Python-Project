@@ -168,14 +168,10 @@ def next_candidate(profile, history, metric):
                 # Validation compares it with the unthresholded fusion; test
                 # outcomes must never determine this value or its selection.
                 initial.insert(1, dict(fused, decision_threshold=.475))
-            # Explicit final-recipe anchor.  It now comes from the task config
-            # (default oof75), with the environment variable retained only as
-            # an explicit override for development runs.
+            # Optional final-recipe anchor.  It is off by default so normal
+            # search is unchanged; an explicit environment variable selects
+            # either the OOF-calibrated blend or the earlier 3-seed TTA seed.
             variant = os.environ.get('SUPERAGENT_SEED_BLEND')
-            if variant is None:
-                variant = profile.get('seed_blend_variant', 'oof75')
-            if variant == 'off':
-                variant = None
             if variant in {'oof75', 'baseline515'}:
                 seed = {'family': 'pairwise_semantic_mlp_seed_blend',
                         'semantic_weight': .15 if variant == 'oof75' else .06,

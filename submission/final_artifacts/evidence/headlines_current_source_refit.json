@@ -2,7 +2,7 @@
   "schema_version": 1,
   "generated_at": "2026-12-01T14:01:37+08:00",
   "status": "passed",
-  "purpose": "Refit the recorded Headlines selected recipe with the active final_v3 source and verify the packaged model and predictions.",
+  "purpose": "Refit the recorded Headlines selected recipe with the active final source and verify the packaged model and predictions.",
   "runtime_sha256": "07c7154aaba30eec7e331a95336d92162a5b343f288a18d377f7df252d79f45e",
   "selection_source_sha256": "419067ab544c5c9467985ca9bd531dcfc33f00bd5e264af15bdb2d903dc5bb24",
   "selection_source_status": "recorded_recipe_source",

@@ -1,98 +1,38 @@
 {
-  "schema_version": 1,
-  "generated_at": "2026-11-30T19:56:10.743500+08:00",
-  "retention_rule": "Retain billing ledgers for complete 24/24 trial runs of the two final tasks and the complete frozen-version verification reruns; partial/failed runs are excluded.",
-  "partial_records_removed": [
-    {
-      "evaluation_id": "latest24_20261130_162740-headlines",
-      "status": "failed",
-      "partial": true,
-      "completed_trials": 20,
-      "reason": "[Errno 28] No space left on device",
-      "ledger_retained": false
-    }
-  ],
+  "scope": "Only the original ledgers associated with the two retained search records.",
   "ledgers": [
     {
-      "task": "Coupon",
-      "evaluation_id": "submission_rerun_20261130_213033_coupon",
-      "scope": "development",
-      "trials": 24,
-      "complete_24_trial_run": true,
-      "call_count": 22,
-      "actual_recorded_cost_rmb": 0.165705,
-      "within_budget": true,
+      "task": "coupon",
+      "path": "coupon_24trial_ledger.json",
       "sha256": "a855cf5f5bffb753e96626c904b62588a8d947d30fb6c3ce406686354c1ce2a2",
-      "package_path": "final_artifacts/billing/coupon_24trial_ledger.json",
-      "source_sha256": "07c7154aaba30eec7e331a95336d92162a5b343f288a18d377f7df252d79f45e"
+      "evaluation_id": "submission_rerun_20261130_213033_coupon",
+      "calls": 22,
+      "input_tokens": 53249,
+      "output_tokens": 28114,
+      "cost_rmb": "0.165705",
+      "selection_source_prefix": "07c7154a",
+      "refit_source_prefix": "07c7154a",
+      "budget_scope": "development"
     },
     {
-      "task": "Headlines",
-      "evaluation_id": "headlines24clean_20261130_183148-headlines",
-      "scope": "development",
-      "trials": 24,
-      "complete_24_trial_run": true,
-      "call_count": 22,
-      "actual_recorded_cost_rmb": 0.227765,
-      "within_budget": true,
+      "task": "headlines",
+      "path": "headlines_24trial_ledger.json",
       "sha256": "36cb676a7dd4bb447454206a31924b4e086064f6323b7de305a9b2d9b64d413c",
-      "package_path": "final_artifacts/billing/headlines_24trial_ledger.json"
-    },
-    {
-      "task": "Coupon",
-      "evaluation_id": "frozen_rerun_coupon_20261201",
-      "scope": "development",
-      "trials": 24,
-      "complete_24_trial_run": true,
-      "call_count": 22,
-      "actual_recorded_cost_rmb": 0.209265,
-      "within_budget": true,
-      "sha256": "8d3ef3afd1b5f0d3f1e5620a276edb047e422888aea1692cf67b849fc10dda5c",
-      "package_path": "final_artifacts/billing/frozen_rerun_coupon_ledger.json",
-      "source_sha256": "07c7154aaba30eec7e331a95336d92162a5b343f288a18d377f7df252d79f45e",
-      "run_kind": "verification_rerun"
-    },
-    {
-      "task": "Headlines",
-      "evaluation_id": "frozen_rerun_headlines_20261201",
-      "scope": "development",
-      "trials": 24,
-      "complete_24_trial_run": true,
-      "call_count": 22,
-      "actual_recorded_cost_rmb": 0.223603,
-      "within_budget": true,
-      "sha256": "ea482129105d7b73da973cf41a46924ebdb132347bf8d7d16f2defa2a45188de",
-      "package_path": "final_artifacts/billing/frozen_rerun_headlines_ledger.json",
-      "source_sha256": "07c7154aaba30eec7e331a95336d92162a5b343f288a18d377f7df252d79f45e",
-      "run_kind": "verification_rerun"
+      "evaluation_id": "headlines24clean_20261130_183148-headlines",
+      "calls": 22,
+      "input_tokens": 64309,
+      "output_tokens": 40864,
+      "cost_rmb": "0.227765",
+      "selection_source_prefix": "419067ab",
+      "refit_source_prefix": "07c7154a",
+      "budget_scope": "development"
     }
   ],
+  "note": "Search ledgers are unchanged. Per-run usage files mirror these calls and must not be counted again.",
   "totals": {
-    "ledger_count": 4,
-    "all_complete_24_trial_runs": true,
-    "call_count": 88,
-    "actual_recorded_cost_rmb": 0.826338,
-    "official_standard_cost_rmb": 1.652676,
-    "all_within_rmb20": true,
-    "same_source_for_both_tasks": true
-  },
-  "verification_reruns": {
-    "run_id": "frozen_rerun_20261201",
-    "tasks": {
-      "coupon": {
-        "evaluation_id": "frozen_rerun_coupon_20261201",
-        "call_count": 22,
-        "actual_recorded_cost_rmb": 0.209265,
-        "official_standard_cost_rmb": 0.41853,
-        "ledger_path": "final_artifacts/billing/frozen_rerun_coupon_ledger.json"
-      },
-      "headlines": {
-        "evaluation_id": "frozen_rerun_headlines_20261201",
-        "call_count": 22,
-        "actual_recorded_cost_rmb": 0.223603,
-        "official_standard_cost_rmb": 0.447206,
-        "ledger_path": "final_artifacts/billing/frozen_rerun_headlines_ledger.json"
-      }
-    }
+    "calls": 44,
+    "input_tokens": 117558,
+    "output_tokens": 68978,
+    "cost_rmb": "0.393470"
   }
 }

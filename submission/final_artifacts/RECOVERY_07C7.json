@@ -1,0 +1,8 @@
+{
+  "runtime_sha256": "07c7154aaba30eec7e331a95336d92162a5b343f288a18d377f7df252d79f45e",
+  "source_bundle": "releases/final",
+  "same_final_version_evidence_complete": false,
+  "coupon": "Complete matching 24-trial autonomous search and refit.",
+  "headlines": "Earlier 24-trial search retained; selected recipe refitted with final implementation.",
+  "source_lineage": "final_artifacts/headlines/SOURCE_LINEAGE.md"
+}

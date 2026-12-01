@@ -63,9 +63,6 @@ class TaskConfig:
     nested_cv_folds: int = 0
     nested_cv_max_rows: int = 600
     enable_feature_search: bool = False
-    # Explicit final-recipe anchor.  This is a search candidate, never a
-    # retained model; validation still decides whether it is selected.
-    seed_blend_variant: str | None = "oof75"
 
     def __post_init__(self):
         # Direct TaskConfig construction also gets the data directory rather
@@ -145,8 +142,6 @@ class TaskConfig:
             raise ValueError("enable_torch must be boolean; device must be auto/cpu/cuda")
         if self.data_type not in {"auto", "tabular", "text", "image"}:
             raise ValueError("Unsupported data_type")
-        if self.seed_blend_variant not in {None, "oof75", "baseline515", "off"}:
-            raise ValueError("seed_blend_variant must be null/oof75/baseline515/off")
         if self.metric not in METRICS:
             raise ValueError(f"metric must be one of {sorted(METRICS)}")
         for name in ("train_csv", "target_column", "image_root"):

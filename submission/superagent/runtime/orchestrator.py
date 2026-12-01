@@ -214,7 +214,6 @@ def _train_agent(config, output, resume_from=None):
         profile['text_encoder_available'] = bool(
             profile['minilm_available'] and env.get('packages', {}).get('transformers'))
         profile['feature_search_enabled'] = config.enable_feature_search
-        profile['seed_blend_variant'] = config.seed_blend_variant
         cuda_enabled = profile["torch_available"] and env["torch"].get("cuda_available") and config.device != "cpu"
         if config.compute_profile == "gpu_large" and not cuda_enabled:
             event(output, 'hardware_fallback', reason='CUDA unavailable; use CPU search')

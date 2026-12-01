@@ -9,4 +9,4 @@
 
 Paths are resolved relative to the containing configuration file. These files remain at their established locations to preserve documented commands and evidence references. Put machine-specific task inputs outside frozen bundles; credentials belong outside this directory and outside Git.
 
-Model-result pointers belong to docs/development/current_results.json, not these runtime configurations. They must not cause task-name dispatch or test-score-based selection inside the agent.
+Model-result pointers belong to final_artifacts/FINAL_RESULTS.json, not these runtime configurations. They must not cause task-name dispatch or test-score-based selection inside the agent.
