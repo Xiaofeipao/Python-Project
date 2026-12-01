@@ -31,7 +31,7 @@ The final evaluation protocol uses one frozen implementation for both released t
 \section{Introduction}
 A general algorithm-development system must adapt its approach to unfamiliar data rather than execute a manually chosen classifier. Categorical records, ordered text pairs and images have different useful representations, while class imbalance, dataset size and available hardware affect which experiments are practical. The course project asks for autonomous task analysis, experimentation, feedback-driven refinement and final model selection.
 
-Our system organizes these steps in a shared execution loop. It combines a reusable multimodal candidate interface, bounded language-model planning grounded in observed validation feedback, and an auditable runtime that separates search from final evaluation. This report distinguishes the current-source Coupon run from the retained previous-source Headlines model used to avoid a measured regression.
+Our system organizes these steps in a shared execution loop. It combines a reusable multimodal candidate interface, bounded language-model planning grounded in observed validation feedback, and an auditable runtime that separates search from final evaluation. This report describes the common final implementation and the planned unified-source evaluation.
 
 \section{System Scope and Evaluation Plan}
 This manuscript describes the unified implementation verified against \code{releases/final\_v3/}. The planned final evaluation will use this same source and shared algorithm policy for both tasks. Dataset paths, schemas and announced metrics may differ; dataset identity does not select a prepared winner.
@@ -152,7 +152,7 @@ Headlines & \rule{12mm}{.35pt} & \rule{12mm}{.35pt} & \rule{18mm}{.35pt} & \rule
 The selected candidate, hyperparameters, completed trials, elapsed time, seed variability, failure stage and final-refit outcome will be populated from the corresponding logs. No completed result or accuracy improvement is asserted for these pending runs. Incomplete runs will report their available outputs and failure reasons explicitly.
 
 \section{Resource Policy and Accounting}
-Table~\ref{tab:policy} records the shared policy actually used by the two final runs. Device auto selected CUDA for the neural components; boosting and sparse models used CPU where supported. GPU availability did not force every estimator onto the GPU.
+Table~\ref{tab:policy} specifies the shared policy for the planned final runs. Device auto uses supported CUDA paths when available and CPU otherwise. Actual devices and completed trials will be recorded during execution.
 
 \begin{table}[ht]\centering
 \caption{Shared policy for the planned final runs.}\label{tab:policy}
