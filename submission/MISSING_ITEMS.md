@@ -20,4 +20,4 @@ same-source claim.
 1. Review development-stage eligibility flags and model/pricing evidence.
 2. Confirm the delivered package includes the large local model binaries; they
    are intentionally absent from ordinary Git pushes.
-3. Complete any required student-identification fields separately.
+All four student IDs are included in the report.

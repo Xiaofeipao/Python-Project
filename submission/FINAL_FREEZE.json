@@ -173,18 +173,18 @@
     },
     "report_pdf": {
       "path": "report.pdf",
-      "bytes": 190477,
-      "sha256": "e16bed01e2c147a168a31b8189c6a47695f3d918024b38801a8a0e629419265b"
+      "bytes": 207211,
+      "sha256": "35ff21523202ad3eddffee5804045c6be1329c2e20486be5d7a211384bb3630f"
     },
     "report_tex": {
       "path": "report_latex/report.tex",
-      "bytes": 31919,
-      "sha256": "073b0d320b91bf0af24eaf086d85c11107981df54a6bb699a573fa68567b1b47"
+      "bytes": 38512,
+      "sha256": "3d8783c331a1c4b54cc6eac8db93be655e8d6db9586d80559fd104e18fa43c99"
     },
     "docs_report_pdf": {
       "path": "docs/report/latex/report.pdf",
-      "bytes": 190477,
-      "sha256": "e16bed01e2c147a168a31b8189c6a47695f3d918024b38801a8a0e629419265b"
+      "bytes": 207211,
+      "sha256": "35ff21523202ad3eddffee5804045c6be1329c2e20486be5d7a211384bb3630f"
     }
   }
 }
