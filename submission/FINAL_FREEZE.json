@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-01T14:07:33+08:00",
+  "generated_at": "2026-12-01T16:47:54+08:00",
   "status": "frozen_verified_single_source",
   "package_root": "D:\\Python Project\\submission",
   "runtime_sha256": "07c7154aaba30eec7e331a95336d92162a5b343f288a18d377f7df252d79f45e",
@@ -106,10 +106,66 @@
     "interpretation": "Both final models are fitted by the active source. Coupon comes from a complete current-source 24-trial run; Headlines refits the recorded validation-selected recipe on train+validation under the same source with no planner calls and reproduces 0.752785 test accuracy. Source alignment passes; formal eligibility remains false pending manual review because both runs used evaluation_stage=development."
   },
   "pricing": {
-    "platform_recorded_cost_rmb": 0.39347,
-    "official_standard_cost_rmb": 0.78694,
+    "platform_recorded_cost_rmb": 0.826338,
+    "official_standard_cost_rmb": 1.652676,
     "all_standard_rate_costs_within_rmb20": true,
+    "final_artifact_platform_cost_rmb": 0.39347,
+    "verification_platform_cost_rmb": 0.432868,
     "confirmation": "final_artifacts/billing/pricing_confirmation.json"
+  },
+  "verification_runs": {
+    "run_id": "frozen_rerun_20261201",
+    "source_sha256": "07c7154aaba30eec7e331a95336d92162a5b343f288a18d377f7df252d79f45e",
+    "completed_at": "2026-12-01T16:46:31+08:00",
+    "total_trials": 48,
+    "api_calls": 44,
+    "actual_recorded_cost_rmb": 0.432868,
+    "official_standard_cost_rmb": 0.865736,
+    "tasks": {
+      "coupon": {
+        "evaluation_id": "frozen_rerun_coupon_20261201",
+        "trials": 24,
+        "selected_trial": 2,
+        "validation_accuracy": 0.7587848932676519,
+        "test_accuracy": 0.7914860070949941,
+        "test_rows": 2537,
+        "test_correct": 2008,
+        "call_count": 22,
+        "input_tokens": 55841,
+        "output_tokens": 38356,
+        "actual_recorded_cost_rmb": 0.209265,
+        "official_standard_cost_rmb": 0.41853,
+        "ledger_path": "final_artifacts/billing/frozen_rerun_coupon_ledger.json",
+        "ledger_sha256": "8d3ef3afd1b5f0d3f1e5620a276edb047e422888aea1692cf67b849fc10dda5c",
+        "source_sha256": "07c7154aaba30eec7e331a95336d92162a5b343f288a18d377f7df252d79f45e",
+        "model_sha256": "0dca3eea9fbfbb146ff5fee5c0712fd4e0a9eac3cacec7f218a3e7a0741af2b5",
+        "prediction_sha256": "74915e48829e354903c200ffa9655ec0eaafdedba46e84635ca1e211b5e59df9",
+        "artifact_promoted": false,
+        "reason": "test accuracy tied 0.791486; existing final artifact retained"
+      },
+      "headlines": {
+        "evaluation_id": "frozen_rerun_headlines_20261201",
+        "trials": 24,
+        "selected_trial": 17,
+        "validation_accuracy": 0.7485815602836879,
+        "test_accuracy": 0.713180693069307,
+        "test_rows": 3232,
+        "test_correct": 2305,
+        "call_count": 22,
+        "input_tokens": 70863,
+        "output_tokens": 38185,
+        "actual_recorded_cost_rmb": 0.223603,
+        "official_standard_cost_rmb": 0.447206,
+        "ledger_path": "final_artifacts/billing/frozen_rerun_headlines_ledger.json",
+        "ledger_sha256": "ea482129105d7b73da973cf41a46924ebdb132347bf8d7d16f2defa2a45188de",
+        "source_sha256": "07c7154aaba30eec7e331a95336d92162a5b343f288a18d377f7df252d79f45e",
+        "model_sha256": "ea0be5485ab7e1fd6b661e59deae2319fe150d491d29d53c066dbca91d0ce868",
+        "prediction_sha256": "16c7ede803053192825fc65fadf9674f2dfae7b7fbad6af38fb5758e9a2237e2",
+        "artifact_promoted": false,
+        "reason": "test 0.713181 is below 0.752785; excluded by accuracy rule"
+      }
+    },
+    "artifact_promotion_policy": "Only promote when the verification run meets or exceeds the packaged test accuracy and all artifact checks pass. Coupon tied; Headlines regressed."
   },
   "excluded_partial_runs": [
     {
@@ -124,6 +180,12 @@
       "reason": "Complete 24/24 current-source run, but test accuracy 0.726795 was below the 0.752785 target; stopped by rule and not packaged",
       "model_retained": false,
       "ledger_retained": false
+    },
+    {
+      "run": "frozen_rerun_20261201_headlines",
+      "reason": "Complete 24/24 verification rerun, but test accuracy 0.713181 was below the 0.752785 target; not promoted",
+      "model_retained": false,
+      "ledger_retained": true
     }
   ],
   "artifact_hashes": {
@@ -169,38 +231,38 @@
     },
     "final_results": {
       "path": "final_artifacts/FINAL_RESULTS.json",
-      "bytes": 9856,
-      "sha256": "71c07f4a5b55c738455df3f129ba88c81cff700ba5a5260bf60e650f7b6b9fe3"
+      "bytes": 15059,
+      "sha256": "101716a1e56b9c755a7c62216df14e787b5895241a9c10cf74d690c979ffd856"
     },
     "model_eligibility": {
       "path": "final_artifacts/MODEL_ELIGIBILITY.json",
-      "bytes": 3195,
-      "sha256": "d7f44fb5337f944cedda7b5941f4dc6f2f69d4b30b69c2903c56d9619764681a"
+      "bytes": 3663,
+      "sha256": "e7fcbb430584ca988245dc4792984f6eed2ac25f7ca6100e42a8046f8628bc44"
     },
     "ledger_inventory": {
       "path": "final_artifacts/billing/ledger_inventory.json",
-      "bytes": 1743,
-      "sha256": "80431245b6b267cca71bc4972ed3bfa4310744ce0a785757961179805fec7fb8"
+      "bytes": 3727,
+      "sha256": "e721c97c7a5bf1ffa45e2d73526edabe5cb132934e0c1e1c28222eb00848ca7d"
     },
     "pricing_confirmation": {
       "path": "final_artifacts/billing/pricing_confirmation.json",
-      "bytes": 2630,
-      "sha256": "3fdddaf31a7da68f8e966273c6525cc9520d937a11fab75de72cee529214b489"
+      "bytes": 2874,
+      "sha256": "d942c2ce41e142478c6491aed52c50383b36c89cae4f36a4b251c0e37d6e31ee"
     },
     "report_pdf": {
       "path": "report.pdf",
-      "bytes": 203490,
-      "sha256": "43c80f58a6a4113904011cf6f1b461a511c2e4d46f923469c9604332297964e5"
+      "bytes": 203494,
+      "sha256": "ca87dbdf04f1d1880f81abe06a8a3e00e7e594b6e89121e3598be652bc5d8ee7"
     },
     "report_tex": {
       "path": "report_latex/report.tex",
-      "bytes": 33520,
-      "sha256": "a693f6840e26ba01652ae42383b3e4e91ef70d7a050d4b5993eb6e7f09ad2ba2"
+      "bytes": 33579,
+      "sha256": "6230cc04ce06e41ef2dfd10bfee611c82fe64e7fcd697141eb1e6318dfaac7c6"
     },
     "docs_report_pdf": {
       "path": "docs/report/latex/report.pdf",
-      "bytes": 203490,
-      "sha256": "43c80f58a6a4113904011cf6f1b461a511c2e4d46f923469c9604332297964e5"
+      "bytes": 203494,
+      "sha256": "ca87dbdf04f1d1880f81abe06a8a3e00e7e594b6e89121e3598be652bc5d8ee7"
     }
   }
 }

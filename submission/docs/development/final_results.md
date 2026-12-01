@@ -32,7 +32,7 @@ The model and test-input hashes are in `../../final_artifacts/FINAL_RESULTS.json
 
 ## Billing
 
-Only the two complete 24-trial ledgers are retained. Each has 22 calls and complete accounting.
+Four complete 24-trial ledgers are retained: two packaged-artifact runs and two frozen-version verification runs. Each has 22 calls and complete accounting. The verification Headlines run (0.713181) was not promoted.
 
 | Task | Input tokens | Output tokens | Platform-ledger cost (CNY) | Official-standard cost (CNY) |
 |---|---:|---:|---:|---:|

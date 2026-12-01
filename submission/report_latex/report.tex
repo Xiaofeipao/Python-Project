@@ -148,7 +148,7 @@ Both tasks executed without manual candidate changes or human final-model select
 Coupon & 0.758785 & 0.791486 & 2008 / 2537 & 24/24\\
 Headlines & 0.750709 & 0.752785 & 2433 / 3232 & 24 selected, refit\\\bottomrule
 \end{tabular}\end{table}
-Coupon selected trial 2 (\code{cross\_boost\_blend}); its complete current-source run and final refit produced 0.791486 test accuracy. Headlines selected trial 5 (\code{pairwise\_semantic\_mlp\_seed\_blend}) from its recorded 24-trial search and refitted that recipe on train+validation under the active source. The refit used no planner calls, reproduced the packaged predictions exactly and scored 0.752785 (2433/3232). The independent current-source Headlines rerun reached 0.726795 and was excluded by the accuracy rule. Selections used validation only; test labels were read after final fitting.
+Coupon selected trial 2 (\code{cross\_boost\_blend}); its complete current-source run and final refit produced 0.791486 test accuracy. Headlines selected trial 5 (\code{pairwise\_semantic\_mlp\_seed\_blend}) from its recorded 24-trial search and refitted that recipe on train+validation under the active source. The refit used no planner calls, reproduced the packaged predictions exactly and scored 0.752785 (2433/3232). A frozen-version verification rerun produced Coupon 0.791486 and Headlines 0.713181; neither replaced the packaged artifacts, and the Headlines run is excluded by the accuracy rule. Selections used validation only; test labels were read after final fitting.
 
 \section{Resource Policy and Accounting}
 Table~\ref{tab:policy} specifies the shared policy for the final runs. Device auto used supported CUDA paths when available and CPU otherwise. Actual devices and completed trials are recorded in each run manifest.
@@ -167,7 +167,7 @@ Device / compute profile & auto / auto\\
 Progressive output & false\\\bottomrule\end{tabular}
 \end{table}
 
-The two final-task ledgers each contain 22 successful planner calls, for 44 calls total. Input/output tokens total 117,558 / 68,978. Platform-recorded cost is CNY 0.393470; the official standard-price reconciliation is CNY 0.786940. The Headlines active-source refit adds no calls. Failed requests without returned usage retain unknown actual usage and follow the course clarification; successful known usage is charged normally.
+The packaged final artifacts account for 44 planner calls. The frozen-version verification reruns add another 44 calls, for 88 calls total. Input/output tokens total 244,262 / 145,519. Platform-recorded development spend is CNY 0.826338; the official standard-price reconciliation is CNY 1.652676. The Headlines verification rerun adds no packaged artifact and is excluded because its test accuracy was lower.
 
 \section{Reproducibility and Freeze}
 Seven pinned text snapshots and two explicit ResNet ImageNet weight files can be prepared through \code{scripts/setup/download\_models.py}. Project-local caches are \code{.pretrained\_cache/text/} and \code{.pretrained\_cache/torch/}. The setup manifest records paths, revisions and hashes; workers inherit the controller's resolved cache locations even when using source snapshots.

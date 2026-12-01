@@ -30,7 +30,7 @@ Selections were made on validation; final test scores were not passed back to se
 
 - `main.py`, `superagent/`, `configs/`, `tests/`, `scripts/`: unified entry point, runtime, candidate library, configuration and checks.
 - `final_artifacts/`: final `model.joblib` files, ordered test `predictions.csv`, `test_evaluation.json`, 24-trial logs, decision records, environments, source snapshots and model-call evidence; `DECISION_RECORD.md` indexes the selection and exclusion decisions.
-- `final_artifacts/billing/`: the two complete 24-trial ledgers, inventory and pricing confirmation. The failed 20/24 Headlines ledger is excluded.
+- `final_artifacts/billing/`: four complete 24-trial ledgers (two packaged-artifact runs and two frozen-version verification runs), inventory and pricing confirmation. The failed 20/24 Headlines ledger is excluded.
 - `final_artifacts/FINAL_RESULTS.json` and `MODEL_ELIGIBILITY.json`: machine-readable metrics, hashes and qualification checks.
 - `docs/development/`: final results, experiment log and current-result pointer.
 - `docs/accounting/`: ledger inventory, pricing confirmation and course-budget policy.

@@ -1,6 +1,6 @@
 # Accounting Records
 
-This directory describes the two retained billing ledgers for the complete 24-trial Coupon and Headlines runs. It is an index, not a replacement ledger. The call-level JSON files in `../../final_artifacts/billing/` remain the source of truth.
+This directory describes the four retained billing ledgers: the packaged Coupon and Headlines runs plus their frozen-version verification reruns. It is an index, not a replacement ledger. The call-level JSON files in `../../final_artifacts/billing/` remain the source of truth.
 
 ## Read in this order
 

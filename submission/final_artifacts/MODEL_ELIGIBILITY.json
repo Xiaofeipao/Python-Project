@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-01T14:01:27+08:00",
+  "generated_at": "2026-12-01T16:46:31+08:00",
   "status": "technically_qualified_single_source_manual_review_required",
   "technical_qualification_passed": true,
   "same_source_for_both_tasks": true,
@@ -54,7 +54,7 @@
       "selection_source_sha256": "419067ab544c5c9467985ca9bd531dcfc33f00bd5e264af15bdb2d903dc5bb24"
     }
   },
-  "interpretation": "Both final artifacts were produced by the active source: Coupon by a complete current-source 24-trial run, and Headlines by refitting the recorded selected trial 5 recipe on train+validation under the active source. The refit reproduced 0.752785 test accuracy (2433/3232) and the packaged predictions exactly, with no planner calls. Formal eligibility remains false pending manual review because both runs used evaluation_stage=development.",
+  "interpretation": "Both final artifacts were produced by the active source: Coupon by a complete current-source 24-trial run, and Headlines by refitting the recorded selected trial 5 recipe on train+validation under the active source. The refit reproduced 0.752785 test accuracy (2433/3232) and the packaged predictions exactly, with no planner calls. Formal eligibility remains false pending manual review because both runs used evaluation_stage=development. Frozen-version verification reruns used 44 calls (CNY 0.432868) and were not promoted: Coupon tied at 0.791486; Headlines reached 0.713181, below the packaged 0.752785.",
   "source_versions": {
     "coupon": {
       "source_sha256": "07c7154aaba30eec7e331a95336d92162a5b343f288a18d377f7df252d79f45e",
@@ -67,5 +67,14 @@
     }
   },
   "source_alignment_passed": true,
-  "retained_model_exception": false
+  "retained_model_exception": false,
+  "verification_reruns": {
+    "run_id": "frozen_rerun_20261201",
+    "api_calls": 44,
+    "actual_recorded_cost_rmb": 0.432868,
+    "official_standard_cost_rmb": 0.865736,
+    "coupon_test": 0.7914860070949941,
+    "headlines_test": 0.713180693069307,
+    "artifacts_promoted": false
+  }
 }

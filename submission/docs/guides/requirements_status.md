@@ -76,7 +76,7 @@ window remains supported, but no unseen evaluation has been performed here.
 - Headlines: validation 0.750709, test 0.752785 (2433/3232), selected trial 5.
 - Models, ordered predictions, test evaluations, trial/decision logs, environment
   records and per-run source snapshots are in `../../final_artifacts/`.
-- Only the two complete 24-trial ledgers are retained. The failed 20/24 Headlines
+- Only complete 24-trial ledgers are retained: the two packaged runs and the two frozen-version verification runs. The failed 20/24 Headlines
   ledger was removed. The platform ledger and official-standard reconciliation are
   in `../accounting/pricing_confirmation.json`.
 - The report has been rebuilt from the actual results.

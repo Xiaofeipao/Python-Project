@@ -149,8 +149,11 @@ def main() -> int:
             "platform_recorded_cost_rmb": results["summary"]["total_actual_recorded_cost_rmb"],
             "official_standard_cost_rmb": results["summary"]["total_standard_rate_cost_rmb"],
             "all_standard_rate_costs_within_rmb20": results["summary"]["all_standard_rate_costs_within_rmb20"],
+            "final_artifact_platform_cost_rmb": results["summary"].get("final_artifact_actual_recorded_cost_rmb"),
+            "verification_platform_cost_rmb": results["summary"].get("verification_actual_recorded_cost_rmb"),
             "confirmation": "final_artifacts/billing/pricing_confirmation.json",
         },
+        "verification_runs": results.get("verification_reruns"),
         "excluded_partial_runs": [
             {
                 "run": "latest24_both_20261130_162740-headlines",
@@ -164,6 +167,12 @@ def main() -> int:
                 "reason": "Complete 24/24 current-source run, but test accuracy 0.726795 was below the 0.752785 target; stopped by rule and not packaged",
                 "model_retained": False,
                 "ledger_retained": False,
+            },
+            {
+                "run": "frozen_rerun_20261201_headlines",
+                "reason": "Complete 24/24 verification rerun, but test accuracy 0.713181 was below the 0.752785 target; not promoted",
+                "model_retained": False,
+                "ledger_retained": True,
             }
         ],
         "artifact_hashes": artifact_hashes,

@@ -35,10 +35,12 @@ The runtime still reports `formal_runtime_checks_passed=false`, `eligible_for_fo
 
 ## Billing summary
 
-| Task | Calls | Input tokens | Output tokens | Platform-ledger CNY | Official-standard CNY |
-|---|---:|---:|---:|---:|---:|
-| Coupon | 22 | 53,249 | 28,114 | 0.165705 | 0.331410 |
-| Headlines | 22 | 64,309 | 40,864 | 0.227765 | 0.455530 |
-| Total | 44 | 117,558 | 68,978 | 0.393470 | 0.786940 |
+| Run group | Task | Calls | Input tokens | Output tokens | Platform-ledger CNY | Official-standard CNY |
+|---|---|---:|---:|---:|---:|---:|
+| Packaged final artifacts | Coupon | 22 | 53,249 | 28,114 | 0.165705 | 0.331410 |
+| Packaged final artifacts | Headlines | 22 | 64,309 | 40,864 | 0.227765 | 0.455530 |
+| Frozen-version verification | Coupon | 22 | 55,841 | 38,356 | 0.209265 | 0.418530 |
+| Frozen-version verification | Headlines | 22 | 70,863 | 38,185 | 0.223603 | 0.447206 |
+| **Total development spend** | **Both** | **88** | **244,262** | **145,519** | **0.826338** | **1.652676** |
 
-The platform ledger uses the recorded off-peak rates. The standard reconciliation applies the same tokens at the 2026-10-21 official 2/8 schedule and remains far below the RMB 20 cap. These runs are development-scope, so the course-budget charge is zero.
+The platform ledger uses the recorded off-peak rates. The standard reconciliation applies the same tokens at the 2026-10-21 official 2/8 schedule and remains far below the RMB 20 cap. These runs are development-scope, so the course-budget charge is zero. The verification reruns were not promoted: Coupon tied at 0.791486; Headlines scored 0.713181, below the packaged 0.752785.

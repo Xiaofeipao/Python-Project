@@ -27,7 +27,7 @@
     "coupon": 0.33141,
     "headlines": 0.45553
   },
-  "official_standard_total_rmb": 0.78694,
+  "official_standard_total_rmb": 1.652676,
   "course_budget_scope": "development",
   "course_budget_rmb": 20,
   "course_budget_cost_rmb": 0,
@@ -40,7 +40,7 @@
     "final_artifacts/billing/headlines_24trial_ledger.json",
     "docs/accounting/policy.md"
   ],
-  "note": "Both figures use the same recorded token counts and exclude cache discounts and free credits. The platform ledger was explicitly configured for the official off-peak schedule (1/4 CNY per million); the standard-price reconciliation applies the 2026-10-21 official standard schedule (2/8 CNY per million) so the RMB 20 cap can be checked without relying on the lower off-peak figure. These runs are development-scope, so the course-budget charge is zero; the standard-rate total is still well below RMB 20. Coupon's ledger and pricing were refreshed for the current-source rerun; Headlines retains its previous-source ledger and model.",
+  "note": "Final artifact ledgers cover the packaged 44 calls (CNY 0.393470). The frozen-version verification reruns add 44 calls (CNY 0.432868); both figures use recorded tokens and exclude cache discounts or free credits. Combined development spend is CNY 0.826338 at platform rates and CNY 1.652676 at official standard rates, still below the CNY 20 cap. The Headlines verification rerun scored 0.713181 and was not promoted.",
   "source_versions": {
     "coupon": {
       "source_sha256": "07c7154aaba30eec7e331a95336d92162a5b343f288a18d377f7df252d79f45e",
@@ -50,5 +50,18 @@
       "source_sha256": "419067ab544c5c9467985ca9bd531dcfc33f00bd5e264af15bdb2d903dc5bb24",
       "status": "retained_previous_source"
     }
-  }
+  },
+  "verification_platform_costs_rmb": {
+    "coupon": 0.209265,
+    "headlines": 0.223603
+  },
+  "verification_official_standard_costs_rmb": {
+    "coupon": 0.41853,
+    "headlines": 0.447206
+  },
+  "verification_platform_total_rmb": 0.432868,
+  "verification_official_standard_total_rmb": 0.865736,
+  "final_artifact_platform_total_rmb": 0.39347,
+  "final_artifact_official_standard_total_rmb": 0.78694,
+  "combined_platform_total_rmb": 0.826338
 }
