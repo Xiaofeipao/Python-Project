@@ -9,7 +9,7 @@
   "frozen_manifest_sha256": "4297d3d84bc98f105cf2c4bb8d9c7310ccd5caab36ffa8a8639814579a76a71e",
   "final_freeze": "FINAL_FREEZE.json",
   "file_count": 890,
-  "total_bytes": 941427989,
+  "total_bytes": 941383871,
   "excluded": [
     "PACKAGE_MANIFEST.json (this file)",
     "transient TeX auxiliaries and Python caches",
@@ -24,8 +24,8 @@
       "sha256": "393d17971dbfe75ca13535f256bd6c57536e3931ed8f855a96265cd21b991059"
     },
     "FINAL_FREEZE.json": {
-      "bytes": 7632,
-      "sha256": "314fbdb97d000e126e661ba1185634d3b92e44790aebbd16ee9ea9ce72f42d42"
+      "bytes": 7695,
+      "sha256": "8f0e9486f6a7aecc95032127b69d23706f01f60b85d86b955d879ad991c81cab"
     },
     "MISSING_ITEMS.md": {
       "bytes": 1160,
@@ -188,8 +188,8 @@
       "sha256": "d752b9db7509dfdffd3dd82c204eb0016f4a923ee61eb5ebe2d6dd5ca5a195f7"
     },
     "docs/report/README.md": {
-      "bytes": 806,
-      "sha256": "a678e3c03dd2959d5475b5d9c4f6d7dbf029c66dc12b3b4908b43f7cd1dbe6e1"
+      "bytes": 543,
+      "sha256": "7728e492959a0b848efd277695f1451fe0d98b350eacb8a8a1d104d18463950d"
     },
     "docs/report/REFERENCE_VERIFICATION.md": {
       "bytes": 1607,
@@ -208,16 +208,16 @@
       "sha256": "388d6ef096e8f06a4c2f7c0601a806c0fb742ddaf4253376ba51e1138685885a"
     },
     "docs/report/latex/report.pdf": {
-      "bytes": 207211,
-      "sha256": "35ff21523202ad3eddffee5804045c6be1329c2e20486be5d7a211384bb3630f"
+      "bytes": 196303,
+      "sha256": "20f530a778389bb18d5d9e6b933f4d6c89daa3b26a01b47c6420be71fcc9101c"
     },
     "docs/report/latex/report.tex": {
-      "bytes": 38512,
-      "sha256": "3d8783c331a1c4b54cc6eac8db93be655e8d6db9586d80559fd104e18fa43c99"
+      "bytes": 32915,
+      "sha256": "147a18a05a29cee87915d7d530c1af5fc71cea8c115f938839e964c979bd8ca8"
     },
     "docs/report/report.pdf": {
-      "bytes": 207211,
-      "sha256": "35ff21523202ad3eddffee5804045c6be1329c2e20486be5d7a211384bb3630f"
+      "bytes": 196303,
+      "sha256": "20f530a778389bb18d5d9e6b933f4d6c89daa3b26a01b47c6420be71fcc9101c"
     },
     "final_artifacts/DECISION_RECORD.md": {
       "bytes": 3661,
@@ -3112,8 +3112,8 @@
       "sha256": "1c5e76572f1e4d1a24c8d3f5facc3d84d33f9d6d26526c2b454a6100cb12c8ff"
     },
     "report.pdf": {
-      "bytes": 207211,
-      "sha256": "35ff21523202ad3eddffee5804045c6be1329c2e20486be5d7a211384bb3630f"
+      "bytes": 196303,
+      "sha256": "20f530a778389bb18d5d9e6b933f4d6c89daa3b26a01b47c6420be71fcc9101c"
     },
     "report_latex/BUILD.md": {
       "bytes": 771,
@@ -3124,8 +3124,8 @@
       "sha256": "35ff21523202ad3eddffee5804045c6be1329c2e20486be5d7a211384bb3630f"
     },
     "report_latex/report.tex": {
-      "bytes": 38512,
-      "sha256": "3d8783c331a1c4b54cc6eac8db93be655e8d6db9586d80559fd104e18fa43c99"
+      "bytes": 32915,
+      "sha256": "147a18a05a29cee87915d7d530c1af5fc71cea8c115f938839e964c979bd8ca8"
     },
     "requirements-gpu.txt": {
       "bytes": 324,

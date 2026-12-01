@@ -173,18 +173,19 @@
     },
     "report_pdf": {
       "path": "report.pdf",
-      "bytes": 207211,
-      "sha256": "35ff21523202ad3eddffee5804045c6be1329c2e20486be5d7a211384bb3630f"
+      "bytes": 196303,
+      "sha256": "20f530a778389bb18d5d9e6b933f4d6c89daa3b26a01b47c6420be71fcc9101c"
     },
     "report_tex": {
       "path": "report_latex/report.tex",
-      "bytes": 38512,
-      "sha256": "3d8783c331a1c4b54cc6eac8db93be655e8d6db9586d80559fd104e18fa43c99"
+      "bytes": 32915,
+      "sha256": "147a18a05a29cee87915d7d530c1af5fc71cea8c115f938839e964c979bd8ca8"
     },
     "docs_report_pdf": {
       "path": "docs/report/latex/report.pdf",
-      "bytes": 207211,
-      "sha256": "35ff21523202ad3eddffee5804045c6be1329c2e20486be5d7a211384bb3630f"
+      "bytes": 196303,
+      "sha256": "20f530a778389bb18d5d9e6b933f4d6c89daa3b26a01b47c6420be71fcc9101c"
     }
-  }
+  },
+  "report_status": "planned_same_version_evaluation_pending"
 }
