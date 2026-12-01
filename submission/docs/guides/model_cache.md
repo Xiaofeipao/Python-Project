@@ -78,3 +78,13 @@ The entire `.pretrained_cache/` is ignored by Git. GitHub receives code and setu
 instructions, not multi-gigabyte model weights. A fresh clone must run the setup
 command or receive a separately copied cache. Incomplete or absent resources
 retain the existing runtime download/fallback behavior.
+
+## Weight-free submission
+
+Public pretrained weights and large fitted weights may be omitted under the
+instructor clarification. The submission README lists exact public model
+versions, download URLs and loading behavior, and documents the generic
+`scripts/workflows/refit_prediction.py` recipe-replay command. Keep recorded
+source snapshots and selection metadata: the refit script uses them to rebuild
+fitted preprocessing and generate predictions without an existing model file.
+Omitting weights does not waive the source-version consistency or log requirements.

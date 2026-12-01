@@ -59,7 +59,7 @@ window remains supported, but no unseen evaluation has been performed here.
   claimed for the current unfrozen source.
 - Retain the disclosure that released tests were reused during development.
   Future unseen evaluation must not repeat that procedure.
-- Confirm authors, student IDs, member contributions and individual AI usage.
+- Confirm the AI tool usage statement.
 - Update report.pdf from the actual final experiment records. The current report
   describes the reviewed local working tree and leaves empirical accuracy blank.
 - Assemble models, runnable preprocessing/prediction code, results and execution

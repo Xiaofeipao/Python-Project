@@ -21,6 +21,27 @@ def build_model(profile, candidate, config):
         from superagent.preprocessing.feature_selection import FeatureFilter
         model.steps.insert(-1, ('feature_filter', FeatureFilter(candidate['feature_filter'],
                            candidate.get('percentile',50),config.seed)))
+    if candidate.get('fusion_mode') in {'oof_stack', 'oof_average'}:
+        from sklearn.ensemble import StackingClassifier
+        from superagent.models.tabular import ProbabilityBlend
+        blend = model.named_steps['classifier']
+        if not isinstance(blend, ProbabilityBlend):
+            raise ValueError('OOF fusion requires a probability blend')
+        folds = candidate.get('oof_folds', 3)
+        from sklearn.model_selection import StratifiedKFold
+        members = [(f'member_{i}', Pipeline([('preprocess', model.named_steps['preprocess']),
+                                             ('classifier', member)]))
+                   for i, member in enumerate(blend.estimators)]
+        # Complete preprocessing is cloned and fitted separately within each fold.
+        if candidate['fusion_mode'] == 'oof_average':
+            from superagent.models.fusion import OOFProbabilityBlend
+            classifier = OOFProbabilityBlend([m for _, m in members], folds=folds, random_state=config.seed)
+        else:
+            classifier = StackingClassifier(
+                estimators=members, final_estimator=LogisticRegression(C=.1, max_iter=1000),
+                cv=StratifiedKFold(folds, shuffle=True, random_state=config.seed),
+                stack_method='predict_proba', n_jobs=1)
+        model = Pipeline([('preprocess', 'passthrough'), ('classifier', classifier)])
     if candidate.get('swap_tta'):
         from superagent.models.decision import PairwiseSwapTTA
         model = Pipeline([('preprocess', 'passthrough'),
@@ -35,10 +56,31 @@ def build_model(profile, candidate, config):
 
 def _build_model(profile, candidate, config):
     family = candidate["family"]
-    if family == 'frozen_image_logistic':
+    if family == 'hist_boost':
+        from sklearn.ensemble import HistGradientBoostingClassifier
+        if profile['data_type'] != 'tabular':
+            raise ValueError('Histogram boosting requires tabular input')
+        return Pipeline([('preprocess', preprocessor(profile, dict(candidate, encoding='ordinal'), config.image_root)),
+                         ('classifier', HistGradientBoostingClassifier(
+                             max_iter=candidate.get('iterations', 200),
+                             max_leaf_nodes=candidate.get('num_leaves', 15),
+                             l2_regularization=candidate.get('reg_lambda', 10.),
+                             learning_rate=candidate.get('learning_rate', .05), random_state=config.seed))])
+    if family == 'numeric_knn':
+        from sklearn.neighbors import KNeighborsClassifier
+        if profile['data_type'] != 'tabular' or profile.get('categorical_columns'):
+            raise ValueError('Nearest neighbors candidate requires numeric tabular features')
+        return Pipeline([('preprocess', preprocessor(profile, candidate, config.image_root)),
+                         ('classifier', KNeighborsClassifier(n_neighbors=candidate.get('neighbors', 3), weights='distance', n_jobs=1))])
+    if family in {'frozen_image_logistic', 'frozen_image_extra_trees'}:
         from superagent.models.neural import FrozenImageFeatures
         if profile['data_type'] != 'image':
             raise ValueError('Frozen image features require image input')
+        if family == 'frozen_image_extra_trees':
+            return Pipeline([('preprocess', FrozenImageFeatures(profile['image_column'], config.image_root,
+                size=96, device=config.device, threads=config.threads, random_state=config.seed)),
+                ('classifier', ExtraTreesClassifier(n_estimators=150, min_samples_leaf=3,
+                                                    random_state=config.seed, n_jobs=config.threads))])
         return Pipeline([('preprocess', FrozenImageFeatures(profile['image_column'], config.image_root,
                     size=candidate.get('size', 96), device=config.device, threads=config.threads,
                     batch_size=candidate.get('batch_size', 32), random_state=config.seed,
@@ -360,13 +402,15 @@ def _build_model(profile, candidate, config):
         encoded = [Pipeline([('preprocess', preprocessor(profile, {'family': 'xgboost'}, config.image_root)),
                             ('classifier', EncodedXGBoost(iterations=candidate.get('iterations', 1600),
                                                          random_state=config.seed + 101 * index,
+                                                         depth=candidate.get('xgb_depth', 6),
+                                                         reg_lambda=candidate.get('xgb_reg_lambda', 10),
                                                          threads=config.threads))])
                    for index in range(candidate.get('gpu_seeds', 1))]
         weight = candidate.get('gpu_weight', .25)
         leaf = candidate.get('leaf_weight', 0.)
         estimator = ProbabilityBlend([
-            *[NativeBoostClassifier(iterations=candidate.get('iterations', 1200), depth=8, learning_rate=.05,
-                                    l2_leaf_reg=5, threads=config.threads,
+            *[NativeBoostClassifier(iterations=candidate.get('iterations', 1200), depth=candidate.get('cat_depth', 8), learning_rate=candidate.get('cat_learning_rate', .05),
+                                    l2_leaf_reg=candidate.get('cat_l2', 5), threads=config.threads,
                                     random_state=config.seed + 101 * index) for index in range(3)], *encoded,
             *([NativeLeafBoost(random_state=config.seed, threads=config.threads)] if leaf else [])],
             weights=[(1 - weight - leaf) / 3] * 3 + [weight / len(encoded)] * len(encoded)

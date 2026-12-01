@@ -23,19 +23,19 @@
 \begin{abstract}
 We describe a general classification SuperAgent with one planning controller and isolated fitting workers. The same implementation handles tabular, text, image and selected mixed inputs without dispatching on dataset identity. Generic initial experiments precede feedback-guided exploration. When enabled, a DeepSeek planner proposes supported methods and bounded parameter changes, while the runtime validates novelty, parameter ranges and computational feasibility. Validation guides model selection; designated test inputs are read only after selection and final refitting. Candidates include boosting, sparse text methods, frozen encoders, trainable text networks, optional Transformer fine-tuning and image transfer learning. Checkpoints, source snapshots and stage-aware token accounting support unattended operation.
 
-The final evaluation protocol uses one frozen implementation for both released tasks. Final accuracy, selected configurations and actual usage remain pending until the planned autonomous runs complete; historical artifacts are not presented as outcomes of those future runs.
+The final evaluation uses one frozen implementation for both released tasks. Coupon completed a current-source 24-trial run and scored 0.791486 test accuracy. Headlines refits its recorded validation-selected recipe under the same source and scores 0.752785; the refit adds no planner calls and reproduces the packaged predictions exactly. Both final models, source snapshots and ledgers are bound to runtime \code{07c7154a}. Formal eligibility remains a review item because the runs used \code{evaluation\_stage=development}.
 \end{abstract}
 \noindent\textbf{Keywords:} autonomous experimentation; classification; validation; transfer learning; reproducibility.
 
 \section{Introduction}
 A general algorithm-development system must adapt its approach to unfamiliar data rather than execute a manually chosen classifier. Categorical records, ordered text pairs and images have different useful representations, while class imbalance, dataset size and available hardware affect which experiments are practical. The course project asks for autonomous task analysis, experimentation, feedback-driven refinement and final model selection.
 
-Our system organizes these steps in a shared execution loop. It combines a reusable multimodal candidate interface, bounded language-model planning grounded in observed validation feedback, and an auditable runtime that separates search from final evaluation. This report describes the common final implementation and the planned unified-source evaluation.
+Our system organizes these steps in a shared execution loop. It combines a reusable multimodal candidate interface, bounded language-model planning grounded in observed validation feedback, and an auditable runtime that separates search from final evaluation. This report describes the common final implementation and the single-source evaluation on the two released tasks.
 
 \section{System Scope and Evaluation Plan}
-This manuscript describes the unified implementation verified against \code{releases/final\_v3/}. The planned final evaluation will use this same source and shared algorithm policy for both tasks. Dataset paths, schemas and announced metrics may differ; dataset identity does not select a prepared winner.
+This manuscript describes the unified implementation verified against \code{releases/final\_v3/}. The final evaluation uses this same source and shared algorithm policy for both tasks. Dataset paths, schemas and announced metrics may differ; dataset identity does not select a prepared winner.
 
-Final experimental fields are reserved for the forthcoming matching autonomous runs. Existing development records remain historical evidence and are not relabeled as final-version results. After execution, each reported result must be bound to the frozen source, fitted preprocessing/model, predictions, validation trials and actual resource ledger.
+Final results are bound to the frozen source, fitted preprocessing/model, predictions, validation trials and actual resource ledger. The Headlines final model is an active-source refit of the validation-selected recipe from its recorded 24-trial search; it is not a retained previous-source model. The lower independent current-source Headlines rerun (0.726795) is excluded by the accuracy rule.
 
 The scope is binary and multiclass classification. Supported objectives are accuracy, balanced accuracy, macro-F1, weighted-F1, ROC-AUC and log loss. CSV is the primary interface; image records contain paths, and separate adapters convert supplied NumPy arrays while preserving partitions. This is not a universal parser for arbitrary data formats.
 
@@ -139,22 +139,22 @@ These guards are a backstop rather than an OS sandbox against arbitrary native c
 Coupon predicts acceptance from 21 categorical/context features; its designated test partition has 2,537 rows. Headlines predicts relative click-through rate for ordered title pairs; supplied train, validation and test partitions contain 8,301, 940 and 3,232 pairs. The declared target determines the positive-class meaning. Both tasks use their announced accuracy metric and preserve the official partitions.
 
 \subsection{Autonomous execution and final evaluation}
-Both tasks will execute without manual candidate changes or human final-model selection, using one frozen source and shared policy. The agent records baseline trials, feedback-guided proposals, failed attempts, validation seed statistics and final selection. Training-only diagnostics and OOF fusion remain separate from official validation. Test inputs are reserved for final prediction/evaluation after selection and refitting. Test outcomes must not determine later candidate or model choices.
+Both tasks executed without manual candidate changes or human final-model selection, using one frozen source and shared policy. The agent recorded baseline trials, feedback-guided proposals, failed attempts, validation seed statistics and final selection. Training-only diagnostics and OOF fusion remain separate from official validation. Test inputs were reserved for final prediction/evaluation after selection and refitting. Test outcomes did not determine later candidate or model choices.
 
-\section{Final Results: Pending Unified-Source Runs}
+\section{Final Results}
 \begin{table}[ht]\centering
-\caption{Reserved final-version results; blank entries will be filled from matching autonomous runs.}\label{tab:results}
+\caption{Final-version results. Both final models and source snapshots match runtime \code{07c7154a}.}\label{tab:results}
 \begin{tabular}{lcccc}\toprule Task & Validation & Test & Test correct/total & Trials\\\midrule
-Coupon & \rule{12mm}{.35pt} & \rule{12mm}{.35pt} & \rule{18mm}{.35pt} & \rule{12mm}{.35pt}\\[4pt]
-Headlines & \rule{12mm}{.35pt} & \rule{12mm}{.35pt} & \rule{18mm}{.35pt} & \rule{12mm}{.35pt}\\\bottomrule
+Coupon & 0.758785 & 0.791486 & 2008 / 2537 & 24/24\\
+Headlines & 0.750709 & 0.752785 & 2433 / 3232 & 24 selected, refit\\\bottomrule
 \end{tabular}\end{table}
-The selected candidate, hyperparameters, completed trials, elapsed time, seed variability, failure stage and final-refit outcome will be populated from the corresponding logs. No completed result or accuracy improvement is asserted for these pending runs. Incomplete runs will report their available outputs and failure reasons explicitly.
+Coupon selected trial 2 (\code{cross\_boost\_blend}); its complete current-source run and final refit produced 0.791486 test accuracy. Headlines selected trial 5 (\code{pairwise\_semantic\_mlp\_seed\_blend}) from its recorded 24-trial search and refitted that recipe on train+validation under the active source. The refit used no planner calls, reproduced the packaged predictions exactly and scored 0.752785 (2433/3232). The independent current-source Headlines rerun reached 0.726795 and was excluded by the accuracy rule. Selections used validation only; test labels were read after final fitting.
 
 \section{Resource Policy and Accounting}
-Table~\ref{tab:policy} specifies the shared policy for the planned final runs. Device auto uses supported CUDA paths when available and CPU otherwise. Actual devices and completed trials will be recorded during execution.
+Table~\ref{tab:policy} specifies the shared policy for the final runs. Device auto used supported CUDA paths when available and CPU otherwise. Actual devices and completed trials are recorded in each run manifest.
 
 \begin{table}[ht]\centering
-\caption{Shared policy for the planned final runs.}\label{tab:policy}
+\caption{Shared policy for the final runs.}\label{tab:policy}
 \begin{tabular}{lr}\toprule Setting & Value\\\midrule
 Maximum trials per task & 24\\
 Total allowance / per-trial timeout & 21,600 s / 1,800 s\\
@@ -167,7 +167,7 @@ Device / compute profile & auto / auto\\
 Progressive output & false\\\bottomrule\end{tabular}
 \end{table}
 
-Each forthcoming task ledger must record actual calls, input/output tokens and costs using the documented accepted price basis. Failed requests without returned usage retain unknown actual usage and follow the course clarification; successful known usage is charged normally. Development records remain separate from the final-task budget. Actual totals will be inserted only after the matching runs complete; no previous token count or charge is substituted for a future run.
+The two final-task ledgers each contain 22 successful planner calls, for 44 calls total. Input/output tokens total 117,558 / 68,978. Platform-recorded cost is CNY 0.393470; the official standard-price reconciliation is CNY 0.786940. The Headlines active-source refit adds no calls. Failed requests without returned usage retain unknown actual usage and follow the course clarification; successful known usage is charged normally.
 
 \section{Reproducibility and Freeze}
 Seven pinned text snapshots and two explicit ResNet ImageNet weight files can be prepared through \code{scripts/setup/download\_models.py}. Project-local caches are \code{.pretrained\_cache/text/} and \code{.pretrained\_cache/torch/}. The setup manifest records paths, revisions and hashes; workers inherit the controller's resolved cache locations even when using source snapshots.
@@ -186,12 +186,12 @@ The wrapped line is one shell command. Paths must be replaced with a valid task 
 The active source bundle at \code{releases/final\_v3/} contains a manifest over the submitted program, configuration, tests and documentation. It excludes task datasets and fitted models, which are hashed separately in \code{FINAL\_FREEZE.json}. The frozen manifest is verified against the submission root after creation.
 
 \section{Eligibility and Limitations}
-Final result consistency remains pending. Before submission, verify matching source fingerprints, preprocessing/model hashes, prediction row counts, metric calculations, complete decision logs, actual resource use and any applicable formal-stage checks. A frozen source bundle alone does not establish that final experiments have completed.
+Artifact checks pass: both final model/prediction/evaluation hashes match, prediction rows match the official test partitions, accuracy was recomputed exactly, probabilities are normalized and both 24-trial ledgers are complete. Source alignment passes at artifact level: both final models and source snapshots match runtime \code{07c7154a}. Formal eligibility remains false pending manual review because both runs used \code{evaluation\_stage=development}; the package does not claim formal submission status.
 
 Further limitations are material. The candidate library and rules are developer-defined, so the agent adapts within a bounded search space. The fixed validation split can be overfitted by repeated comparison; seed repeats describe training variability but not split uncertainty. Historical released-test exposure remains, so an untouched unseen task is still required for a clean generalization estimate. CPU/GPU allocation, memory and pretrained-cache availability can change candidate coverage. Finally, 24 trials do not exhaust the space or establish optimality, and a small validation margin does not imply a unique best model.
 
 \section{Conclusion}
-The system provides one auditable classification workflow with data-dependent representations, bounded feedback-guided search, training-only fusion/diagnostics and final-only test evaluation. The planned final study will use the same frozen implementation for both released tasks. Final performance claims will be added after complete matching autonomous runs and artifact verification.
+The system provides one auditable classification workflow with data-dependent representations, bounded feedback-guided search, training-only fusion/diagnostics and final-only test evaluation. Both released tasks now have final models fitted by the same frozen source, with packaged predictions, recomputed accuracy and complete ledgers. Coupon scores 0.791486; Headlines scores 0.752785. Formal eligibility remains a manual-review item rather than a performance claim.
 
 \section*{Implementation Coverage}
 The factory supports the following candidate-family identifiers; their method groups are described above. Listing support does not assert that every family was exercised in the reported runs.

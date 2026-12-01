@@ -29,8 +29,8 @@
     "decision_threshold": 0.49
   },
   "validation_score": 0.7507092198581561,
-  "model_path": "C:\\DoubaoRuns\\headlines24_clean_20261130_183148\\headlines\\agent\\model.joblib",
-  "final_test_score": null,
+  "model_path": "final_artifacts/headlines/agent/model.joblib",
+  "final_test_score": 0.7527846534653465,
   "model_usage": {
     "evaluation_id": "headlines24clean_20261130_183148-headlines",
     "budget_rmb": "20",
@@ -52,7 +52,7 @@
     "token_usage_complete": true,
     "accounting_complete": true,
     "within_budget": true,
-    "ledger_path": "C:\\DoubaoRuns\\model_usage\\b5a7e78febc134405ad0f35166d2ba73025ee420d3162e75a792df38fba0b8ee\\ledger.json",
+    "ledger_path": "final_artifacts/billing/headlines_24trial_ledger.json",
     "requires_all_agents_to_share_ledger": true,
     "llm_mode": "required",
     "run_id": "c7b2cb41d25b491089506e97dd3c9e9d",
@@ -62,5 +62,12 @@
   "formal_runtime_checks_passed": false,
   "eligible_for_formal_submission": false,
   "submission_review_required": true,
-  "elapsed_seconds": 2901.8280000000086
+  "elapsed_seconds": 2901.8280000000086,
+  "model_sha256": "30bacaca3d622d42836d5b05363c0712d47328ed5e38eb67394370bb0c909f03",
+  "source_sha256": "07c7154aaba30eec7e331a95336d92162a5b343f288a18d377f7df252d79f45e",
+  "source_status": "current_source_refit",
+  "selection_source_sha256": "419067ab544c5c9467985ca9bd531dcfc33f00bd5e264af15bdb2d903dc5bb24",
+  "same_source_for_both_tasks": true,
+  "final_refit_elapsed_seconds": 113.125,
+  "updated_at": "2026-12-01T14:01:27+08:00"
 }

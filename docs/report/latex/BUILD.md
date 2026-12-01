@@ -1,24 +1,18 @@
-# Building the Single-Column Manuscript
+# Building the Report
 
-The source uses the standard `article` class with A4 paper, 11-point Times-style text, 25 mm margins and one column. It is a research-paper style, not a named journal's official template.
-
-From `docs/report/latex/`, compile twice:
+Compile `report.tex` twice using pdfLaTeX:
 
 ```text
 pdflatex -interaction=nonstopmode -halt-on-error report.tex
 pdflatex -interaction=nonstopmode -halt-on-error report.tex
 ```
 
-Then copy `report.pdf` to `../report.pdf`, the canonical tracked report. On PowerShell:
+Copy the resulting PDF to `../report.pdf`. The source uses the standard article
+class, A4 paper, 11-point Times-style text, 25 mm margins and one column.
+Standard packages include fontenc, mathptmx, amsmath, amssymb, graphicx, booktabs,
+array, tabularx, geometry, microtype, fancyhdr, enumitem, titlesec and hyperref.
+The diagram and bibliography are embedded; no external figure or BibTeX run is
+needed. Results come from the packaged Coupon and Headlines 24-trial runs; the
+report does not claim formal eligibility or untouched unseen-task performance.
 
-```powershell
-Copy-Item -LiteralPath report.pdf -Destination ../report.pdf -Force
-```
-
-Alternatively upload `report.tex` to Overleaf and choose pdfLaTeX. Standard packages used include fontenc, mathptmx, amsmath, amssymb, graphicx, booktabs, array, tabularx, geometry, microtype, fancyhdr, enumitem, titlesec and hyperref. The workflow diagram and references are embedded in the source. No BibTeX, external image, API key or model execution is required.
-
-The examined implementation is the local working tree based on commit `b4716f8`, including the reviewed unpushed changes. Empirical accuracy fields remain blank by request. Complete them only from matching autonomous runs and corresponding prediction/model/log artifacts. Confirm author information separately.
-
-Legacy `generated.tex`, `report_data.json`, figures and `IEEEtran.cls` remain historical assets; this manuscript does not import them. The historical `scripts/reporting/update_report_data.py` helper does not populate the new blank result table and should not be used to overwrite this report's evidence scope.
-
-Paragraph formatting follows the standard article convention: first paragraphs after headings are flush left; later normal paragraphs have a 1.5 em first-line indent. Extra paragraph spacing is zero. The embedded bibliography contains model/algorithm and software sources.
+Keep `\date{}` empty and do not add a manuscript-status subtitle below the authors. Body citation numbers link to bibliography entries; bibliography back-reference page numbers link back to the cited pages. Compile three times after changing references or pagination.

@@ -105,6 +105,32 @@ class PairwiseOverlapFeatures(BaseEstimator, TransformerMixin):
         return self.scaler_.transform(self._rows(X))
 
 
+class PairwiseRichFeatures(PairwiseOverlapFeatures):
+    """Pairwise overlap plus containment, length and punctuation asymmetry.
+
+    Kept separate from PairwiseOverlapFeatures so existing fitted artifacts
+    continue to produce exactly the seven features their scalers expect.
+    """
+
+    def _rows(self, X):
+        base = super()._rows(X)
+        extra = []
+        for first, second in zip(X[self.columns[0]], X[self.columns[1]]):
+            a, b = str(first), str(second)
+            ta, tb = set(self.TOKEN.findall(a.lower())), set(self.TOKEN.findall(b.lower()))
+            length_a, length_b = len(a.split()), len(b.split())
+            extra.append([
+                len(ta & tb) / (min(len(ta), len(tb)) or 1),
+                len(ta - tb) / (len(ta) or 1),
+                len(tb - ta) / (len(tb) or 1),
+                length_a / 20.,
+                length_b / 20.,
+                (a.count('?') - b.count('?')) / 3.,
+                (a.count('!') - b.count('!')) / 3.,
+            ])
+        return np.hstack([base, np.asarray(extra, dtype=np.float32)])
+
+
 class MultiTextFeatures(BaseEstimator, TransformerMixin):
     """Shared training vocabulary, preserving column identity or signed differences."""
     def __init__(self, columns, analyzer="word", representation="difference", max_features=30000,

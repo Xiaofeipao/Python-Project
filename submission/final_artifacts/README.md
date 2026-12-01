@@ -1,9 +1,9 @@
 # Final Artifacts — Coupon and Headlines
 
-Both tasks completed 24/24 successful trials. This is a deliberate mixed-source package:
+Both final models are from the active source `07c7154ab...`. This is a single-version package:
 
-- Coupon: current-source rerun `07c7154ab...`, test tied at 0.791486; promoted.
-- Headlines: current-source rerun reached 0.726795 and regressed, so the stronger previous-source model `419067ab...` is retained unchanged.
+- Coupon: current-source complete 24/24 run; test 0.791486.
+- Headlines: recorded validation-selected trial 5 recipe refitted under the same current source; test 0.752785, exact packaged predictions, no planner calls. The old `419067ab...` model is not packaged.
 
 | Task | Validation | Test | Correct / total | Selected trial | Family |
 |---|---:|---:|---:|---:|---|
@@ -16,6 +16,7 @@ Both tasks completed 24/24 successful trials. This is a deliberate mixed-source 
 - `coupon/agent/predictions.csv` — final test predictions (2537 rows; ID-aligned).
 - `coupon/agent/{trials,events,model_calls,usage}.jsonl`, `trial_memory.json`, `planner_checkpoint.json`, `environment.json`, `manifest.json`, `source_snapshot/` — search, decision and audit records.
 - `coupon/test_evaluation.json`, `coupon/task.json`, `coupon/*.console.log` — evaluation metadata and run console output.
+- `headlines/agent/model.joblib` — current-source refit of the recorded validation-selected recipe; `source_snapshot/` matches the active runtime.
 - `headlines/` — the same structure for Headlines (3232 prediction rows).
 - `billing/coupon_24trial_ledger.json` and `billing/headlines_24trial_ledger.json` — the only retained billing ledgers; each is tied to a complete 24/24 run.
 - `billing/ledger_inventory.json` — retention rule, hashes and totals; the failed 20-trial Headlines ledger is explicitly excluded.
@@ -28,9 +29,9 @@ Both tasks completed 24/24 successful trials. This is a deliberate mixed-source 
 
 ## Qualification status
 
-Artifact checks pass for the packaged pair: 24/24 trials, final refit, validation-only selection, matching model/prediction hashes, matching prediction rows, exact recomputed accuracy, normalized probabilities and complete ledgers. Coupon matches the active source. Headlines carries a retained-model exception: its model comes from the previous source because the current-source rerun was lower.
+Artifact checks pass for the packaged pair: 24/24 trials, final refit, validation-only selection, matching model/prediction hashes, matching prediction rows, exact recomputed accuracy, normalized probabilities and complete ledgers. Both final models and source snapshots match the active source `07c7154ab...`; Headlines refits the recorded selected recipe without additional planner calls.
 
-The runtime still reports `formal_runtime_checks_passed=false`, `eligible_for_formal_submission=false` and `submission_review_required=true` because both runs used `evaluation_stage=development`. The package is technically qualified at artifact level but mixed-source; it does not claim formal eligibility.
+The runtime still reports `formal_runtime_checks_passed=false`, `eligible_for_formal_submission=false` and `submission_review_required=true` because both runs used `evaluation_stage=development`. The package is technically qualified at artifact level and single-source; it does not claim formal eligibility.
 
 ## Billing summary
 

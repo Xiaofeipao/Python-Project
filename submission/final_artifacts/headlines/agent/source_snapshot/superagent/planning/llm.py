@@ -102,6 +102,7 @@ def planning_context(profile, history, metric, menu):
                                   "failure_category": ('allocation' if 'out of memory' in record.get('error', '').lower() else record['status']) if record['status'] != 'success' else None,
                                   "validation_score": record.get("score"),
                                   "validation_std": record.get('validation_std'),
+                                  'group_diagnostic': record.get('group_validation', {}),
                                   'nested_diagnostic':{k:record.get('nested_validation',{}).get(k) for k in ('status','mean','std')}} for record in history[-5:]],
         'family_statistics': family_stats(history, metric),
         'best_previous': max(({'candidate': h['candidate'], 'score': h['score'], 'std': h.get('validation_std')}

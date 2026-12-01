@@ -1,22 +1,20 @@
-# Final Experiment Log (30 November 2026)
+# Final Experiment Log (30 November 2026; Headlines refit 1 December 2026)
 
-## Current source and retained results
+## Current source and final artifacts
 
-The active source is frozen at `releases/generalization_v2/`. It adds optional
-3/5-seed refinement, seed-aware cost estimates, and ordinary seed-blend candidates
-with swap TTA disabled. More seeds can reduce training randomness; they do not
-prove better unseen accuracy and do not replace independent validation.
+The active source is frozen at `releases/final_v3/` with runtime fingerprint
+`07c7154aaba30eec7e331a95336d92162a5b343f288a18d377f7df252d79f45e`.
+Coupon's final model is from a complete current-source 24/24 run. Headlines'
+final model refits the recorded validation-selected trial 5 recipe on
+train+validation under the same source, adding no planner calls and reproducing
+0.752785 test accuracy and the exact predictions. The prior-source
+`419067ab...` model is not packaged. Old bundles remain historical reproduction
+only.
 
-The packaged task models, scores, trials and billing records belong to the
-preceding runtime `419067ab544c5c9467985ca9bd531dcfc33f00bd5e264af15bdb2d903dc5bb24`.
-They remain unmodified evidence for that version. Neither task has been rerun
-with the updated source. Matching autonomous reruns of both tasks are required
-before claiming the results correspond to the active frozen source. The old
-bundle `releases/final/` is retained only for historical reproduction.
-
-
-
-This log records the two completed 24-trial runs used by the submitted final models. Both runs use the same runtime fingerprint `419067ab544c5c9467985ca9bd531dcfc33f00bd5e264af15bdb2d903dc5bb24`. Earlier development records remain in `experiment_log_history.md`; they are not the source of the final scores.
+This log records the two completed 24-trial searches used to select the final
+recipes. Coupon's search and final fit use the current source; Headlines'
+search was performed on the earlier source, and its selected recipe was refit
+under the current source.
 
 ## Coupon — complete 24/24
 

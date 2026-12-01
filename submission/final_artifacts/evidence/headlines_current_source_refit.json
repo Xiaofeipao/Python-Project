@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-01T14:01:37+08:00",
+  "status": "passed",
+  "purpose": "Refit the recorded Headlines selected recipe with the active final_v3 source and verify the packaged model and predictions.",
+  "runtime_sha256": "07c7154aaba30eec7e331a95336d92162a5b343f288a18d377f7df252d79f45e",
+  "selection_source_sha256": "419067ab544c5c9467985ca9bd531dcfc33f00bd5e264af15bdb2d903dc5bb24",
+  "selection_source_status": "recorded_recipe_source",
+  "model": {
+    "path": "final_artifacts/headlines/agent/model.joblib",
+    "sha256": "30bacaca3d622d42836d5b05363c0712d47328ed5e38eb67394370bb0c909f03",
+    "bytes": 893512414
+  },
+  "predictions": {
+    "path": "final_artifacts/headlines/agent/predictions.csv",
+    "sha256": "f7e6bfdb5d06ecb7706fd2e491c1365383a11a1c946d113d1551006cbce2af72",
+    "rows": 3232
+  },
+  "test_evaluation": {
+    "score": 0.7527846534653465,
+    "rows": 3232,
+    "correct": 2433,
+    "input_sha256": "d3a4e3977803861d60127b919babc77e07aa6fe3ffb06020c57f7ab1828ac300"
+  },
+  "refit": {
+    "method": "recorded selected trial 5 recipe refit on train+validation under the active source",
+    "api_calls": 0,
+    "elapsed_seconds": 113.125,
+    "test_access": "only final predict/evaluate after refit"
+  },
+  "interpretation": "The final Headlines model is fitted by the active source. The selected recipe and 24-trial search records come from the prior-source development run; the refit adds no planner calls and reproduces 0.752785 test accuracy and the exact packaged predictions."
+}

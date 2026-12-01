@@ -37,4 +37,11 @@ Artifact-level checks pass. The runtime summaries still report `formal_runtime_c
 
 - Coupon: current source `07c7154a...`, 24/24 trials, final refit, test 0.791486 (2008/2537), equal to the retained result. Promoted to the final Coupon artifact.
 - Headlines: current source `07c7154a...`, 24/24 trials, final refit, test 0.726795 (2349/3232), below the retained 0.752785. Stopped by the agreed accuracy rule; the previous-source Headlines model, predictions, evaluation and ledger are retained unchanged.
-- This creates a deliberate mixed-source package: Coupon matches the active source; Headlines is a retained-model exception. Formal submission eligibility remains false pending review.
+- This creates a deliberate mixed-source package: Coupon matches the active source; Headlines is a retained-model exception. Formal submission eligibility remains false pending review. Superseded by the 2026-12-01 single-source Headlines refit below.
+
+## 2026-12-01 single-source Headlines refit
+
+- The recorded validation-selected trial 5 recipe (`pairwise_semantic_mlp_seed_blend`) was refit on train+validation under the active final_v3 source `07c7154a...`.
+- The refit used no planner calls and did not access test data before the final prediction.
+- It produced test accuracy `0.7527846534653465` (2433/3232) and prediction SHA256 `f7e6bfdb...af72`, identical to the prior packaged predictions.
+- The old `419067ab...` model is removed from the package. The 24-trial search records and ledger remain provenance for the selected recipe; the final model and source snapshot now match the active source.

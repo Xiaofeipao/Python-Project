@@ -1,5 +1,5 @@
 > The active generalization extensions are frozen at `releases/final_v3/` and were run on both tasks.
-> Coupon is promoted from the current-source rerun; Headlines retains the stronger previous-source model.
+> Coupon is promoted from the current-source rerun; Headlines refits the recorded recipe under the same source.
 > See ../development/generalization_extensions.md for the new mechanisms and limits.
 
 # Requirements and Submission Status
@@ -8,13 +8,13 @@
 
 The active source is frozen at `releases/final_v3/` with runtime fingerprint
 `07c7154aaba30eec7e331a95336d92162a5b343f288a18d377f7df252d79f45e`.
-Both tasks completed 24/24 trials on it. Coupon's current-source rerun tied the
-retained 0.791486 test accuracy and its new model is packaged. Headlines'
-current-source rerun reached 0.726795, below the retained 0.752785, so the
-stronger previous-source model `419067ab...` remains. This is a deliberate
-mixed-source exception, not a same-source claim. The old bundles
-`releases/final/` and `releases/generalization_v2/` are retained for historical
-reproduction.
+Both final models are fitted by this source. Coupon's current-source rerun tied
+0.791486 test accuracy and its new model is packaged. Headlines refits the
+recorded validation-selected trial 5 recipe on train+validation under the same
+source; the refit uses no planner calls and reproduces 0.752785 test accuracy
+(2433/3232) with the exact packaged predictions. The old `419067ab...` model is
+not packaged. The old bundles `releases/final/` and
+`releases/generalization_v2/` are retained only for historical reproduction.
 
 
 

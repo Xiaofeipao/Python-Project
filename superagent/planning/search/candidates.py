@@ -1,6 +1,7 @@
 """Generic candidate catalog and feedback-guided local search."""
 
 import importlib.util
+import os
 from superagent.evaluation.metrics import utility
 from .allocation import candidate_key, metric_candidates, allocate_candidates
 
@@ -158,11 +159,30 @@ def next_candidate(profile, history, metric):
                      'batch_size': profile.get('neural_batch_size', 64), 'max_length': 256}
             initial.insert(0, fused)
             initial.insert(1, dict(fused, mlp_weight=.3))
+            # General seed averaging does not assume swapped texts invert labels.
+            if len(profile.get('class_counts') or {}) == 2:
+                initial.append(dict(fused, family='pairwise_semantic_mlp_seed_blend',
+                                    mlp_seeds=3, swap_tta=False))
             if metric == 'accuracy' and len(profile.get('class_counts') or {}) == 2:
                 # Compare this preset generic threshold using validation scores.
                 # Validation compares it with the unthresholded fusion; test
                 # outcomes must never determine this value or its selection.
                 initial.insert(1, dict(fused, decision_threshold=.475))
+            # Optional final-recipe anchor.  It is off by default so normal
+            # search is unchanged; an explicit environment variable selects
+            # either the OOF-calibrated blend or the earlier 3-seed TTA seed.
+            variant = os.environ.get('SUPERAGENT_SEED_BLEND')
+            if variant in {'oof75', 'baseline515'}:
+                seed = {'family': 'pairwise_semantic_mlp_seed_blend',
+                        'semantic_weight': .15 if variant == 'oof75' else .06,
+                        'mlp_weight': .35, 'C': 1.,
+                        'encoder_semantic': 'mpnet', 'encoder_mlp': 'bge',
+                        'hidden': 384, 'epochs': 40, 'learning_rate': .0007,
+                        'weight_decay': .02, 'dropout': .25,
+                        'batch_size': profile.get('neural_batch_size', 64),
+                        'max_length': 256, 'mlp_seeds': 3, 'swap_tta': True,
+                        'decision_threshold': .49 if variant == 'oof75' else .515}
+                initial.insert(0, seed)
     if profile['data_type'] == 'text' and profile.get('torch_available'):
         # Trainable text stacks are independent of the TF-IDF vocabulary.  Keep
         # them after the established sparse anchors so a large candidate list
@@ -277,14 +297,25 @@ def next_candidate(profile, history, metric):
             balanced.append({'family': 'xgboost', 'iterations': 1600, 'depth': 6,
                              'learning_rate': .03, 'reg_lambda': 10, 'balanced': True})
         initial[0:0] = balanced
+    # Optional generic methods follow established anchors, never task identity.
+    if profile['data_type'] == 'tabular':
+        initial.append({'family': 'hist_boost', 'iterations': 200, 'num_leaves': 15, 'reg_lambda': 10.})
+        if not profile.get('categorical_columns') and 10 <= profile.get('rows', 0) <= 5000:
+            initial.append({'family': 'numeric_knn', 'neighbors': 3})
+    if (profile['data_type'] == 'image' and profile.get('torch_available')
+            and importlib.util.find_spec('torchvision') is not None):
+        initial.append({'family': 'frozen_image_extra_trees'})
     initial = metric_candidates(profile, history, metric) + initial
     for candidate in allocate_candidates(initial, profile, history):
         if candidate_key(candidate) not in tried:
             if candidate.get('calibration') or candidate.get('decision_threshold') is not None:
                 observed = [h['score'] for h in history if h['status'] == 'success'
                             and h['candidate']['family'] == candidate['family']]
-                best_score = max(observed, key=lambda score: utility(score, metric))
-                return candidate, f"Compare a metric-specific {candidate['family']} decision using observed {metric}={best_score:.6g}"
+                if observed:
+                    best_score = max(observed, key=lambda score: utility(score, metric))
+                    return candidate, (f"Compare a metric-specific {candidate['family']} decision using "
+                                       f"observed {metric}={best_score:.6g}")
+                return candidate, f"Evaluate preset {candidate['family']} threshold before metric variants"
             return candidate, f"Compare a general {candidate['family']} method for {profile['data_type']} data"
     successful = [h for h in history if h["status"] == "success" and h["candidate"]["family"] != "dummy"]
     successful.sort(key=lambda h: utility(h["score"], metric), reverse=True)
@@ -352,7 +383,18 @@ def next_candidate(profile, history, metric):
             variants += [dict(candidate, reg_lambda=value) for value in (1., 40.)]
             variants += [dict(candidate, learning_rate=value) for value in (.02, .08)]
         elif family == 'cross_boost_blend':
-            variants = []
+            variants = [dict(candidate, cat_depth=value) for value in (6, 10)]
+            variants += [dict(candidate, cat_l2=value) for value in (3., 10.)]
+            variants += [dict(candidate, xgb_depth=value) for value in (4, 8)]
+            variants += [dict(candidate, xgb_reg_lambda=value) for value in (5., 20.)]
+            if min(profile.get('fitting_class_counts', profile.get('class_counts', {})).values(), default=0) >= 3:
+                variants += [dict(candidate, fusion_mode=mode, oof_folds=3)
+                             for mode in ('oof_average', 'oof_stack')]
+        elif family == 'hist_boost':
+            variants = [dict(candidate, num_leaves=value) for value in (7, 31)]
+            variants += [dict(candidate, reg_lambda=value) for value in (1., 30.)]
+        elif family == 'numeric_knn':
+            variants = [dict(candidate, neighbors=value) for value in (5, 9)]
         elif family == 'text_blend':
             variants = [dict(candidate, linear_weight=w) for w in (.25, .75)]
             variants += [dict(candidate, C=c) for c in (.03, .3)]
@@ -373,11 +415,24 @@ def next_candidate(profile, history, metric):
             variants = [dict(candidate, semantic_weight=value) for value in (.05, .2)]
             variants += [dict(candidate, C=value) for value in (.1, 10.)]
             variants += [dict(candidate, encoder=value) for value in ('bge', 'e5')]
+        elif family == 'pairwise_semantic_mlp_seed_blend':
+            # Vary only seed count; validation and the resource guard decide.
+            variants = [dict(candidate, mlp_seeds=count) for count in (3, 5)
+                        if count != candidate.get('mlp_seeds', 3)]
+            variants += [dict(candidate, hidden=value) for value in (128, 256)]
+            variants += [dict(candidate, weight_decay=value) for value in (.03, .05)]
+            # TTA is never enabled automatically: label inversion is task semantics.
+            if candidate.get('swap_tta'):
+                variants.append(dict(candidate, swap_tta=False))
+            if min(profile.get('fitting_class_counts', profile.get('class_counts', {})).values(), default=0) >= 3:
+                variants += [dict(candidate, fusion_mode=mode, oof_folds=3)
+                             for mode in ('oof_average', 'oof_stack')]
         elif family == 'pairwise_semantic_mlp_blend':
             variants = [dict(candidate, mlp_weight=value) for value in (.25, .45)]
             variants += [dict(candidate, semantic_weight=value) for value in (.02, .1)]
             variants += [dict(candidate, hidden=value) for value in (256, 512)]
             variants += [dict(candidate, epochs=candidate.get('epochs', 40) + 10)]
+            variants += [dict(candidate, hidden=128), dict(candidate, weight_decay=.05)]
         elif family == 'catboost_cross':
             variants = [dict(candidate, max_ctr_complexity=value) for value in (3, 8)]
             variants += [dict(candidate, one_hot_max_size=value) for value in (8, 64)]

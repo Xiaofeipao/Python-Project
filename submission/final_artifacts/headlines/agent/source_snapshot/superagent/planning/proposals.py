@@ -67,6 +67,12 @@ RULES = {
                  'min_child_samples': (5, 80), 'reg_lambda': (0., 50.), 'balanced': [True, False]},
     'cross_boost_blend': {'gpu_weight': (.05, .75), 'gpu_seeds': (1, 3), 'leaf_weight': (0., .2)},
 }
+RULES['cross_boost_blend'].update(cat_depth=(3, 10), cat_l2=(1., 30.),
+    xgb_depth=(3, 8), xgb_reg_lambda=(1., 50.), fusion_mode=['average', 'oof_stack', 'oof_average'])
+RULES['pairwise_semantic_mlp_seed_blend'] = dict(RULES['pairwise_semantic_mlp_blend'],
+    mlp_seeds=[3, 5], swap_tta=[False], fusion_mode=['average', 'oof_stack', 'oof_average'])
+RULES['hist_boost'] = {'iterations': (50, 500), 'num_leaves': (7, 63), 'reg_lambda': (0., 50.)}
+RULES['numeric_knn'] = {'neighbors': [3, 5, 9]}
 for _family in ('logistic', 'sgd', 'catboost', 'lightgbm', 'xgboost',
                 'hybrid_logistic', 'hybrid_sgd', 'hybrid_xgboost', 'extra_trees', 'random_forest'):
     if _family in RULES:
@@ -83,13 +89,17 @@ for _family in ('logistic', 'linear_svm'):
 def apply_proposal(base, overrides, profile, trial_memory=None):
     if not isinstance(overrides, dict):
         raise ValueError('Proposal must be a parameter object')
-    feature_keys = {'analyzer', 'representation', 'feature_filter', 'percentile','imputer','encoding','vectorizer_options','pairwise_word_features', 'augment', 'tta', 'pretrained', 'size'}
+    feature_keys = {'analyzer', 'representation', 'feature_filter', 'percentile','imputer','encoding','vectorizer_options','pairwise_word_features', 'swap_tta', 'augment', 'tta', 'pretrained', 'size'}
     changed = {k for k, v in overrides.items() if base.get(k) != v}
     if changed & feature_keys and changed - feature_keys:
         raise ValueError('Change features OR hyperparameters in one proposal, not both')
     rules = RULES.get(base['family'], {})
     result = dict(base)
     for key, value in overrides.items():
+        if key in {'mlp_seeds', 'neighbors'} and type(value) is not int:
+            raise ValueError('Seed and neighbor counts must be integers')
+        if key == 'swap_tta' and type(value) is not bool:
+            raise ValueError('Swap augmentation setting must be boolean')
         if key == 'decision_threshold' and (profile.get('metric') not in {'f1_macro', 'f1_weighted', 'balanced_accuracy'}
                 or len(profile.get('class_counts', {})) != 2):
             raise ValueError('Threshold tuning is restricted to binary F1/balanced-accuracy objectives')
