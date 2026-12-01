@@ -18,7 +18,7 @@ FINAL = ROOT / "final_artifacts"
 REPORT = ROOT / "report.pdf"
 REPORT_TEX = ROOT / "report_latex" / "report.tex"
 REPORT_DOC_PDF = ROOT / "docs" / "report" / "latex" / "report.pdf"
-FROZEN = ROOT / "releases" / "final_v3" / "frozen_manifest.json"
+FROZEN = ROOT / "releases" / "final_v4" / "frozen_manifest.json"
 
 ARTIFACTS = {
     "coupon_model": FINAL / "coupon" / "agent" / "model.joblib",
@@ -60,9 +60,9 @@ def dump(path: Path, value: dict) -> None:
 
 
 def main() -> int:
-    expected = "07c7154aaba30eec7e331a95336d92162a5b343f288a18d377f7df252d79f45e"
+    expected = "bdf006fdebbb83e76c9799ec15bb4f6e59f9dd2c41d2063195f9eda9f58745d7"
     verify = subprocess.run(
-        [sys.executable, "main.py", "verify-freeze", "--manifest", "releases/final_v3/frozen_manifest.json"],
+        [sys.executable, "main.py", "verify-freeze", "--manifest", "releases/final_v4/frozen_manifest.json"],
         cwd=ROOT,
         capture_output=True,
         text=True,
@@ -82,7 +82,7 @@ def main() -> int:
     results["frozen"] = {
         "status": "frozen_verified_single_source",
         "runtime_sha256": expected,
-        "manifest": "releases/final_v3/frozen_manifest.json",
+        "manifest": "releases/final_v4/frozen_manifest.json",
         "manifest_sha256": sha256_file(FROZEN),
         "created_at_utc": frozen.get("created_at_utc"),
         "policy": "configs/final_policy.json",
@@ -127,11 +127,11 @@ def main() -> int:
         "same_source_for_both_tasks": True,
         "source_versions": results["source_versions"],
         "freeze": {
-            "manifest": "releases/final_v3/frozen_manifest.json",
+            "manifest": "releases/final_v4/frozen_manifest.json",
             "manifest_sha256": sha256_file(FROZEN),
             "created_at_utc": frozen.get("created_at_utc"),
             "policy": "configs/final_policy.json",
-            "model_policy": "releases/final_v3/model_policy/registry.json",
+            "model_policy": "releases/final_v4/model_policy/registry.json",
             "verification": "main.py verify-freeze returned verified",
             "frozen_manifest_file_count": len(frozen.get("files", {})),
         },
@@ -204,7 +204,7 @@ def main() -> int:
         "package_root": str(ROOT),
         "runtime_sha256": expected,
         "same_source_for_both_tasks": True,
-        "frozen_manifest": "releases/final_v3/frozen_manifest.json",
+        "frozen_manifest": "releases/final_v4/frozen_manifest.json",
         "frozen_manifest_sha256": sha256_file(FROZEN),
         "final_freeze": "FINAL_FREEZE.json",
         "file_count": len(files),
