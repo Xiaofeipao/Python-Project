@@ -4,7 +4,7 @@
 \usepackage[margin=25mm]{geometry}
 \usepackage{microtype,fancyhdr,enumitem,titlesec}
 \DisableLigatures{encoding = *, family = tt*}
-\usepackage[hidelinks]{hyperref}
+\usepackage[colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=black,pagebackref=true]{hyperref}
 \titleformat{\section}{\large\bfseries}{\thesection}{0.7em}{}
 \titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.7em}{}
 \setlength{\parindent}{1.5em}
@@ -17,10 +17,9 @@
 \newcommand{\code}[1]{\texttt{\small #1}}
 \title{\textbf{A General Classification SuperAgent with\newline Feedback-Guided Search and Auditable Execution}}
 \author{\small Fei GAO (50027096) \quad Aiyi DAI (50027010)\\\small Jiayang LIU (50027216) \quad Jianing SHI (50025440)}
-\date{1 December 2026}
+\date{} % Keep the title page undated.
 \begin{document}
 \maketitle
-\begin{center}\small Final-version manuscript; experiment results pending unified-source reruns.\end{center}
 \begin{abstract}
 We describe a general classification SuperAgent with one planning controller and isolated fitting workers. The same implementation handles tabular, text, image and selected mixed inputs without dispatching on dataset identity. Generic initial experiments precede feedback-guided exploration. When enabled, a DeepSeek planner proposes supported methods and bounded parameter changes, while the runtime validates novelty, parameter ranges and computational feasibility. Validation guides model selection; designated test inputs are read only after selection and final refitting. Candidates include boosting, sparse text methods, frozen encoders, trainable text networks, optional Transformer fine-tuning and image transfer learning. Checkpoints, source snapshots and stage-aware token accounting support unattended operation.
 
@@ -199,34 +198,63 @@ The factory supports the following candidate-family identifiers; their method gr
 
 \code{catboost}, \code{catboost\_\allowbreak{}cross}, \code{catboost\_\allowbreak{}ensemble}, \code{cross\_\allowbreak{}boost\_\allowbreak{}blend}, \code{dummy}, \code{embedding\_\allowbreak{}logistic}, \code{embedding\_\allowbreak{}mlp}, \code{extra\_\allowbreak{}trees}, \code{frozen\_\allowbreak{}image\_\allowbreak{}extra\_\allowbreak{}trees}, \code{frozen\_\allowbreak{}image\_\allowbreak{}logistic}, \code{hist\_\allowbreak{}boost}, \code{hybrid\_\allowbreak{}logistic}, \code{hybrid\_\allowbreak{}sgd}, \code{hybrid\_\allowbreak{}xgboost}, \code{image\_\allowbreak{}meta\_\allowbreak{}blend}, \code{lightgbm}, \code{linear\_\allowbreak{}svm}, \code{logistic}, \code{minilm\_\allowbreak{}logistic}, \code{nb}, \code{numeric\_\allowbreak{}knn}, \code{pairwise\_\allowbreak{}overlap}, \code{pairwise\_\allowbreak{}overlap\_\allowbreak{}xgb}, \code{pairwise\_\allowbreak{}semantic\_\allowbreak{}blend}, \code{pairwise\_\allowbreak{}semantic\_\allowbreak{}mlp\_\allowbreak{}blend}, \code{pairwise\_\allowbreak{}semantic\_\allowbreak{}mlp\_\allowbreak{}seed\_\allowbreak{}blend}, \code{random\_\allowbreak{}forest}, \code{rbf\_\allowbreak{}svm}, \code{sgd}, \code{tabular\_\allowbreak{}blend}, \code{text\_\allowbreak{}blend}, \code{text\_\allowbreak{}blend\_\allowbreak{}diff}, \code{text\_\allowbreak{}cnn}, \code{text\_\allowbreak{}fasttext}, \code{text\_\allowbreak{}rnn}, \code{text\_\allowbreak{}xgboost}, \code{torch\_\allowbreak{}cnn}, \code{torch\_\allowbreak{}ensemble}, \code{torch\_\allowbreak{}mlp}, \code{torch\_\allowbreak{}pretrained}, \code{torch\_\allowbreak{}resnet}, \code{transformer\_\allowbreak{}finetune}, \code{xgboost}.
 \begin{thebibliography}{99}
+
 \bibitem{rf} L. Breiman, ``Random forests,'' \emph{Machine Learning}, vol. 45, pp. 5--32, 2001. \url{https://doi.org/10.1023/A:1010933404324}.
+
 \bibitem{extratrees} P. Geurts, D. Ernst and L. Wehenkel, ``Extremely randomized trees,'' \emph{Machine Learning}, vol. 63, pp. 3--42, 2006. \url{https://doi.org/10.1007/s10994-006-6226-1}.
+
 \bibitem{catboost} L. Prokhorenkova et al., ``CatBoost: Unbiased boosting with categorical features,'' \emph{Advances in Neural Information Processing Systems}, 2018. \url{https://arxiv.org/abs/1706.09516}.
+
 \bibitem{lightgbm} G. Ke et al., ``LightGBM: A highly efficient gradient boosting decision tree,'' \emph{Advances in Neural Information Processing Systems}, 2017. \url{https://papers.nips.cc/paper/2017/hash/6449f44a102fde848669bdd9eb6b76fa-Abstract.html}.
+
 \bibitem{xgboost} T. Chen and C. Guestrin, ``XGBoost: A scalable tree boosting system,'' \emph{Proceedings of KDD}, 2016. \url{https://doi.org/10.1145/2939672.2939785}.
+
 \bibitem{sklearn} F. Pedregosa et al., ``Scikit-learn: Machine learning in Python,'' \emph{Journal of Machine Learning Research}, vol. 12, pp. 2825--2830, 2011. \url{https://www.jmlr.org/papers/v12/pedregosa11a.html}.
+
 \bibitem{minilm} Sentence Transformers, \emph{all-MiniLM-L6-v2 and all-MiniLM-L12-v2: Official model cards}. \url{https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2}; \url{https://huggingface.co/sentence-transformers/all-MiniLM-L12-v2}.
+
 \bibitem{mpnet} Sentence Transformers, \emph{all-mpnet-base-v2: Official model card}. \url{https://huggingface.co/sentence-transformers/all-mpnet-base-v2}.
+
 \bibitem{bge} Beijing Academy of Artificial Intelligence, \emph{bge-base-en-v1.5: Official model card}. \url{https://huggingface.co/BAAI/bge-base-en-v1.5}.
+
 \bibitem{e5} intfloat, \emph{e5-base-v2: Official model card}. \url{https://huggingface.co/intfloat/e5-base-v2}.
+
 \bibitem{gte} thenlper, \emph{gte-base: Official model card}. \url{https://huggingface.co/thenlper/gte-base}.
+
 \bibitem{modernbert} Answer.AI, \emph{ModernBERT-base: Official model card}. \url{https://huggingface.co/answerdotai/ModernBERT-base}.
+
 \bibitem{fasttext} A. Joulin, E. Grave, P. Bojanowski and T. Mikolov, ``Bag of tricks for efficient text classification,'' \emph{Proceedings of EACL}, 2017. \url{https://arxiv.org/abs/1607.01759}.
+
 \bibitem{textcnn} Y. Kim, ``Convolutional neural networks for sentence classification,'' \emph{Proceedings of EMNLP}, pp. 1746--1751, 2014. \url{https://aclanthology.org/D14-1181/}.
+
 \bibitem{gru} K. Cho et al., ``Learning phrase representations using RNN encoder--decoder for statistical machine translation,'' \emph{Proceedings of EMNLP}, 2014. \url{https://arxiv.org/abs/1406.1078}.
+
 \bibitem{transformers} T. Wolf et al., ``Transformers: State-of-the-art natural language processing,'' \emph{Proceedings of EMNLP: System Demonstrations}, pp. 38--45, 2020. \url{https://aclanthology.org/2020.emnlp-demos.6/}.
+
 \bibitem{resnet} K. He, X. Zhang, S. Ren and J. Sun, ``Deep residual learning for image recognition,'' \emph{Proceedings of CVPR}, 2016. \url{https://arxiv.org/abs/1512.03385}.
+
 \bibitem{torchvision} PyTorch Contributors, \emph{Torchvision documentation: ResNet-18 and pretrained weights}. \url{https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.resnet18.html}.
+
 \bibitem{deepseek} DeepSeek, \emph{Official API documentation: Your first API call}. \url{https://api-docs.deepseek.com/}.
+
 \bibitem{pytorch} A. Paszke et al., ``PyTorch: An imperative style, high-performance deep learning library,'' \emph{Advances in Neural Information Processing Systems}, 2019. \url{https://arxiv.org/abs/1912.01703}.
 
+
 \bibitem{stacking} D. H. Wolpert, ``Stacked generalization,'' \emph{Neural Networks}, vol. 5, no. 2, pp. 241--259, 1992. \url{https://doi.org/10.1016/S0893-6080(05)80023-1}.
+
 \bibitem{knn} T. M. Cover and P. E. Hart, ``Nearest neighbor pattern classification,'' \emph{IEEE Transactions on Information Theory}, vol. 13, no. 1, pp. 21--27, 1967. \url{https://doi.org/10.1109/TIT.1967.1053964}.
+
 \bibitem{svm} C. Cortes and V. Vapnik, ``Support-vector networks,'' \emph{Machine Learning}, vol. 20, pp. 273--297, 1995. \url{https://doi.org/10.1007/BF00994018}.
+
 \bibitem{histdoc} Scikit-learn Developers, \emph{Ensemble methods: Histogram-based gradient boosting}, official implementation documentation. \url{https://scikit-learn.org/stable/modules/ensemble.html}.
+
 \bibitem{groupdoc} Scikit-learn Developers, \emph{StratifiedGroupKFold}, official implementation documentation. \url{https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.StratifiedGroupKFold.html}.
+
 \bibitem{minilmpaper} W. Wang et al., ``MiniLM: Deep self-attention distillation for task-agnostic compression of pre-trained Transformers,'' 2020. \url{https://arxiv.org/abs/2002.10957}.
+
 \bibitem{mpnetpaper} K. Song et al., ``MPNet: Masked and permuted pre-training for language understanding,'' 2020. \url{https://arxiv.org/abs/2004.09297}.
+
 \bibitem{modernbertpaper} B. Warner et al., ``Smarter, better, faster, longer: A modern bidirectional encoder for fast, memory efficient, and long context finetuning and inference,'' 2024. \url{https://arxiv.org/abs/2412.13663}.
+
 \end{thebibliography}
 \end{document}
