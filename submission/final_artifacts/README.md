@@ -5,6 +5,8 @@
 - `billing/`: the two corresponding original ledgers and a deduplicated inventory.
 - `FINAL_RESULTS.json`: results and selection/refit source identities.
 - `evidence/headlines_current_source_refit.json`: Headlines refit provenance.
+- `evidence/report_audit.json`: verified planner counts, winner origins, timings,
+  ledger hashes and the scope of the recorded Headlines refit verification.
 - `RECOVERY_07C7.json` and `headlines/SOURCE_LINEAGE.md`: concise provenance notes.
 
 Both solutions use the final frozen implementation for prediction. Headlines

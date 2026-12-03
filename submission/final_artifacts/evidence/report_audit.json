@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-12-01T15:00:28.770582+00:00",
+  "purpose": "Read-only audit of retained records for the report; no training or API calls.",
+  "tasks": {
+    "coupon": {
+      "events_sha256": "841e943796e8533ce2bd486165886622901d3148e17b0ad6dd084c76d5429537",
+      "ledger_sha256": "a855cf5f5bffb753e96626c904b62588a8d947d30fb6c3ce406686354c1ce2a2",
+      "trials": 24,
+      "accepted_plans": 16,
+      "rejected_plans": 6,
+      "rejection_reasons": {
+        "Duplicate family and parameter combination": 6
+      },
+      "repair_events": 0,
+      "repair_counted_within_calls": true,
+      "winner_trial": 2,
+      "winner_origin_event": "deterministic_anchor",
+      "elapsed_seconds": 2941.9839999999967,
+      "cuda_available": true,
+      "calls": 22,
+      "cost_rmb": "0.165705"
+    },
+    "headlines": {
+      "events_sha256": "d52df0ffbb05ad8f1ab08e5f0d7de350d6cf8784a893204559a9066caf2e0cc9",
+      "ledger_sha256": "36cb676a7dd4bb447454206a31924b4e086064f6323b7de305a9b2d9b64d413c",
+      "trials": 24,
+      "accepted_plans": 17,
+      "rejected_plans": 5,
+      "rejection_reasons": {
+        "Duplicate family and parameter combination": 3,
+        "Threshold tuning is restricted to binary F1/balanced-accuracy objectives": 1,
+        "LLM output truncated: finish_reason=length": 1
+      },
+      "repair_events": 1,
+      "repair_counted_within_calls": true,
+      "winner_trial": 5,
+      "winner_origin_event": "llm_plan_selected",
+      "elapsed_seconds": 2901.8280000000086,
+      "cuda_available": true,
+      "calls": 22,
+      "cost_rmb": "0.227765"
+    }
+  },
+  "headlines_refit": {
+    "evidence_sha256": "c5b9db0bfbc467e7f706e4cdec1dc0a284efced87ea8d2193ab3fa36bb7d2d96",
+    "prediction_sha256": "f7e6bfdb5d06ecb7706fd2e491c1365383a11a1c946d113d1551006cbce2af72",
+    "rows": 3232,
+    "accuracy": 0.7527846534653465,
+    "recorded_interpretation": "The final Headlines model is fitted by the active source. The selected recipe and 24-trial search records come from the prior-source development run; the refit adds no planner calls and reproduces 0.752785 test accuracy and the exact packaged predictions.",
+    "verification_scope": "Existing verification records report identical packaged predictions. This audit checks the current artifact hash against that record; it does not rerun fitting or independently recover the earlier model.",
+    "future_exact_reproduction_guaranteed": false
+  }
+}
